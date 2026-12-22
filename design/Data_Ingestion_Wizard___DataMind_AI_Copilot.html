@@ -1,0 +1,1798 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Ingestion Wizard — DataMind AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cebfe37876827137===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#03060D',
+        'space-bg': '#070C16',
+        'midnight-bg': '#0B1220',
+        'surface-base': '#0D1625',
+        'surface-elevated': '#111E30',
+        'surface-highest': '#14243A',
+        'on-surface': '#F4F6FC',
+        'on-surface-muted': '#A5AEC2',
+        'on-surface-subtle': '#758198',
+        'electric-cyan': '#00D9FF',
+        'on-electric-cyan': '#001F26',
+        'ice-blue': '#73E7FF',
+        'on-ice-blue': '#001F26',
+        'neural-blue': '#367BFF',
+        'on-neural-blue': '#1A1A1A',
+        'neural-violet': '#876BFF',
+        'on-neural-violet': '#1C0062',
+        'outline': '#23354D',
+        'outline-luminous': '#1A4E6B',
+        'success': '#21C45D',
+        'on-success': '#002109',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'info': '#00D9FF',
+        'on-info': '#001F26',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .font-handwriting { font-family: 'Caveat', cursive; letter-spacing: 0.015em; }
+    /* Hybrid typography: Caveat handwriting on hero & section headers + AI callouts; crisp sans & mono for data & controls */
+    h1, .text-display-lg, h2, .text-headline-md, .text-headline-sm, .font-handwriting {
+      font-family: 'Caveat', cursive !important;
+      letter-spacing: 0.016em;
+    }
+    h1, .text-display-lg { font-weight: 700; font-size: 3.1rem !important; line-height: 1.06 !important; }
+    h2, .text-headline-md { font-weight: 700; font-size: 1.85rem !important; line-height: 1.15 !important; }
+    .text-headline-sm { font-weight: 700; font-size: 1.55rem !important; line-height: 1.2 !important; }
+    body, .font-body, .font-label { font-family: 'Inter', system-ui, sans-serif; }
+    .font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .hero-title-glow { text-shadow: 0 0 28px rgba(0, 217, 255, 0.20); }
+    .sidebar-collapsed { width: 72px !important; }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .sidebar-extra { display: none !important; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    /* Futuristic Intelligence System Surface & Motion */
+    .command-atmosphere {
+      background-color: #03060D;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 22% 14%, rgba(0, 217, 255, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 55% at 82% 82%, rgba(54, 123, 255, 0.09) 0%, transparent 62%),
+        linear-gradient(to right, rgba(26, 78, 107, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 78, 107, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .hero-atmosphere {
+      background-color: rgba(7, 12, 22, 0.88);
+      background-image:
+        radial-gradient(ellipse 65% 80% at 15% 0%, rgba(0, 217, 255, 0.13) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 85% 20%, rgba(54, 123, 255, 0.11) 0%, transparent 60%),
+        linear-gradient(to right, rgba(26, 78, 107, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 78, 107, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .dropzone-atmosphere {
+      background-color: rgba(3, 6, 13, 0.94);
+      background-image:
+        radial-gradient(circle at 50% 31%, rgba(2, 4, 10, 0.98) 0%, rgba(0, 217, 255, 0.20) 15%, rgba(54, 123, 255, 0.14) 26%, rgba(135, 107, 255, 0.08) 40%, rgba(3, 6, 13, 0.92) 72%);
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(13, 22, 37, 0.86) 0%, rgba(7, 12, 22, 0.96) 100%);
+      border-top-color: rgba(0, 217, 255, 0.48);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.16), 0 0 24px -10px rgba(0, 217, 255, 0.14), 0 14px 34px -12px rgba(3, 6, 13, 0.94);
+      backdrop-filter: blur(14px);
+      transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 260ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-panel:hover {
+      border-color: rgba(115, 231, 255, 0.50);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.26), 0 0 30px -8px rgba(0, 217, 255, 0.22), 0 16px 38px -12px rgba(3, 6, 13, 0.95);
+    }
+    .cta-glow {
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .cta-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -6px rgba(0, 217, 255, 0.55);
+    }
+    @keyframes surfaceEnter {
+      from { opacity: 0.88; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes beaconPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      70%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateX(-100%); opacity: 0; }
+      35% { opacity: 0.85; }
+      100% { transform: translateX(220%); opacity: 0; }
+    }
+    @keyframes neuralPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.22); }
+    }
+    @keyframes barSweep {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .animate-enter {
+      animation: surfaceEnter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .delay-1 { animation-delay: 50ms; }
+    .delay-2 { animation-delay: 100ms; }
+    .delay-3 { animation-delay: 150ms; }
+    .animate-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpin 26s linear infinite;
+    }
+    .animate-orbit-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpinReverse 18s linear infinite;
+    }
+    .animate-beacon {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: beaconPulse 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+    .animate-scan-sweep {
+      animation: scanSweep 900ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .animate-neural-pulse {
+      animation: neuralPulse 2.6s ease-in-out infinite;
+    }
+    .animate-progress {
+      transform-origin: left center;
+      animation: barSweep 700ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-orbit, .animate-orbit-reverse, .animate-beacon, .animate-scan-sweep, .animate-neural-pulse, .animate-progress {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void-bg text-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
+
+  <div class="min-h-screen flex bg-void-bg command-atmosphere relative overflow-x-hidden">
+    <canvas id="command-constellation-bg" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
+
+    <!-- GLOBAL COLLAPSIBLE SIDEBAR -->
+    <aside id="app-sidebar" class="relative z-10 w-60 shrink-0 min-h-screen bg-midnight-bg/95 backdrop-blur-md border-r border-outline flex flex-col justify-between transition-[width] duration-surface-enter hidden lg:flex">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
+          <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <div class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" stroke="#00D9FF" stroke-width="1.75"></circle>
+                <circle cx="5" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="5" cy="18" r="2" stroke="#367BFF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="18" r="2" stroke="#876BFF" stroke-width="1.5"></circle>
+                <path d="M6.7 7.4L9.8 10.2M17.3 7.4L14.2 10.2M6.7 16.6L9.8 13.8M17.3 16.6L14.2 13.8" stroke="#00D9FF" stroke-width="1.25" stroke-opacity="0.75"></path>
+              </svg>
+            </div>
+            <div class="nav-label flex flex-col">
+              <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">DATAMIND</span>
+              <span class="font-mono text-mono-sm text-electric-cyan tracking-wider leading-none mt-1" data-design-text-token="mono-sm">AI COPILOT</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Workspace Selector & Create Action -->
+        <div class="sidebar-extra p-3 border-b border-outline flex flex-col gap-2.5">
+          <button type="button" class="w-full px-3 py-2 rounded bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shrink-0"></span>
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Core ML Lab</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">unfold_more</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Project</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary Workspace" class="p-3 flex flex-col gap-1">
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">space_dashboard</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+          <a href="#" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">database</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Datasets</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">health_and_safety</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Data Health</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cleaning_services</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Cleaning Studio</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">hub</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Machine Learning</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">online_prediction</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Predictions</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">neurology</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">AI Analyst</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">summarize</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility & Profile -->
+      <div class="p-3 border-t border-outline flex flex-col gap-1">
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+          <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+          <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Help &amp; Support</span>
+        </a>
+
+        <div class="mt-2 pt-2 border-t border-outline flex items-center gap-2.5 px-2 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+            <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">EV</span>
+          </div>
+          <div class="nav-label flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Lead Data Scientist</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="relative z-10 flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-14 sticky top-0 z-30 bg-midnight-bg/90 backdrop-blur-md border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-6">
+        <div class="flex-1 flex items-center gap-3 min-w-0">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded bg-surface-base border border-outline text-on-surface-muted hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </button>
+
+          <!-- Breadcrumbs & Active Context -->
+          <div class="flex items-center gap-2 text-body-sm min-w-0 shrink-0">
+            <span class="font-label text-label-sm text-on-surface-muted hidden sm:inline" data-design-text-token="label-sm">Core ML Lab</span>
+            <span class="text-on-surface-subtle hidden sm:inline">/</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Datasets</span>
+          </div>
+
+          <div class="hidden xl:flex items-center gap-2 pl-3 ml-1 border-l border-outline min-w-0">
+            <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-base border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-electric-cyan shrink-0" aria-hidden="true">folder</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Q4 Revenue Churn</span>
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-base border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface whitespace-nowrap min-w-0 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-ice-blue shrink-0" aria-hidden="true">table_chart</span>
+              <span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">churn_telemetry_2026.csv</span>
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Search & User Utilities -->
+        <div class="flex items-center gap-3 shrink-0">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative hidden md:flex items-center w-52 2xl:w-64">
+            <span class="sr-only font-label text-label-sm" data-design-text-token="label-sm">Search workspace</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search workspace..." class="w-full pl-9 pr-12 py-1.5 rounded bg-surface-elevated border border-outline text-on-surface placeholder-on-surface-subtle font-body text-body-sm focus:outline-none focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan">
+            <span class="absolute right-3 font-mono text-mono-sm text-on-surface-muted pointer-events-none" data-design-text-token="mono-sm">⌘K</span>
+          </label>
+
+          <!-- COMPONENT: button-icon -->
+          <div class="relative">
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface-muted border border-outline hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span class="material-symbols-outlined text-[18px]">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-electric-cyan"></span>
+          </div>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-surface-elevated border border-outline-luminous flex items-center justify-center text-electric-cyan hover:border-electric-cyan transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">EV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- WORKSPACE MAIN -->
+      <main class="flex-1 p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- HERO / COMMAND HEADER -->
+        <section id="hero-banner" class="relative overflow-hidden hero-atmosphere rounded-lg border border-outline-luminous p-6 flex flex-col md:flex-row md:items-end justify-between gap-5 animate-enter">
+          <canvas id="hero-particles" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-80"></canvas>
+          <div class="relative z-10 flex flex-col gap-2 max-w-2xl">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan animate-neural-pulse"></span>
+              <span class="font-mono text-mono-sm text-electric-cyan uppercase tracking-widest" data-design-text-token="mono-sm">Data Ingestion Pipeline</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              Bring your data into DataMind.
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+              Drop CSV or Excel files, verify inferred column types, and assign your dataset to an active ML workspace.
+            </p>
+          </div>
+
+          <div class="relative z-10 flex items-center gap-3 shrink-0">
+            <div class="px-3 py-2 rounded-md bg-surface-elevated border border-outline-luminous flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">bolt</span>
+              <div class="flex flex-col">
+                <span id="wizard-status-label" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">STEP 1 OF 3</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">CSV • XLSX • XLS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WIZARD STEPPER -->
+        <nav aria-label="Ingestion steps" class="glass-panel rounded-lg border border-outline p-2 grid grid-cols-1 sm:grid-cols-3 gap-2 animate-enter delay-1">
+          <button type="button" data-step-tab="1" aria-current="step" class="wizard-tab flex items-center gap-3 px-4 py-3 rounded-md bg-surface-highest border border-outline-luminous text-left transition-colors duration-state-change">
+            <span class="step-badge w-7 h-7 rounded-full bg-electric-cyan text-on-electric-cyan font-mono text-mono-sm flex items-center justify-center shrink-0">01</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Upload &amp; Source</span>
+              <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Select file &amp; parser rules</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-tab="2" class="wizard-tab flex items-center gap-3 px-4 py-3 rounded-md bg-transparent border border-transparent hover:bg-surface-base text-left transition-colors duration-state-change">
+            <span class="step-badge w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface-muted font-mono text-mono-sm flex items-center justify-center shrink-0">02</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface-muted truncate" data-design-text-token="label-lg">Schema &amp; Types</span>
+              <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Inspect columns &amp; null rates</span>
+            </div>
+          </button>
+
+          <button type="button" data-step-tab="3" class="wizard-tab flex items-center gap-3 px-4 py-3 rounded-md bg-transparent border border-transparent hover:bg-surface-base text-left transition-colors duration-state-change">
+            <span class="step-badge w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface-muted font-mono text-mono-sm flex items-center justify-center shrink-0">03</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface-muted truncate" data-design-text-token="label-lg">Validate &amp; Assign</span>
+              <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Target project &amp; ingest</span>
+            </div>
+          </button>
+        </nav>
+
+        <!-- STEP 1: UPLOAD & SOURCE -->
+        <section id="wizard-step-1" class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-enter delay-2">
+          <!-- Left: Drag & Drop Zone + Sample Datasets -->
+          <div class="lg:col-span-8 flex flex-col gap-5">
+            <div id="dropzone-area" tabindex="0" role="button" aria-label="Upload CSV, XLSX, or XLS dataset" class="glass-panel dropzone-atmosphere relative overflow-hidden rounded-lg border-2 border-dashed border-outline-luminous hover:border-electric-cyan p-8 md:p-12 flex flex-col items-center justify-center text-center gap-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <canvas id="dropzone-tunnel" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full opacity-95"></canvas>
+              <input id="file-input" type="file" accept=".csv,.xlsx,.xls" class="sr-only">
+
+              <!-- Black-Hole Singularity & Event Horizon Core -->
+              <div class="relative z-10 w-28 h-28 flex items-center justify-center">
+                <span class="absolute w-16 h-16 rounded-full border border-electric-cyan/60 animate-beacon" aria-hidden="true"></span>
+                <span class="absolute w-20 h-20 rounded-full bg-void-bg/90 shadow-[0_0_38px_10px_rgba(0,217,255,0.28),0_0_72px_18px_rgba(54,123,255,0.18)]" aria-hidden="true"></span>
+                <svg class="absolute inset-0 w-28 h-28 animate-orbit" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                  <circle cx="56" cy="56" r="50" stroke="#00D9FF" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="6 8"></circle>
+                  <circle cx="56" cy="6" r="2.5" fill="#73E7FF"></circle>
+                </svg>
+                <svg class="absolute inset-0 w-28 h-28 animate-orbit-reverse" viewBox="0 0 112 112" fill="none" aria-hidden="true">
+                  <circle cx="56" cy="56" r="39" stroke="#876BFF" stroke-opacity="0.5" stroke-width="1.1" stroke-dasharray="3 6"></circle>
+                  <circle cx="56" cy="95" r="2" fill="#00D9FF"></circle>
+                </svg>
+                <div class="relative w-14 h-14 rounded-full bg-void-bg border border-electric-cyan/80 flex items-center justify-center shadow-[0_0_28px_rgba(0,217,255,0.55),inset_0_0_16px_rgba(0,217,255,0.35)]">
+                  <span class="material-symbols-outlined text-[24px] text-ice-blue" aria-hidden="true">cloud_upload</span>
+                </div>
+              </div>
+
+              <div class="relative z-10 flex flex-col gap-1.5 max-w-md px-5 py-2.5 rounded-lg bg-void-bg/65 backdrop-blur-sm border border-outline/60">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                  Drag &amp; drop your dataset here
+                </h2>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Supports <span class="font-mono text-mono-sm text-ice-blue">.CSV</span>, <span class="font-mono text-mono-sm text-ice-blue">.XLSX</span>, and <span class="font-mono text-mono-sm text-ice-blue">.XLS</span> up to 250 MB per upload.
+                </p>
+              </div>
+
+              <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-1">
+                <span class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                  <span data-design-text-token="label-lg">Browse Local Files</span>
+                </span>
+                <span class="font-mono text-mono-sm text-on-surface-muted px-2 py-0.5 rounded bg-void-bg/60" data-design-text-token="mono-sm">or select a sample below</span>
+              </div>
+            </div>
+
+            <!-- Selected File Staging Card -->
+            <div id="staged-file-card" class="glass-panel relative overflow-hidden rounded-lg border border-outline-luminous p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div id="staged-scan-beam" aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-electric-cyan/15 to-transparent opacity-0"></div>
+              <div class="relative z-10 flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-md bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">table_chart</span>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span id="staged-file-name" class="font-mono text-mono-md text-on-surface truncate" data-design-text-token="mono-md">customer_churn_q4.csv</span>
+                    <span id="staged-file-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-highest border border-outline-luminous font-mono text-mono-sm text-electric-cyan">CSV</span>
+                  </div>
+                  <span id="staged-file-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">48,200 rows • 19 columns • 12.4 MB (Illustrative sample)</span>
+                </div>
+              </div>
+
+              <button id="to-step-2-btn" type="button" class="relative z-10 cta-glow inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue shrink-0">
+                <span data-design-text-token="label-lg">Inspect Schema</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+
+            <!-- Sample Datasets Quick-Load -->
+            <div class="glass-panel rounded-lg border border-outline p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Quick-Load Sample Datasets</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Illustrative previews</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <button type="button" data-sample="customer_churn_q4.csv|CSV|48,200 rows • 19 columns • 12.4 MB" class="sample-btn p-3 rounded-md bg-surface-base border border-outline-luminous hover:border-electric-cyan text-left flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-electric-cyan truncate">customer_churn_q4.csv</span>
+                    <span class="material-symbols-outlined text-[16px] text-electric-cyan shrink-0">check_circle</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums">48.2k rows • 19 cols</span>
+                </button>
+
+                <button type="button" data-sample="retail_orders_2026.xlsx|XLSX|124,800 rows • 14 columns • 28.6 MB" class="sample-btn p-3 rounded-md bg-surface-base border border-outline hover:border-electric-cyan text-left flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-on-surface truncate">retail_orders_2026.xlsx</span>
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">add_circle</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums">124.8k rows • 14 cols</span>
+                </button>
+
+                <button type="button" data-sample="saas_billing_events.csv|CSV|82,450 rows • 11 columns • 18.1 MB" class="sample-btn p-3 rounded-md bg-surface-base border border-outline hover:border-electric-cyan text-left flex flex-col gap-1 transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-mono-sm text-on-surface truncate">saas_billing_events.csv</span>
+                    <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">add_circle</span>
+                  </div>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums">82.4k rows • 11 cols</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Parser & Encoding Settings -->
+          <div class="lg:col-span-4 flex flex-col gap-5">
+            <div class="glass-panel rounded-lg border border-outline p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Parser Configuration</h3>
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">tune</span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Delimiter</span>
+                  <select class="w-full px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-body text-body-sm focus:outline-none focus:border-electric-cyan focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                    <option selected>Auto-detect (Comma ,)</option>
+                    <option>Comma (,)</option>
+                    <option>Semicolon (;)</option>
+                    <option>Tab (\t)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Character Encoding</span>
+                  <select class="w-full px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-body text-body-sm focus:outline-none focus:border-electric-cyan focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                    <option selected>UTF-8 (Recommended)</option>
+                    <option>UTF-16 LE</option>
+                    <option>ISO-8859-1</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Header Row</span>
+                  <select class="w-full px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-body text-body-sm focus:outline-none focus:border-electric-cyan focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                    <option selected>Row 1 (Column Names)</option>
+                    <option>Row 2</option>
+                    <option>No Header (Auto-name)</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center justify-between gap-3 pt-2 border-t border-outline cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Skip empty rows &amp; trim whitespace</span>
+                  <input type="checkbox" checked class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan">
+                </label>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-lg border border-outline p-5 flex flex-col gap-2.5">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-ice-blue" aria-hidden="true">verified_user</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">FastAPI + Pandas Engine</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Files are streamed through automatic schema inference, null-rate profiling, and type validation before entering your project.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: SCHEMA & COLUMN TYPE MAPPING -->
+        <section id="wizard-step-2" hidden class="flex flex-col gap-5 animate-enter">
+          <div class="glass-panel rounded-lg border border-outline p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-md bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px] text-electric-cyan" aria-hidden="true">schema</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Schema &amp; Type Inference</h2>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-highest border border-outline-luminous font-mono text-mono-sm text-success">
+                    99.4% confidence
+                  </span>
+                </div>
+                <span id="schema-file-summary" class="font-body text-body-sm text-on-surface-muted tabular-nums">customer_churn_q4.csv • 6 key columns shown (19 total)</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="back-to-1-btn" class="px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg hover:border-outline-luminous transition-colors duration-state-change">
+                Back
+              </button>
+              <button type="button" id="to-step-3-btn" class="cta-glow inline-flex items-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+                <span>Continue to Validation</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Schema Table -->
+          <div class="glass-panel rounded-lg border border-outline overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-midnight-bg">
+                    <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Include</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Column Name</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Inferred Type</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Null Rate</th>
+                    <th class="px-4 py-3 font-label text-label-sm text-on-surface-muted">Sample Values</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include customer_id" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">customer_id</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for customer_id" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>String (ID)</option><option>Int64</option><option>Category</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums">0.0%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">CUS-88412, CUS-88413, CUS-88419</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include tenure_months" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">tenure_months</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for tenure_months" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>Int64</option><option>Float64</option><option>String</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums">0.0%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">14, 36, 4, 29</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include monthly_spend_usd" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">monthly_spend_usd</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for monthly_spend_usd" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>Float64</option><option>Int64</option><option>String</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums">0.2%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">249.50, 89.00, 540.25</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include support_tickets_90d" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">support_tickets_90d</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for support_tickets_90d" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>Int64</option><option>Float64</option><option>Category</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-warning tabular-nums">1.8%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">0, 3, null, 1</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include plan_tier" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface">plan_tier</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for plan_tier" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>Category</option><option>String</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums">0.0%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">Enterprise, Pro, Starter</td>
+                  </tr>
+                  <tr class="hover:bg-surface-base transition-colors">
+                    <td class="px-4 py-3"><input type="checkbox" checked aria-label="Include churned_flag" class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan"></td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-electric-cyan">churned_flag</td>
+                    <td class="px-4 py-3">
+                      <select aria-label="Type for churned_flag" class="px-2.5 py-1 rounded bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm focus:border-electric-cyan">
+                        <option selected>Boolean (Target)</option><option>Int64</option><option>Category</option>
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-success tabular-nums">0.0%</td>
+                    <td class="px-4 py-3 font-mono text-mono-sm text-on-surface-muted">false, true, false</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: VALIDATE & ASSIGN PROJECT -->
+        <section id="wizard-step-3" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-enter">
+          <div class="lg:col-span-7 glass-panel rounded-lg border border-outline p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Target Project Assignment</h2>
+              <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">folder_special</span>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-muted">Dataset Display Name</span>
+                <input type="text" value="customer_churn_q4" class="w-full px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-mono text-mono-sm focus:outline-none focus:border-electric-cyan focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-muted">Assign to Project</span>
+                <select class="w-full px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-body text-body-sm focus:outline-none focus:border-electric-cyan focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <option selected>Q4 Revenue Churn (Active)</option>
+                  <option>Supply Chain Demand</option>
+                  <option>Support Ticket Triage</option>
+                  <option>+ Create New Project</option>
+                </select>
+              </label>
+
+              <div class="pt-2 border-t border-outline flex flex-col gap-2.5">
+                <span class="font-label text-label-sm text-on-surface-muted">Post-Ingestion Automation</span>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan">
+                  <span class="font-body text-body-sm text-on-surface">Run Data Health &amp; Anomaly Profiling automatically</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan">
+                  <span class="font-body text-body-sm text-on-surface">Generate initial EDA summary for AI Analyst</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Validation Summary</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-highest border border-outline-luminous font-mono text-mono-sm text-success">READY</span>
+              </div>
+
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-center justify-between gap-3 p-3 rounded bg-surface-base border border-outline">
+                  <span class="font-body text-body-sm text-on-surface">Format &amp; Encoding</span>
+                  <span class="font-mono text-mono-sm text-success">UTF-8 CSV</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 p-3 rounded bg-surface-base border border-outline">
+                  <span class="font-body text-body-sm text-on-surface">Schema Integrity</span>
+                  <span class="font-mono text-mono-sm text-success">6/6 columns typed</span>
+                </li>
+                <li class="flex items-center justify-between gap-3 p-3 rounded bg-surface-base border border-outline">
+                  <span class="font-body text-body-sm text-on-surface">Missing Values</span>
+                  <span class="font-mono text-mono-sm text-warning">1.8% in 1 column</span>
+                </li>
+              </ul>
+
+              <!-- Ingestion Progress / Complete Feedback -->
+              <div id="ingest-progress-box" hidden class="p-3.5 rounded-md bg-surface-highest border border-outline-luminous flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="ingest-status-text" class="font-label text-label-sm text-electric-cyan">Streaming to Pandas pipeline...</span>
+                  <span id="ingest-percent-text" class="font-mono text-mono-sm text-on-surface tabular-nums">100%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-base overflow-hidden">
+                  <div class="h-full bg-electric-cyan animate-progress"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline">
+              <button type="button" id="back-to-2-btn" class="px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg hover:border-outline-luminous transition-colors duration-state-change">
+                Back
+              </button>
+              <button type="button" id="ingest-submit-btn" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+                <span>Ingest Dataset</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', () => {
+          sidebar.classList.toggle('sidebar-collapsed');
+        });
+      }
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 0. Immersive Command-Center: Colliding 3D Cube Particles -> Luminous Data Sheet, Neural Nodes & Incoming Data Streams
+      const cmdCanvas = document.getElementById('command-constellation-bg');
+      if (cmdCanvas && cmdCanvas.getContext) {
+        const cctx = cmdCanvas.getContext('2d');
+        const cdpr = Math.min(window.devicePixelRatio || 1, 2);
+        let cw = window.innerWidth || 1280, ch = window.innerHeight || 900;
+        const resizeCmd = () => {
+          cw = window.innerWidth || 1280;
+          ch = window.innerHeight || 900;
+          cmdCanvas.width = cw * cdpr;
+          cmdCanvas.height = ch * cdpr;
+          cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+        };
+        resizeCmd();
+        window.addEventListener('resize', resizeCmd);
+
+        const pointer = { x: cw * 0.62, y: ch * 0.42, active: false };
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        });
+        window.addEventListener('mouseleave', () => { pointer.active = false; });
+
+        // Isometric projection helper for the luminous data sheet plane
+        const isoToScreen = (gx, gy, ox, oy, tileW, tileH) => ({
+          x: ox + (gx - gy) * (tileW * 0.5),
+          y: oy + (gx + gy) * (tileH * 0.5)
+        });
+
+        // Draw a 3D isometric glowing cube particle at (cx, cy) with radius s
+        const drawIsoCube = (cx, cy, s, alpha, tone) => {
+          const hw = s * 0.866;
+          const hh = s * 0.5;
+          const topFill = tone === 'ice'
+            ? 'rgba(115, 231, 255, ' + (alpha * 0.24).toFixed(3) + ')'
+            : 'rgba(0, 217, 255, ' + (alpha * 0.20).toFixed(3) + ')';
+          const leftFill = 'rgba(13, 45, 78, ' + (alpha * 0.48).toFixed(3) + ')';
+          const rightFill = 'rgba(54, 123, 255, ' + (alpha * 0.28).toFixed(3) + ')';
+          const edgeStroke = tone === 'ice'
+            ? 'rgba(115, 231, 255, ' + Math.min(0.95, alpha * 0.92).toFixed(3) + ')'
+            : 'rgba(0, 217, 255, ' + Math.min(0.92, alpha * 0.86).toFixed(3) + ')';
+
+          cctx.save();
+          cctx.lineJoin = 'round';
+          cctx.lineWidth = 1.05;
+
+          // Top face
+          cctx.beginPath();
+          cctx.moveTo(cx, cy - s);
+          cctx.lineTo(cx + hw, cy - hh);
+          cctx.lineTo(cx, cy);
+          cctx.lineTo(cx - hw, cy - hh);
+          cctx.closePath();
+          cctx.fillStyle = topFill;
+          cctx.fill();
+          cctx.strokeStyle = edgeStroke;
+          cctx.stroke();
+
+          // Left face
+          cctx.beginPath();
+          cctx.moveTo(cx - hw, cy - hh);
+          cctx.lineTo(cx, cy);
+          cctx.lineTo(cx, cy + s);
+          cctx.lineTo(cx - hw, cy + hh);
+          cctx.closePath();
+          cctx.fillStyle = leftFill;
+          cctx.fill();
+          cctx.stroke();
+
+          // Right face
+          cctx.beginPath();
+          cctx.moveTo(cx, cy);
+          cctx.lineTo(cx + hw, cy - hh);
+          cctx.lineTo(cx + hw, cy + hh);
+          cctx.lineTo(cx, cy + s);
+          cctx.closePath();
+          cctx.fillStyle = rightFill;
+          cctx.fill();
+          cctx.stroke();
+
+          cctx.restore();
+        };
+
+        // Ambient neural network nodes
+        const nodes = [];
+        for (let i = 0; i < 64; i++) {
+          nodes.push({
+            bx: ((i * 173.3 + 29) % 100) / 100,
+            by: ((i * 317.7 + 11) % 100) / 100,
+            z: 0.35 + ((i * 37) % 65) / 100,
+            vx: Math.sin(i * 1.9) * 0.0045,
+            vy: Math.cos(i * 2.4) * 0.0045,
+            r: 1.0 + (i % 3) * 0.55,
+            tone: i % 4 === 0 ? 'ice' : (i % 3 === 0 ? 'blue' : 'cyan')
+          });
+        }
+
+        // Colliding 3D cube particles converging onto isometric data sheet clusters
+        const cubes = [];
+        const clusters = [
+          { gx: 2.2, gy: 1.6 },
+          { gx: 4.5, gy: 3.1 },
+          { gx: 6.8, gy: 2.2 },
+          { gx: 3.4, gy: 5.0 },
+          { gx: 6.0, gy: 4.8 }
+        ];
+        for (let i = 0; i < 42; i++) {
+          const cl = clusters[i % clusters.length];
+          const angle = (i * 2.39996) % (Math.PI * 2);
+          const spread = 0.25 + (i % 5) * 0.28;
+          cubes.push({
+            targetGx: cl.gx + Math.cos(angle) * spread * 0.7,
+            targetGy: cl.gy + Math.sin(angle) * spread * 0.7,
+            startGx: cl.gx + Math.cos(angle + 0.9) * (2.6 + (i % 4) * 0.8),
+            startGy: cl.gy + Math.sin(angle + 0.9) * (2.6 + (i % 4) * 0.8),
+            lift: 14 + (i % 6) * 11,
+            size: 7 + (i % 4) * 2.6,
+            phase: (i * 0.17) % 1,
+            speed: 0.075 + (i % 5) * 0.014,
+            tone: i % 3 === 0 ? 'ice' : 'cyan'
+          });
+        }
+
+        // Incoming data stream pulses traveling along telemetry lines
+        const streams = [];
+        for (let i = 0; i < 14; i++) {
+          streams.push({
+            axis: i % 2 === 0 ? 'x' : 'y',
+            lane: (i % 7) + 0.5,
+            offset: (i * 0.21) % 1,
+            speed: 0.18 + (i % 4) * 0.05
+          });
+        }
+
+        const ct0 = performance.now();
+        const drawCommandCenter = (now) => {
+          const t = (now - ct0) * 0.001;
+          cctx.clearRect(0, 0, cw, ch);
+
+          const pxNorm = (pointer.x / Math.max(1, cw) - 0.5);
+          const pyNorm = (pointer.y / Math.max(1, ch) - 0.5);
+
+          // 1. Luminous Isometric Data Sheet & Telemetry Circuit Grid
+          const ox = cw * 0.52 + pxNorm * 14;
+          const oy = ch * 0.10 + pyNorm * 10;
+          const tileW = Math.max(96, cw * 0.088);
+          const tileH = tileW * 0.5;
+          const gridCols = 8;
+          const gridRows = 8;
+
+          cctx.save();
+          for (let gx = 0; gx < gridCols; gx++) {
+            for (let gy = 0; gy < gridRows; gy++) {
+              const p0 = isoToScreen(gx + 0.08, gy + 0.08, ox, oy, tileW, tileH);
+              const p1 = isoToScreen(gx + 0.92, gy + 0.08, ox, oy, tileW, tileH);
+              const p2 = isoToScreen(gx + 0.92, gy + 0.92, ox, oy, tileW, tileH);
+              const p3 = isoToScreen(gx + 0.08, gy + 0.92, ox, oy, tileW, tileH);
+
+              const distCenter = Math.hypot(gx - 3.8, gy - 3.4);
+              const tileAlpha = Math.max(0.03, 0.24 - distCenter * 0.032);
+
+              cctx.beginPath();
+              cctx.moveTo(p0.x, p0.y);
+              cctx.lineTo(p1.x, p1.y);
+              cctx.lineTo(p2.x, p2.y);
+              cctx.lineTo(p3.x, p3.y);
+              cctx.closePath();
+              cctx.fillStyle = 'rgba(11, 20, 36, ' + (tileAlpha * 1.4).toFixed(3) + ')';
+              cctx.fill();
+              cctx.strokeStyle = 'rgba(0, 217, 255, ' + (tileAlpha * 0.55).toFixed(3) + ')';
+              cctx.lineWidth = 0.85;
+              cctx.stroke();
+            }
+          }
+
+          // Glowing telemetry circuit traces between isometric tiles
+          cctx.lineWidth = 1.0;
+          for (let g = 0; g <= gridCols; g++) {
+            const a = isoToScreen(g, 0, ox, oy, tileW, tileH);
+            const b = isoToScreen(g, gridRows, ox, oy, tileW, tileH);
+            const grad = cctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            grad.addColorStop(0, 'rgba(0, 217, 255, 0)');
+            grad.addColorStop(0.5, 'rgba(0, 217, 255, 0.22)');
+            grad.addColorStop(1, 'rgba(54, 123, 255, 0)');
+            cctx.strokeStyle = grad;
+            cctx.beginPath();
+            cctx.moveTo(a.x, a.y);
+            cctx.lineTo(b.x, b.y);
+            cctx.stroke();
+          }
+          for (let g = 0; g <= gridRows; g++) {
+            const a = isoToScreen(0, g, ox, oy, tileW, tileH);
+            const b = isoToScreen(gridCols, g, ox, oy, tileW, tileH);
+            const grad = cctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            grad.addColorStop(0, 'rgba(115, 231, 255, 0)');
+            grad.addColorStop(0.5, 'rgba(115, 231, 255, 0.18)');
+            grad.addColorStop(1, 'rgba(0, 217, 255, 0)');
+            cctx.strokeStyle = grad;
+            cctx.beginPath();
+            cctx.moveTo(a.x, a.y);
+            cctx.lineTo(b.x, b.y);
+            cctx.stroke();
+          }
+
+          // Incoming holographic data stream pulses along the telemetry grid
+          for (const st of streams) {
+            const prog = (st.offset + t * st.speed) % 1;
+            const gx = st.axis === 'x' ? prog * gridCols : st.lane;
+            const gy = st.axis === 'y' ? prog * gridRows : st.lane;
+            const head = isoToScreen(gx, gy, ox, oy, tileW, tileH);
+            const tail = isoToScreen(
+              st.axis === 'x' ? Math.max(0, gx - 0.9) : gx,
+              st.axis === 'y' ? Math.max(0, gy - 0.9) : gy,
+              ox, oy, tileW, tileH
+            );
+            const sg = cctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+            sg.addColorStop(0, 'rgba(0, 217, 255, 0)');
+            sg.addColorStop(1, 'rgba(115, 231, 255, 0.72)');
+            cctx.strokeStyle = sg;
+            cctx.lineWidth = 1.6;
+            cctx.beginPath();
+            cctx.moveTo(tail.x, tail.y);
+            cctx.lineTo(head.x, head.y);
+            cctx.stroke();
+
+            cctx.fillStyle = 'rgba(115, 231, 255, 0.9)';
+            cctx.beginPath();
+            cctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
+            cctx.fill();
+          }
+          cctx.restore();
+
+          // 2. Ambient Neural Network Nodes & Constellation Edges
+          const projected = nodes.map((n) => {
+            let sx = (((n.bx + n.vx * t) % 1 + 1) % 1) * cw + pxNorm * 22 * n.z;
+            let sy = (((n.by + n.vy * t) % 1 + 1) % 1) * ch + pyNorm * 22 * n.z;
+            const dxp = pointer.x - sx, dyp = pointer.y - sy;
+            const distP = Math.sqrt(dxp * dxp + dyp * dyp);
+            const boost = pointer.active && distP < 210 ? (1 - distP / 210) : 0;
+            if (boost > 0) {
+              sx += dxp * boost * 0.12;
+              sy += dyp * boost * 0.12;
+            }
+            return { sx, sy, z: n.z, r: n.r + boost * 1.1, tone: n.tone, boost };
+          });
+
+          for (let a = 0; a < projected.length; a++) {
+            for (let b = a + 1; b < projected.length; b++) {
+              const dx = projected[a].sx - projected[b].sx;
+              const dy = projected[a].sy - projected[b].sy;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < 20000) {
+                const prox = 1 - Math.sqrt(d2) / 142;
+                const boostEdge = Math.max(projected[a].boost, projected[b].boost);
+                const alpha = prox * (0.12 + boostEdge * 0.22);
+                cctx.strokeStyle = boostEdge > 0.2
+                  ? 'rgba(115, 231, 255, ' + alpha.toFixed(3) + ')'
+                  : 'rgba(0, 217, 255, ' + alpha.toFixed(3) + ')';
+                cctx.lineWidth = 0.65 + boostEdge * 0.5;
+                cctx.beginPath();
+                cctx.moveTo(projected[a].sx, projected[a].sy);
+                cctx.lineTo(projected[b].sx, projected[b].sy);
+                cctx.stroke();
+              }
+            }
+          }
+
+          for (const pt of projected) {
+            const alpha = Math.min(0.92, 0.24 + pt.z * 0.36 + pt.boost * 0.4);
+            cctx.fillStyle = pt.tone === 'ice'
+              ? 'rgba(115, 231, 255, ' + alpha.toFixed(2) + ')'
+              : (pt.tone === 'blue' ? 'rgba(54, 123, 255, ' + alpha.toFixed(2) + ')' : 'rgba(0, 217, 255, ' + alpha.toFixed(2) + ')');
+            cctx.beginPath();
+            cctx.arc(pt.sx, pt.sy, pt.r, 0, Math.PI * 2);
+            cctx.fill();
+          }
+
+          // 3. Glowing 3D Cube Particles Colliding to Form the Luminous Data Sheet
+          const cubeDraws = cubes.map((cb) => {
+            const cycle = (cb.phase + t * cb.speed) % 1;
+            const ease = 1 - Math.pow(1 - Math.min(1, cycle * 1.25), 3);
+            const gx = cb.startGx + (cb.targetGx - cb.startGx) * ease;
+            const gy = cb.startGy + (cb.targetGy - cb.startGy) * ease;
+            const pos = isoToScreen(gx, gy, ox, oy, tileW, tileH);
+            const hoverY = (1 - ease) * cb.lift + Math.sin(t * 1.6 + cb.phase * 12) * 3.5;
+
+            const dxp = pointer.x - pos.x, dyp = pointer.y - (pos.y - hoverY);
+            const distP = Math.sqrt(dxp * dxp + dyp * dyp);
+            const boost = pointer.active && distP < 180 ? (1 - distP / 180) : 0;
+
+            const alpha = cycle > 0.86
+              ? Math.max(0, (1 - (cycle - 0.86) / 0.14) * 0.82)
+              : Math.min(0.88, 0.35 + ease * 0.45 + boost * 0.25);
+
+            return {
+              x: pos.x - dxp * boost * 0.05,
+              y: pos.y - hoverY - dyp * boost * 0.05,
+              baseY: pos.y,
+              size: cb.size + boost * 2.2,
+              alpha,
+              tone: cb.tone,
+              impact: cycle > 0.72 && cycle < 0.88 ? (cycle - 0.72) / 0.16 : -1
+            };
+          });
+
+          // Painter's sort back-to-front by baseY
+          cubeDraws.sort((a, b) => a.baseY - b.baseY);
+          for (const cd of cubeDraws) {
+            if (cd.impact >= 0) {
+              cctx.save();
+              cctx.strokeStyle = 'rgba(115, 231, 255, ' + ((1 - cd.impact) * 0.45).toFixed(3) + ')';
+              cctx.lineWidth = 1;
+              cctx.beginPath();
+              cctx.ellipse(cd.x, cd.baseY, cd.size * (1 + cd.impact * 1.4), cd.size * 0.52 * (1 + cd.impact * 1.4), 0, 0, Math.PI * 2);
+              cctx.stroke();
+              cctx.restore();
+            }
+            drawIsoCube(cd.x, cd.y, cd.size, cd.alpha, cd.tone);
+          }
+
+          if (!reducedMotion) requestAnimationFrame(drawCommandCenter);
+        };
+        drawCommandCenter(ct0);
+      }
+
+      // 1. Hero Hyper-Stream Data Funnel & Schema Singularity (1,540 particles)
+      const heroCanvas = document.getElementById('hero-particles');
+      const heroBanner = document.getElementById('hero-banner');
+      if (heroCanvas && heroBanner) {
+        const ctx = heroCanvas.getContext('2d');
+        const pts = [];
+        const N = 240;
+        for (let i = 0; i < N; i++) {
+          const y = 1 - (i / (N - 1)) * 2;
+          const r = Math.sqrt(1 - y * y);
+          const theta = Math.PI * (3 - Math.sqrt(5)) * i;
+          pts.push({
+            x: Math.cos(theta) * r,
+            y,
+            z: Math.sin(theta) * r,
+            c: i % 6 === 0 ? '#21C45D' : (i % 5 === 0 ? '#876BFF' : (i % 3 === 0 ? '#73E7FF' : '#00D9FF'))
+          });
+        }
+
+        // 920 helical data-ingestion stream particles funneling into the Schema Core
+        const funnelPts = [];
+        for (let i = 0; i < 920; i++) {
+          const u1 = (i * 0.6180339) % 1;
+          const u2 = (i * 0.381966) % 1;
+          funnelPts.push({
+            lane: i % 6,
+            progress: u1,
+            speed: 0.14 + u2 * 0.22,
+            radialOffset: (u2 - 0.5) * 2.1,
+            swirlPhase: (i * 0.7548) % (Math.PI * 2),
+            size: 0.8 + (i % 4) * 0.42,
+            hue: i % 9 === 0 ? '#21C45D' : (i % 5 === 0 ? '#876BFF' : (i % 3 === 0 ? '#73E7FF' : '#00D9FF'))
+          });
+        }
+
+        // 380 ambient telemetry starfield particles
+        const starPts = [];
+        for (let i = 0; i < 380; i++) {
+          starPts.push({
+            rx: (i * 0.6180339) % 1,
+            ry: (i * 0.7548776) % 1,
+            r: 0.55 + (i % 4) * 0.32,
+            phase: i * 0.41,
+            hue: i % 3 === 0 ? '#73E7FF' : '#00D9FF'
+          });
+        }
+
+        let rotY = 0, rotX = 0.25, targetRX = 0.25, targetRY = 0;
+        let w = 0, h = 0;
+        const resizeHero = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = heroBanner.clientWidth;
+          h = heroBanner.clientHeight;
+          heroCanvas.width = w * dpr;
+          heroCanvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeHero();
+        if (window.ResizeObserver) new ResizeObserver(resizeHero).observe(heroBanner);
+        else window.addEventListener('resize', resizeHero);
+        heroBanner.addEventListener('mousemove', (e) => {
+          const r = heroBanner.getBoundingClientRect();
+          targetRY = ((e.clientX - r.left) / r.width - 0.5) * 0.65;
+          targetRX = 0.25 + ((e.clientY - r.top) / r.height - 0.5) * 0.45;
+        });
+
+        const ht0 = performance.now();
+        const drawHero = (now) => {
+          const t = ((now || performance.now()) - ht0) * 0.001;
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.84;
+          const cy = h * 0.52;
+          const rad = Math.min(w, h) * 0.44;
+          if (!reducedMotion) {
+            rotY += 0.005 + (targetRY - rotY * 0.02) * 0.02;
+            rotX += (targetRX - rotX) * 0.05;
+          }
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Core aura
+          const aura = ctx.createRadialGradient(cx, cy, rad * 0.08, cx, cy, rad * 2.8);
+          aura.addColorStop(0, 'rgba(115, 231, 255, 0.34)');
+          aura.addColorStop(0.28, 'rgba(0, 217, 255, 0.16)');
+          aura.addColorStop(0.62, 'rgba(135, 107, 255, 0.07)');
+          aura.addColorStop(1, 'rgba(3, 6, 13, 0)');
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, w, h);
+
+          // Ambient telemetry starfield
+          for (const st of starPts) {
+            const tw = 0.22 + 0.42 * (0.5 + 0.5 * Math.sin(t * 1.8 + st.phase));
+            ctx.fillStyle = st.hue;
+            ctx.globalAlpha = tw;
+            ctx.beginPath();
+            ctx.arc(st.rx * w, st.ry * h, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 3 Schema-Validation Rings around Singularity Core
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const ringR = rad * (1.28 + rIdx * 0.34);
+            ctx.strokeStyle = rIdx === 1 ? 'rgba(135, 107, 255, 0.24)' : 'rgba(0, 217, 255, 0.22)';
+            ctx.globalAlpha = 1;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, ringR * 0.58, ringR, -0.22 + rIdx * 0.18, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // 920 Helical Data-Ingestion Funnel Particles streaming into the Schema Core
+          for (const fp of funnelPts) {
+            const p = (fp.progress + t * fp.speed) % 1;
+            const startX = w * 0.46;
+            const x = startX + (cx - startX) * Math.pow(p, 0.85);
+            const spread = (1 - p) * h * 0.56 + rad * 0.12;
+            const swirl = fp.swirlPhase + p * Math.PI * 3.4 - t * 1.4;
+            const y = cy + Math.sin(swirl + fp.lane) * spread * 0.52 + fp.radialOffset * (1 - p) * 24;
+            const alpha = Math.sin(p * Math.PI) * 0.82;
+            ctx.fillStyle = fp.hue;
+            ctx.globalAlpha = Math.max(0.08, alpha);
+            ctx.beginPath();
+            ctx.arc(x, y, fp.size * (0.65 + p * 0.7), 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 3D Validated Core Lattice
+          const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+          const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+          const projected = pts.map((p) => {
+            const x1 = p.x * cosY - p.z * sinY;
+            const z1 = p.z * cosY + p.x * sinY;
+            const y2 = p.y * cosX - z1 * sinX;
+            const z2 = z1 * cosX + p.y * sinX;
+            const scale = 2.4 / (2.4 - z2 * 0.6);
+            return { sx: cx + x1 * rad * scale, sy: cy + y2 * rad * scale, z: z2, c: p.c, s: scale };
+          });
+
+          ctx.globalAlpha = 1;
+          for (let i = 0; i < projected.length; i++) {
+            const a = projected[i];
+            if (a.z < -0.15) continue;
+            for (let j = i + 1; j < Math.min(i + 14, projected.length); j++) {
+              const b = projected[j];
+              if (b.z < -0.15) continue;
+              const dx = a.sx - b.sx, dy = a.sy - b.sy;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < 1100) {
+                ctx.strokeStyle = 'rgba(0, 217, 255,' + ((1 - d2 / 1100) * 0.24).toFixed(3) + ')';
+                ctx.lineWidth = 0.75;
+                ctx.beginPath();
+                ctx.moveTo(a.sx, a.sy);
+                ctx.lineTo(b.sx, b.sy);
+                ctx.stroke();
+              }
+            }
+          }
+          for (const p of projected) {
+            const alpha = Math.max(0.18, Math.min(0.95, (p.z + 1.1) * 0.45));
+            ctx.fillStyle = p.c;
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, 1.35 * p.s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+          ctx.globalAlpha = 1;
+          if (!reducedMotion) requestAnimationFrame(drawHero);
+        };
+        drawHero(ht0);
+      }
+
+      // 2. Dropzone Black-Hole Gravitational Center: Warped Spatial Distortion, Swirling Dark Energy & Event Horizon
+      const dzCanvas = document.getElementById('dropzone-tunnel');
+      const dropzone = document.getElementById('dropzone-area');
+      let tunnelBoost = 1;
+      if (dzCanvas && dropzone) {
+        const dctx = dzCanvas.getContext('2d');
+        const count = 96;
+        const stream = [];
+        for (let i = 0; i < count; i++) {
+          stream.push({
+            angle: (i / count) * Math.PI * 2 * 4,
+            dist: 0.14 + ((i * 0.6180339) % 0.86),
+            speed: 0.0024 + (i % 5) * 0.0007,
+            size: 1.0 + (i % 3) * 0.65,
+            color: i % 5 === 0 ? '#876BFF' : (i % 3 === 0 ? '#73E7FF' : (i % 2 === 0 ? '#00D9FF' : '#367BFF'))
+          });
+        }
+        let dw = 0, dh = 0;
+        const resizeDz = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dw = dropzone.clientWidth;
+          dh = dropzone.clientHeight;
+          dzCanvas.width = dw * dpr;
+          dzCanvas.height = dh * dpr;
+          dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resizeDz();
+        window.addEventListener('resize', resizeDz);
+
+        const dt0 = performance.now();
+        const drawTunnel = (now) => {
+          const t = ((now || performance.now()) - dt0) * 0.001;
+          dctx.clearRect(0, 0, dw, dh);
+          const cx = dw * 0.5;
+          const cy = dh * 0.28;
+          const maxR = Math.max(dw, dh) * 0.62;
+
+          // A. Warped Spatial Distortion Lines (gravitational lensing grid)
+          dctx.save();
+          const gridLines = 10;
+          for (let i = -gridLines; i <= gridLines; i++) {
+            const baseY = cy + i * (dh * 0.085);
+            dctx.beginPath();
+            for (let s = 0; s <= 32; s++) {
+              const px = (s / 32) * dw;
+              const dx = px - cx;
+              const dy = baseY - cy;
+              const d = Math.hypot(dx, dy);
+              const pull = Math.exp(-d / (maxR * 0.34)) * 34;
+              const wx = px - (dx / Math.max(24, d)) * pull * 0.55;
+              const wy = baseY - (dy / Math.max(24, d)) * pull;
+              if (s === 0) dctx.moveTo(wx, wy);
+              else dctx.lineTo(wx, wy);
+            }
+            dctx.strokeStyle = Math.abs(i) <= 2 ? 'rgba(0, 217, 255, 0.14)' : 'rgba(54, 123, 255, 0.08)';
+            dctx.lineWidth = 0.85;
+            dctx.stroke();
+          }
+
+          // Radial spacetime distortion rays
+          for (let rIdx = 0; rIdx < 16; rIdx++) {
+            const baseAng = (rIdx / 16) * Math.PI * 2 + t * 0.04 * tunnelBoost;
+            dctx.beginPath();
+            for (let seg = 1; seg <= 14; seg++) {
+              const frac = seg / 14;
+              const rad = 36 + frac * maxR;
+              const swirl = baseAng + (1 - frac) * 0.95;
+              const rx = cx + Math.cos(swirl) * rad;
+              const ry = cy + Math.sin(swirl) * rad * 0.68;
+              if (seg === 1) dctx.moveTo(rx, ry);
+              else dctx.lineTo(rx, ry);
+            }
+            dctx.strokeStyle = rIdx % 2 === 0 ? 'rgba(0, 217, 255, 0.11)' : 'rgba(135, 107, 255, 0.08)';
+            dctx.lineWidth = 0.8;
+            dctx.stroke();
+          }
+
+          // B. Swirling Dark Energy Ribbons & Accretion Disk
+          for (let arm = 0; arm < 5; arm++) {
+            const armOffset = (arm / 5) * Math.PI * 2 + t * 0.42 * tunnelBoost;
+            dctx.beginPath();
+            for (let step = 0; step <= 28; step++) {
+              const u = step / 28;
+              const rad = 32 + u * (maxR * 0.68);
+              const ang = armOffset - u * 2.85;
+              const sx = cx + Math.cos(ang) * rad;
+              const sy = cy + Math.sin(ang) * rad * 0.66;
+              if (step === 0) dctx.moveTo(sx, sy);
+              else dctx.lineTo(sx, sy);
+            }
+            const grad = dctx.createRadialGradient(cx, cy, 28, cx, cy, maxR * 0.65);
+            grad.addColorStop(0, 'rgba(115, 231, 255, 0.36)');
+            grad.addColorStop(0.45, 'rgba(54, 123, 255, 0.16)');
+            grad.addColorStop(1, 'rgba(3, 6, 13, 0)');
+            dctx.strokeStyle = grad;
+            dctx.lineWidth = 2.2;
+            dctx.stroke();
+          }
+
+          // C. Luminous Event Horizon Ring & Singularity Void
+          const horizonGrad = dctx.createRadialGradient(cx, cy, 24, cx, cy, 88);
+          horizonGrad.addColorStop(0, 'rgba(2, 4, 10, 0.96)');
+          horizonGrad.addColorStop(0.42, 'rgba(2, 4, 10, 0.92)');
+          horizonGrad.addColorStop(0.56, 'rgba(0, 217, 255, 0.42)');
+          horizonGrad.addColorStop(0.72, 'rgba(135, 107, 255, 0.20)');
+          horizonGrad.addColorStop(1, 'rgba(3, 6, 13, 0)');
+          dctx.fillStyle = horizonGrad;
+          dctx.beginPath();
+          dctx.arc(cx, cy, 88, 0, Math.PI * 2);
+          dctx.fill();
+          dctx.restore();
+
+          // D. Gravitational Infall Particles spiraling into the Event Horizon
+          for (const p of stream) {
+            if (!reducedMotion) {
+              p.dist -= p.speed * tunnelBoost * (1.55 - p.dist * 0.7);
+              p.angle += (0.0045 + (1 - p.dist) * 0.014) * tunnelBoost;
+              if (p.dist < 0.07) {
+                p.dist = 1;
+                p.angle = Math.random() * Math.PI * 2;
+              }
+            }
+            const r = p.dist * maxR;
+            const x = cx + Math.cos(p.angle) * r;
+            const y = cy + Math.sin(p.angle) * r * 0.68;
+            const prevR = Math.min(maxR, (p.dist + 0.035) * maxR);
+            const px = cx + Math.cos(p.angle - 0.08) * prevR;
+            const py = cy + Math.sin(p.angle - 0.08) * prevR * 0.68;
+
+            const alpha = Math.sin(p.dist * Math.PI) * 0.74;
+            dctx.strokeStyle = p.color;
+            dctx.globalAlpha = Math.max(0.08, alpha * 0.65);
+            dctx.lineWidth = p.size * 0.85;
+            dctx.beginPath();
+            dctx.moveTo(px, py);
+            dctx.lineTo(x, y);
+            dctx.stroke();
+
+            dctx.fillStyle = p.color;
+            dctx.globalAlpha = Math.max(0.1, alpha);
+            dctx.beginPath();
+            dctx.arc(x, y, p.size * (0.55 + (1 - p.dist) * 0.65), 0, Math.PI * 2);
+            dctx.fill();
+          }
+          dctx.globalAlpha = 1;
+          if (!reducedMotion) requestAnimationFrame(drawTunnel);
+        };
+        drawTunnel(dt0);
+
+        dropzone.addEventListener('mouseenter', () => { tunnelBoost = 2.1; });
+        dropzone.addEventListener('mouseleave', () => { tunnelBoost = 1; });
+      }
+
+      const steps = [1, 2, 3];
+      const statusLabel = document.getElementById('wizard-status-label');
+      const tabs = document.querySelectorAll('.wizard-tab');
+
+      function setStep(targetStep) {
+        steps.forEach((n) => {
+          const panel = document.getElementById('wizard-step-' + n);
+          if (panel) {
+            panel.hidden = n !== targetStep;
+            if (n === targetStep && !reducedMotion) {
+              panel.classList.remove('animate-enter');
+              void panel.offsetWidth;
+              panel.classList.add('animate-enter');
+            }
+          }
+        });
+
+        tabs.forEach((tab) => {
+          const n = Number(tab.getAttribute('data-step-tab'));
+          const badge = tab.querySelector('.step-badge');
+          const title = tab.querySelector('.font-label');
+          if (n === targetStep) {
+            tab.setAttribute('aria-current', 'step');
+            tab.classList.add('bg-surface-highest', 'border-outline-luminous');
+            tab.classList.remove('bg-transparent', 'border-transparent');
+            if (badge) {
+              badge.classList.add('bg-electric-cyan', 'text-on-electric-cyan');
+              badge.classList.remove('bg-surface-elevated', 'border', 'border-outline', 'text-on-surface-muted');
+            }
+            if (title) {
+              title.classList.add('text-on-surface');
+              title.classList.remove('text-on-surface-muted');
+            }
+          } else {
+            tab.removeAttribute('aria-current');
+            tab.classList.remove('bg-surface-highest', 'border-outline-luminous');
+            tab.classList.add('bg-transparent', 'border-transparent');
+            if (badge) {
+              badge.classList.remove('bg-electric-cyan', 'text-on-electric-cyan');
+              badge.classList.add('bg-surface-elevated', 'border', 'border-outline', 'text-on-surface-muted');
+            }
+            if (title) {
+              title.classList.remove('text-on-surface');
+              title.classList.add('text-on-surface-muted');
+            }
+          }
+        });
+
+        if (statusLabel) statusLabel.textContent = 'STEP ' + targetStep + ' OF 3';
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setStep(Number(tab.getAttribute('data-step-tab')));
+        });
+      });
+
+      document.getElementById('to-step-2-btn')?.addEventListener('click', () => setStep(2));
+      document.getElementById('back-to-1-btn')?.addEventListener('click', () => setStep(1));
+      document.getElementById('to-step-3-btn')?.addEventListener('click', () => setStep(3));
+      document.getElementById('back-to-2-btn')?.addEventListener('click', () => setStep(2));
+
+      // Dropzone & Sample Selection
+      const fileInput = document.getElementById('file-input');
+      const stagedName = document.getElementById('staged-file-name');
+      const stagedBadge = document.getElementById('staged-file-badge');
+      const stagedMeta = document.getElementById('staged-file-meta');
+      const schemaSummary = document.getElementById('schema-file-summary');
+      const scanBeam = document.getElementById('staged-scan-beam');
+
+      function updateStagedFile(name, ext, meta) {
+        if (stagedName) stagedName.textContent = name;
+        if (stagedBadge) stagedBadge.textContent = ext.toUpperCase();
+        if (stagedMeta) stagedMeta.textContent = meta + ' (Illustrative preview)';
+        if (schemaSummary) schemaSummary.textContent = name + ' • 6 key columns shown';
+        if (scanBeam && !reducedMotion) {
+          scanBeam.classList.remove('animate-scan-sweep');
+          void scanBeam.offsetWidth;
+          scanBeam.classList.add('animate-scan-sweep');
+        }
+      }
+
+      dropzone?.addEventListener('click', () => fileInput?.click());
+      dropzone?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput?.click();
+        }
+      });
+      dropzone?.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        tunnelBoost = 3.2;
+        dropzone.classList.add('border-electric-cyan');
+      });
+      dropzone?.addEventListener('dragleave', () => {
+        tunnelBoost = 1;
+        dropzone.classList.remove('border-electric-cyan');
+      });
+      dropzone?.addEventListener('drop', (e) => {
+        e.preventDefault();
+        tunnelBoost = 1;
+        dropzone.classList.remove('border-electric-cyan');
+        const f = e.dataTransfer?.files?.[0];
+        if (f) {
+          const ext = (f.name.split('.').pop() || 'CSV').toUpperCase();
+          const sizeMb = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+          updateStagedFile(f.name, ext, 'Ready to parse • ' + sizeMb);
+        }
+      });
+      fileInput?.addEventListener('change', () => {
+        const f = fileInput.files?.[0];
+        if (f) {
+          const ext = (f.name.split('.').pop() || 'CSV').toUpperCase();
+          const sizeMb = (f.size / (1024 * 1024)).toFixed(2) + ' MB';
+          updateStagedFile(f.name, ext, 'Ready to parse • ' + sizeMb);
+        }
+      });
+
+      document.querySelectorAll('.sample-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parts = (btn.getAttribute('data-sample') || '').split('|');
+          if (parts.length === 3) {
+            updateStagedFile(parts[0], parts[1], parts[2]);
+            document.querySelectorAll('.sample-btn').forEach((b) => {
+              b.classList.remove('border-outline-luminous');
+              b.classList.add('border-outline');
+              const icon = b.querySelector('.material-symbols-outlined');
+              if (icon) {
+                icon.textContent = 'add_circle';
+                icon.classList.remove('text-electric-cyan');
+                icon.classList.add('text-on-surface-muted');
+              }
+            });
+            btn.classList.add('border-outline-luminous');
+            btn.classList.remove('border-outline');
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.textContent = 'check_circle';
+              icon.classList.add('text-electric-cyan');
+              icon.classList.remove('text-on-surface-muted');
+            }
+          }
+        });
+      });
+
+      // Ingestion Submit (multi-stage animated pipeline)
+      const ingestBtn = document.getElementById('ingest-submit-btn');
+      const progressBox = document.getElementById('ingest-progress-box');
+      const statusText = document.getElementById('ingest-status-text');
+      const percentText = document.getElementById('ingest-percent-text');
+      ingestBtn?.addEventListener('click', () => {
+        if (progressBox) progressBox.hidden = false;
+        const bar = progressBox?.querySelector('.animate-progress');
+        if (bar && !reducedMotion) {
+          bar.classList.remove('animate-progress');
+          void bar.offsetWidth;
+          bar.classList.add('animate-progress');
+        }
+        if (reducedMotion) {
+          if (statusText) statusText.textContent = 'Dataset ingested — ready for Data Health & Cleaning Studio';
+          if (percentText) percentText.textContent = '100%';
+          ingestBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Ingested</span>';
+          return;
+        }
+        const stages = [
+          { pct: '28%', msg: 'Streaming dataset to FastAPI...' },
+          { pct: '64%', msg: 'Inferring column types & null rates...' },
+          { pct: '100%', msg: 'Dataset ingested — ready for Data Health & Cleaning Studio' }
+        ];
+        let idx = 0;
+        if (statusText) statusText.textContent = stages[0].msg;
+        if (percentText) percentText.textContent = stages[0].pct;
+        const timer = setInterval(() => {
+          idx++;
+          if (idx < stages.length) {
+            if (statusText) statusText.textContent = stages[idx].msg;
+            if (percentText) percentText.textContent = stages[idx].pct;
+          }
+          if (idx >= stages.length - 1) {
+            clearInterval(timer);
+            ingestBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Ingested</span>';
+          }
+        }, 280);
+      });
+    })();
+  </script>
+
+  <!-- GLOBAL NEURAL NETWORK TRANSITION SEQUENCE -->
+  <script>
+    (function () {
+      if (window.__neuralTransitionInit) return;
+      window.__neuralTransitionInit = true;
+      var ROUTES = {
+        'overview': { label: 'Intelligence Overview', href: '../intelligence-overview/IntelligenceOverview.html' },
+        'projects': { label: 'Projects Workspace', href: '../intelligence-overview/IntelligenceOverview.html' },
+        '1. upload data': { label: 'Upload Data', href: '../data-ingestion-wizard/DataIngestionWizard.html' },
+        '2. data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        'data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        '3. ai cleaning': { label: 'AI Cleaning', href: '../ai-cleaning/AiCleaning.html' },
+        '4. analysis goal': { label: 'Analysis Goal', href: '../analysis-goal/AnalysisGoal.html' },
+        '5. insights': { label: 'Insights', href: '../insights/Insights.html' },
+        '6. predictions': { label: 'Predictions', href: null },
+        '7. final report': { label: 'Final Report', href: null },
+        'ai analyst': { label: 'AI Analyst', href: null }
+      };
+      var currentTitle = document.title.split('—')[0].trim() || 'Upload Data';
+      var overlay = null, rafId = null, scrollProgress = 0, targetHref = null;
+      function buildOverlay() {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'neural-transition-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.className = 'fixed inset-0 z-50 flex flex-col bg-void-bg/95 backdrop-blur-xl transition-opacity duration-300 opacity-0';
+        overlay.hidden = true;
+        overlay.innerHTML =
+          '<canvas id="nt-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>' +
+          '<div class="relative z-10 h-16 px-5 lg:px-8 border-b border-outline-luminous bg-midnight-bg/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-electric-cyan animate-neural-pulse shrink-0"></span><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan hidden sm:inline">Neural Sequence</span><span id="nt-route-label" class="font-headline text-title-md text-on-surface truncate"></span></div>' +
+            '<div class="flex items-center gap-3 shrink-0">' +
+              '<span id="nt-pct" class="font-mono text-mono-sm text-ice-blue tabular-nums w-10 text-right">0%</span>' +
+              '<button type="button" id="nt-enter-top" class="cta-glow inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue"><span>Enter Workspace</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>' +
+              '<button type="button" id="nt-close" aria-label="Close transition" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 h-0.5 w-full bg-surface-elevated shrink-0"><div id="nt-progress-bar" class="h-full bg-gradient-to-r from-electric-cyan via-ice-blue to-neural-violet transition-[width] duration-150" style="width: 12%"></div></div>' +
+          '<div id="nt-scroller" class="relative z-10 flex-1 overflow-y-auto px-6 py-10"><div class="max-w-2xl mx-auto flex flex-col gap-24 pb-24">' +
+            '<div class="text-center flex flex-col items-center gap-2 pt-4"><span class="font-handwriting text-[22px] text-ice-blue">Scroll through the glowing neural nodes to materialize the next stage</span><span class="material-symbols-outlined text-[20px] text-electric-cyan animate-bounce">keyboard_double_arrow_down</span></div>' +
+            '<article data-nt-card="0" class="nt-stage-card glass-panel rounded-lg border border-electric-cyan p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan">Node 01 · Synaptic Handshake</span><span class="font-handwriting text-[18px] text-ice-blue">Context locked</span></div><h3 id="nt-s1-title" class="font-headline text-headline-md text-on-surface">Detaching Source Telemetry</h3><p class="font-body text-body-md text-on-surface-muted">Preserving uploaded schema, column types, and active pipeline state.</p></article>' +
+            '<article data-nt-card="1" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue">Node 02 · Neural Pathway Routing</span><span class="font-handwriting text-[18px] text-ice-blue">72 synapses firing</span></div><h3 class="font-headline text-headline-md text-on-surface">Propagating Feature Embeddings</h3><p class="font-body text-body-md text-on-surface-muted">Mapping schema relationships and quality signals across glowing neural layers.</p></article>' +
+            '<article data-nt-card="2" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-neural-violet">Node 03 · Latent Signal Calibration</span><span class="font-handwriting text-[18px] text-ice-blue">Zero drift verified</span></div><h3 class="font-headline text-headline-md text-on-surface">Aligning Analytical Precision</h3><p class="font-body text-body-md text-on-surface-muted">Synchronizing interactive charts, confidence intervals, and diagnostic KPIs.</p></article>' +
+            '<article data-nt-card="3" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-success">Node 04 · Workspace Materialization</span><span class="font-handwriting text-[18px] text-success">Ready to arrive</span></div><h3 id="nt-s4-title" class="font-headline text-headline-md text-on-surface">Destination Neural Core Ready</h3><div><button type="button" id="nt-enter-bottom" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue"><span id="nt-enter-label">Enter Workspace</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></article>' +
+          '</div></div>';
+        document.body.appendChild(overlay);
+        var scroller = overlay.querySelector('#nt-scroller');
+        var cards = overlay.querySelectorAll('[data-nt-card]');
+        scroller.addEventListener('scroll', function () {
+          var max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+          scrollProgress = Math.max(0, Math.min(1, scroller.scrollTop / max));
+          var pct = Math.round(scrollProgress * 100);
+          overlay.querySelector('#nt-progress-bar').style.width = Math.max(10, pct) + '%';
+          overlay.querySelector('#nt-pct').textContent = pct + '%';
+          var activeIdx = Math.min(3, Math.floor(scrollProgress * 3.6));
+          cards.forEach(function (c, i) { c.classList.toggle('border-electric-cyan', i === activeIdx); c.classList.toggle('border-outline-luminous', i !== activeIdx); });
+        });
+        function complete() { if (targetHref) window.location.href = targetHref; else closeOverlay(); }
+        function closeOverlay() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } overlay.classList.add('opacity-0'); setTimeout(function () { overlay.hidden = true; }, 220); }
+        overlay.querySelector('#nt-close').addEventListener('click', closeOverlay);
+        overlay.querySelector('#nt-enter-top').addEventListener('click', complete);
+        overlay.querySelector('#nt-enter-bottom').addEventListener('click', complete);
+        return overlay;
+      }
+      function startCanvas() {
+        var canvas = document.getElementById('nt-canvas'); if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d'), w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var nodes = [];
+        for (var l = 0; l < 5; l++) for (var n = 0; n < 14; n++) {
+          var ang = (n / 14) * Math.PI * 2 + l * 0.45, rad = 0.25 + (n % 3) * 0.22;
+          nodes.push({ layer: l, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z: l / 4, seed: (l * 17 + n) * 0.37, hue: (l + n) % 4 === 0 ? 'violet' : 'cyan' });
+        }
+        var t0 = performance.now();
+        function frame(now) {
+          var t = (now - t0) * 0.001; ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5, cy = h * 0.5, scale = Math.min(w, h) * (0.55 + scrollProgress * 0.45), activeLayer = scrollProgress * 4;
+          var proj = nodes.map(function (nd) {
+            var persp = 1.6 / Math.max(0.35, 1.6 - (nd.z - scrollProgress * 0.65) * 0.9);
+            var rx = nd.x * Math.cos(t * 0.22 + nd.layer * 0.3) - nd.y * Math.sin(t * 0.22 + nd.layer * 0.3);
+            var ry = nd.x * Math.sin(t * 0.22 + nd.layer * 0.3) + nd.y * Math.cos(t * 0.22 + nd.layer * 0.3);
+            return { sx: cx + rx * scale * persp, sy: cy + ry * scale * persp, layer: nd.layer, hue: nd.hue, glow: Math.max(0.2, 1 - Math.abs(nd.layer - activeLayer) * 0.45), pulse: 0.5 + 0.5 * Math.sin(t * 2.8 + nd.seed) };
+          });
+          for (var i = 0; i < proj.length; i++) for (var j = i + 1; j < proj.length; j++) {
+            if (Math.abs(proj[i].layer - proj[j].layer) !== 1) continue;
+            var dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+            if (dx * dx + dy * dy < 32000) { ctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.08 + proj[i].glow * 0.18).toFixed(3) + ')'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke(); }
+          }
+          for (var k = 0; k < proj.length; k++) {
+            var p = proj[k]; ctx.fillStyle = p.hue === 'violet' ? 'rgba(135, 107, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')' : 'rgba(0, 217, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, (2.2 + p.pulse * 2.2) * p.glow, 0, Math.PI * 2); ctx.fill();
+          }
+          rafId = requestAnimationFrame(frame);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      window.launchNeuralTransition = function (fromLabel, toLabel, href) {
+        var el = buildOverlay(); targetHref = href || null; scrollProgress = 0;
+        el.querySelector('#nt-route-label').textContent = (fromLabel || currentTitle) + '  →  ' + (toLabel || 'Next Workspace');
+        el.querySelector('#nt-s1-title').textContent = 'Detaching ' + (fromLabel || currentTitle) + ' Context';
+        el.querySelector('#nt-s4-title').textContent = (toLabel || 'Next Workspace') + ' Neural Core Ready';
+        el.querySelector('#nt-enter-label').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-enter-top').querySelector('span').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-scroller').scrollTop = 0; el.hidden = false;
+        requestAnimationFrame(function () { el.classList.remove('opacity-0'); });
+        startCanvas();
+      };
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('a, button'); if (!target || target.closest('#neural-transition-overlay') || target.id === 'sidebar-toggle') return;
+        var text = (target.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^(back:|next:|continue to)\s*/i, '').trim();
+        var match = ROUTES[text];
+        if (!match && target.matches('footer button')) Object.keys(ROUTES).forEach(function (k) { if (!match && text.indexOf(k) !== -1) match = ROUTES[k]; });
+        if (match) { e.preventDefault(); window.launchNeuralTransition(currentTitle, match.label, match.href); }
+      });
+    })();
+  </script>
+
+
+</body></html>

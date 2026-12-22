@@ -1,0 +1,1461 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Learning Laboratory — DataMind AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cebfe37876827137===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#03060D',
+        'space-bg': '#070C16',
+        'midnight-bg': '#0B1220',
+        'surface-base': '#0D1625',
+        'surface-elevated': '#111E30',
+        'surface-highest': '#14243A',
+        'on-surface': '#F4F6FC',
+        'on-surface-muted': '#A5AEC2',
+        'on-surface-subtle': '#758198',
+        'electric-cyan': '#00D9FF',
+        'on-electric-cyan': '#001F26',
+        'ice-blue': '#73E7FF',
+        'on-ice-blue': '#001F26',
+        'neural-blue': '#367BFF',
+        'on-neural-blue': '#1A1A1A',
+        'neural-violet': '#876BFF',
+        'on-neural-violet': '#1C0062',
+        'outline': '#23354D',
+        'outline-luminous': '#1A4E6B',
+        'success': '#21C45D',
+        'on-success': '#002109',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'info': '#00D9FF',
+        'on-info': '#001F26',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .font-handwriting { font-family: 'Caveat', cursive; letter-spacing: 0.015em; }
+    /* Hybrid typography: Caveat handwriting on hero & section headers + AI callouts; crisp sans & mono for data & controls */
+    h1, .text-display-lg, h2, .text-headline-md, .text-headline-sm, .font-handwriting {
+      font-family: 'Caveat', cursive !important;
+      letter-spacing: 0.016em;
+    }
+    h1, .text-display-lg { font-weight: 700; font-size: 3.1rem !important; line-height: 1.06 !important; }
+    h2, .text-headline-md { font-weight: 700; font-size: 1.85rem !important; line-height: 1.15 !important; }
+    .text-headline-sm { font-weight: 700; font-size: 1.55rem !important; line-height: 1.2 !important; }
+    body, .font-body, .font-label { font-family: 'Inter', system-ui, sans-serif; }
+    .font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .sidebar-collapsed { width: 72px !important; }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .sidebar-extra { display: none !important; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    .hero-atmosphere {
+      background-image:
+        radial-gradient(ellipse 65% 80% at 15% 0%, rgba(0, 217, 255, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 85% 15%, rgba(135, 107, 255, 0.10) 0%, transparent 60%),
+        linear-gradient(to right, rgba(35, 53, 77, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 53, 77, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .hero-core-glow {
+      background: radial-gradient(circle at 74% 52%, rgba(0, 217, 255, 0.14) 0%, rgba(135, 107, 255, 0.06) 32%, transparent 62%);
+      pointer-events: none;
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(17, 30, 48, 0.78) 0%, rgba(13, 22, 37, 0.92) 100%);
+      border-top-color: rgba(0, 217, 255, 0.42);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.12), 0 12px 32px -12px rgba(3, 6, 13, 0.85);
+      backdrop-filter: blur(12px);
+      transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 260ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-panel:hover {
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.24), 0 16px 40px -12px rgba(0, 217, 255, 0.18);
+    }
+    .algo-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .algo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 217, 255, 0.11), transparent 65%);
+      transition: opacity 220ms ease-out;
+    }
+    .algo-card:hover::before {
+      opacity: 1;
+    }
+    .algo-card:hover {
+      transform: translateY(-2px);
+      border-color: #00D9FF;
+    }
+    .algo-arrow {
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .algo-card:hover .algo-arrow {
+      transform: translateX(3px);
+    }
+    .cta-glow {
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .cta-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -6px rgba(0, 217, 255, 0.55);
+    }
+    @keyframes surfaceEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes neuralPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .animate-enter {
+      animation: surfaceEnter 460ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .delay-1 { animation-delay: 60ms; }
+    .delay-2 { animation-delay: 120ms; }
+    .animate-neural-pulse {
+      animation: neuralPulse 2.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-neural-pulse { animation: none !important; }
+      .algo-card:hover, .algo-card:hover .algo-arrow { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-void-bg text-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
+
+  <div class="min-h-screen flex bg-space-bg">
+
+    <!-- GLOBAL COLLAPSIBLE SIDEBAR -->
+    <aside id="app-sidebar" class="w-60 shrink-0 min-h-screen bg-midnight-bg border-r border-outline flex flex-col justify-between transition-[width] duration-surface-enter hidden lg:flex">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
+          <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <div class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" stroke="#00D9FF" stroke-width="1.75"></circle>
+                <circle cx="5" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="5" cy="18" r="2" stroke="#367BFF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="18" r="2" stroke="#876BFF" stroke-width="1.5"></circle>
+                <path d="M6.7 7.4L9.8 10.2M17.3 7.4L14.2 10.2M6.7 16.6L9.8 13.8M17.3 16.6L14.2 13.8" stroke="#00D9FF" stroke-width="1.25" stroke-opacity="0.75"></path>
+              </svg>
+            </div>
+            <div class="nav-label flex flex-col">
+              <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">DATAMIND</span>
+              <span class="font-mono text-mono-sm text-electric-cyan tracking-wider leading-none mt-1" data-design-text-token="mono-sm">AI COPILOT</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Workspace Selector & Create Action -->
+        <div class="sidebar-extra p-3 border-b border-outline flex flex-col gap-2.5">
+          <button type="button" class="w-full px-3 py-2 rounded bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shrink-0"></span>
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Q4 Revenue Churn</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">unfold_more</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Project</span>
+          </button>
+        </div>
+
+        <!-- 7-Step Guided Journey Navigation -->
+        <nav aria-label="Workspace Journey" class="p-3 flex flex-col gap-1">
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+          <div class="sidebar-extra my-1.5 px-3 flex items-center justify-between">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-muted" data-design-text-token="mono-sm">Pipeline Steps</span>
+            <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">6 / 7</span>
+          </div>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">1. Upload Data</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">2. Data Health</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">3. AI Cleaning</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">4. Analysis Goal</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">5. Insights</span>
+          </a>
+          <a href="#" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">science</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">ML Laboratory</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">online_prediction</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">6. Predictions</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">summarize</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">7. Final Report</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility & Profile -->
+      <div class="p-3 border-t border-outline flex flex-col gap-1">
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">neurology</span>
+          <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">AI Analyst</span>
+        </a>
+        <div class="mt-2 pt-2 border-t border-outline flex items-center gap-2.5 px-2 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+            <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">EV</span>
+          </div>
+          <div class="nav-label flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Lead Data Scientist</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-14 sticky top-0 z-30 bg-midnight-bg border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-base border border-outline text-on-surface-muted hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </button>
+
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono text-mono-sm text-electric-cyan shrink-0" data-design-text-token="mono-sm">ML Lab</span>
+            <span class="text-on-surface-muted shrink-0">/</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Algorithm Studio</span>
+          </div>
+
+          <div class="hidden xl:flex items-center gap-2 pl-3 ml-1 border-l border-outline min-w-0">
+            <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-base border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface transition-colors duration-state-change max-w-[220px]">
+              <span class="material-symbols-outlined text-[15px] text-ice-blue shrink-0" aria-hidden="true">table_chart</span>
+              <span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">churn_telemetry_2026.csv</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Mode Toggle & User Utilities -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="mode-toggle" role="group" aria-label="Analysis depth mode" class="inline-flex items-center p-0.5 rounded-full bg-surface-elevated border border-outline shrink-0">
+            <button type="button" data-mode="business" aria-pressed="false" class="mode-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Business Mode
+            </button>
+            <button type="button" data-mode="data-scientist" aria-pressed="true" class="mode-btn px-3 py-1 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Data Scientist Mode
+            </button>
+          </div>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface-muted border border-outline hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-electric-cyan"></span>
+          </button>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-surface-elevated border border-outline-luminous flex items-center justify-center text-electric-cyan hover:border-electric-cyan transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">EV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN WORKSPACE -->
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-8 max-w-[1440px] w-full mx-auto">
+
+        <!-- HERO BANNER -->
+        <section class="relative overflow-hidden rounded-lg border border-outline-luminous bg-midnight-bg hero-atmosphere p-6 lg:p-8 animate-enter">
+          <div class="hero-core-glow absolute inset-0"></div>
+          <canvas id="hero-neural-canvas" aria-hidden="true" class="hidden md:block absolute right-0 top-0 h-full w-[500px] pointer-events-none opacity-95"></canvas>
+
+          <div class="relative z-10 flex flex-col gap-5 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-outline-luminous text-electric-cyan font-mono text-mono-sm uppercase tracking-wider" data-design-text-token="mono-sm">
+                <span class="w-2 h-2 rounded-full bg-electric-cyan animate-neural-pulse"></span>
+                <span>Dual-Mode Intelligence Studio</span>
+              </span>
+              <span id="hero-handwriting" class="font-handwriting text-[20px] text-ice-blue">Switch seamlessly between Automated Auto-Pilot &amp; Expert Tuning</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <h1 class="font-headline text-display-lg uppercase tracking-tight text-on-surface text-balance" data-design-text-token="display-lg">MACHINE LEARNING LABORATORY</h1>
+              <p id="hero-subtitle" class="font-body text-body-md text-on-surface-muted text-pretty max-w-2xl" data-design-text-token="body-md">
+                Operate in <strong class="text-on-surface font-medium">Expert Tuning</strong> for full algorithm selection, hyperparameter control, and feature engineering—or switch to <strong class="text-electric-cyan font-medium">Auto-Pilot ML</strong> for goal-driven automated pipeline execution.
+              </p>
+            </div>
+
+            <!-- PROMINENT DUAL-MODE ARCHITECTURE TOGGLE -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <div role="tablist" aria-label="ML Laboratory Mode" class="inline-flex flex-wrap items-center p-1 rounded-lg bg-surface-base border border-outline-luminous gap-1">
+                <button type="button" data-lab-mode="autopilot" aria-selected="false" class="lab-mode-btn px-4 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface inline-flex items-center gap-2 transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span>Auto-Pilot ML</span>
+                </button>
+                <button type="button" data-lab-mode="expert" aria-selected="true" class="lab-mode-btn px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change" data-design-text-token="label-lg">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                  <span>Expert Tuning</span>
+                </button>
+              </div>
+              <span id="lab-mode-caption" class="font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">Manual algorithms, hyperparameters &amp; features active</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODE 1: AUTO-PILOT ML (GOAL-DRIVEN AUTOMATED PIPELINE, HIDDEN BY DEFAULT) -->
+        <section id="panel-autopilot" hidden class="flex flex-col gap-6 animate-enter">
+          <div class="glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center text-electric-cyan shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_mode</span>
+                </span>
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2.5">
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Goal-Driven Auto-Pilot Pipeline</h2>
+                    <span id="ap-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-highest border border-outline-luminous text-success font-mono text-mono-sm" data-design-text-token="mono-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                      <span id="ap-status-text">Trained &amp; Ready</span>
+                    </span>
+                  </div>
+                  <span id="ap-subtitle" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Auto-selected Supervised Churn Engine · 48,920 records analyzed</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-ap-rerun" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan hover:bg-surface-elevated font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                  <span>Execute Auto-Pilot</span>
+                </button>
+                <button type="button" id="btn-ap-hub" class="cta-glow inline-flex items-center gap-1.5 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue" data-design-text-token="label-sm">
+                  <span>Open Executive Prediction Hub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Goal Selector Pills -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" data-ap-goal="churn" aria-selected="true" class="ap-goal-btn px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm inline-flex items-center gap-2" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shield_person</span>
+                <span>Predict Customer Churn</span>
+              </button>
+              <button type="button" data-ap-goal="ltv" aria-selected="false" class="ap-goal-btn px-4 py-2 rounded bg-surface-base border border-outline text-on-surface hover:border-outline-luminous font-label text-label-sm inline-flex items-center gap-2" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
+                <span>Forecast Account Value</span>
+              </button>
+              <button type="button" data-ap-goal="segments" aria-selected="false" class="ap-goal-btn px-4 py-2 rounded bg-surface-base border border-outline text-on-surface hover:border-outline-luminous font-label text-label-sm inline-flex items-center gap-2" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">workspaces</span>
+                <span>Discover Customer Segments</span>
+              </button>
+            </div>
+
+            <!-- Progress Track -->
+            <div class="h-1.5 w-full rounded-full bg-surface-base overflow-hidden border border-outline">
+              <div id="ap-progress-bar" class="h-full bg-gradient-to-r from-electric-cyan via-ice-blue to-success transition-[width] duration-300" style="width: 100%;"></div>
+            </div>
+
+            <!-- 4 Automated Pipeline Stages -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+              <article class="rounded-lg bg-surface-base border border-outline-luminous p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">01 · Dataset Scan</span>
+                  <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Schema &amp; Signal Audit</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">48,920 rows · 24 signals · 99.4% completeness verified.</p>
+              </article>
+              <article class="rounded-lg bg-surface-base border border-outline-luminous p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">02 · Auto-Routing</span>
+                  <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <h3 id="ap-s2-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Supervised Path Chosen</h3>
+                <p id="ap-s2-desc" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Selected high-precision retention classification automatically.</p>
+              </article>
+              <article class="rounded-lg bg-surface-base border border-outline-luminous p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">03 · Auto-Training</span>
+                  <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <h3 id="ap-s3-title" class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">4 Models Benchmarked</h3>
+                <p id="ap-s3-desc" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tuned &amp; cross-validated top performer in 14.2 seconds.</p>
+              </article>
+              <article class="rounded-lg bg-surface-base border border-outline-luminous p-4 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">04 · Ready</span>
+                  <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                </div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Executive Hub Synced</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Plain-language forecasts &amp; drivers ready for review.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODE 2: EXPERT TUNING (MANUAL ALGORITHMS, HYPERPARAMETERS & FEATURE ENGINEERING) -->
+        <div id="panel-expert" class="flex flex-col gap-7">
+
+          <!-- Branch Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="ML Branch Filter">
+              <button type="button" data-branch-filter="all" aria-selected="true" class="branch-tab px-4 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                All Branches (8)
+              </button>
+              <button type="button" data-branch-filter="supervised" aria-selected="false" class="branch-tab px-4 py-1.5 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                Supervised Learning (5)
+              </button>
+              <button type="button" data-branch-filter="unsupervised" aria-selected="false" class="branch-tab px-4 py-1.5 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+                Unsupervised Clustering (3)
+              </button>
+            </div>
+            <span class="font-handwriting text-[18px] text-ice-blue">Select any algorithm card to launch training</span>
+          </div>
+
+        <!-- TWO DISTINCT ML BRANCHES -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+
+          <!-- BRANCH 1: SUPERVISED LEARNING (CLASSIFICATION & REGRESSION) -->
+          <section id="branch-supervised" class="xl:col-span-7 flex flex-col gap-5 animate-enter delay-1">
+            <div class="flex items-center justify-between gap-3 px-1 min-h-[48px]">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 shrink-0 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center text-electric-cyan">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">target</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-headline-sm text-on-surface truncate" data-design-text-token="headline-sm">Supervised Learning Branch</h2>
+                  <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Labeled target prediction · Classification &amp; Regression</span>
+                </div>
+              </div>
+              <span class="font-handwriting text-[18px] text-ice-blue whitespace-nowrap shrink-0">Target: churn_90d</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+              <!-- Algo 1: XGBoost Classifier -->
+              <article data-algo="xgboost" data-algo-name="XGBoost Classifier" data-branch="supervised" class="algo-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-highest border border-outline-luminous text-electric-cyan font-mono text-mono-sm" data-design-text-token="mono-sm">Classification</span>
+                    <span class="font-mono text-mono-sm font-medium text-success" data-design-text-token="mono-sm">0.941 AUC</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">XGBoost Classifier</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Gradient boosted decision trees with L1/L2 regularization for high-precision churn probability.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">Recommended</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Train Model</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 2: Random Forest Classifier -->
+              <article data-algo="random-forest" data-algo-name="Random Forest Classifier" data-branch="supervised" class="algo-card glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm" data-design-text-token="mono-sm">Classification</span>
+                    <span class="font-mono text-mono-sm font-medium text-ice-blue" data-design-text-token="mono-sm">0.918 AUC</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Random Forest Classifier</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Bagged ensemble of decorrelated trees resilient to noisy telemetry and outliers.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">200 Estimators</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Train Model</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 3: Logistic Regression -->
+              <article data-algo="logistic" data-algo-name="Logistic Regression" data-branch="supervised" class="algo-card glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm" data-design-text-token="mono-sm">Classification</span>
+                    <span class="font-mono text-mono-sm font-medium text-ice-blue" data-design-text-token="mono-sm">0.864 AUC</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Logistic Regression</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Interpretable linear log-odds baseline with elastic-net penalty and calibrated coefficients.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Fast Baseline</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Train Model</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 4: Gradient Boosting Regressor -->
+              <article data-algo="gbr" data-algo-name="Gradient Boosting Regressor" data-branch="supervised" class="algo-card glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-warning font-mono text-mono-sm" data-design-text-token="mono-sm">Regression</span>
+                    <span class="font-mono text-mono-sm font-medium text-ice-blue" data-design-text-token="mono-sm">0.89 R²</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Gradient Boosting Regressor</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Continuous LTV &amp; net-dollar-retention forecasting with Huber loss robustness.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Target: LTV ($)</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Train Model</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 5: Ridge Regression -->
+              <article data-algo="ridge" data-algo-name="Ridge Regression" data-branch="supervised" class="md:col-span-2 algo-card glass-panel rounded-lg border border-outline p-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-col gap-1.5 max-w-xl">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-warning font-mono text-mono-sm" data-design-text-token="mono-sm">Regression</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Ridge &amp; ElasticNet Regressor</h3>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">L2-regularized linear model for collinear revenue &amp; seat expansion telemetry (0.83 R²).</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline-luminous font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                  <span>Train Model</span>
+                  <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                </span>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- BRANCH 2: UNSUPERVISED LEARNING (K-MEANS & CLUSTERING) -->
+          <section id="branch-unsupervised" class="xl:col-span-5 flex flex-col gap-5 animate-enter delay-2">
+            <div class="flex items-center justify-between gap-3 px-1 min-h-[48px]">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 shrink-0 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center text-ice-blue">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bubble_chart</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h2 class="font-headline text-headline-sm text-on-surface truncate" data-design-text-token="headline-sm">Unsupervised Branch</h2>
+                  <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Latent cohort discovery · Unlabeled</span>
+                </div>
+              </div>
+              <span class="font-handwriting text-[18px] text-ice-blue whitespace-nowrap shrink-0">Auto-segment users</span>
+            </div>
+
+            <div class="flex flex-col gap-5">
+
+              <!-- Algo 6: K-Means Clustering -->
+              <article data-algo="kmeans" data-algo-name="K-Means Clustering" data-branch="unsupervised" class="algo-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-highest border border-outline-luminous text-ice-blue font-mono text-mono-sm" data-design-text-token="mono-sm">Centroid Clustering</span>
+                    <span class="font-mono text-mono-sm font-medium text-success" data-design-text-token="mono-sm">0.68 Silhouette</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">K-Means Clustering</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Partitions accounts into k behavioral personas using K-Means++ initialization and elbow inertia optimization.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">Optimal k = 4</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Launch Clustering Lab</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 7: DBSCAN Density Clustering -->
+              <article data-algo="dbscan" data-algo-name="DBSCAN Density Clustering" data-branch="unsupervised" class="algo-card glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm" data-design-text-token="mono-sm">Density-Based</span>
+                    <span class="font-mono text-mono-sm font-medium text-ice-blue" data-design-text-token="mono-sm">Outlier Isolation</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">DBSCAN Density Clustering</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Discovers arbitrary-shaped usage cohorts while isolating anomalous billing spikes as noise.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">eps = 0.42 · minPts = 8</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Launch Clustering Lab</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Algo 8: Gaussian Mixture Model -->
+              <article data-algo="gmm" data-algo-name="Gaussian Mixture Model" data-branch="unsupervised" class="algo-card glass-panel rounded-lg border border-outline p-6 flex flex-col justify-between gap-5">
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-ice-blue font-mono text-mono-sm" data-design-text-token="mono-sm">Probabilistic</span>
+                    <span class="font-mono text-mono-sm font-medium text-ice-blue" data-design-text-token="mono-sm">Soft Assignment</span>
+                  </div>
+                  <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Gaussian Mixture Model (GMM)</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">Expectation-Maximization clustering assigning soft membership probabilities across overlapping tiers.</p>
+                </div>
+                <div class="pt-3.5 border-t border-outline flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">BIC-selected</span>
+                  <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-electric-cyan" data-design-text-token="label-sm">
+                    <span>Launch Clustering Lab</span>
+                    <span class="algo-arrow material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- EXPERT HYPERPARAMETER TUNING & FEATURE ENGINEERING CONTROLS -->
+        <section aria-label="Expert Hyperparameter Tuning and Feature Engineering" class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-stretch animate-enter delay-2">
+          <!-- Hyperparameter Tuning (6 cols) -->
+          <div class="xl:col-span-6 glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center text-electric-cyan">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sliders</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Hyperparameter Tuning</h2>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fine-tune optimization &amp; regularization bounds</span>
+                  </div>
+                </div>
+                <span class="font-handwriting text-[18px] text-ice-blue whitespace-nowrap">Manual override</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded bg-surface-base border border-outline p-3.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label for="hp-lr" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Learning Rate (η)</label>
+                    <span id="val-hp-lr" class="font-mono text-mono-sm text-electric-cyan tabular-nums" data-design-text-token="mono-sm">0.05</span>
+                  </div>
+                  <input id="hp-lr" type="range" min="0.01" max="0.30" step="0.01" value="0.05" class="w-full accent-electric-cyan">
+                </div>
+
+                <div class="rounded bg-surface-base border border-outline p-3.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label for="hp-depth" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Max Tree Depth</label>
+                    <span id="val-hp-depth" class="font-mono text-mono-sm text-electric-cyan tabular-nums" data-design-text-token="mono-sm">6</span>
+                  </div>
+                  <input id="hp-depth" type="range" min="2" max="14" step="1" value="6" class="w-full accent-electric-cyan">
+                </div>
+
+                <div class="rounded bg-surface-base border border-outline p-3.5 flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <label for="hp-l2" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">L2 Regularization (λ)</label>
+                    <span id="val-hp-l2" class="font-mono text-mono-sm text-electric-cyan tabular-nums" data-design-text-token="mono-sm">1.5</span>
+                  </div>
+                  <input id="hp-l2" type="range" min="0" max="10" step="0.5" value="1.5" class="w-full accent-electric-cyan">
+                </div>
+
+                <div class="rounded bg-surface-base border border-outline p-3.5 flex flex-col gap-2">
+                  <label for="hp-cv" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Cross-Validation Folds</label>
+                  <select id="hp-cv" class="w-full rounded bg-surface-elevated border border-outline focus:border-electric-cyan text-on-surface font-mono text-mono-sm px-2.5 py-1.5">
+                    <option value="5" selected>5-Fold Stratified CV</option>
+                    <option value="10">10-Fold Stratified CV</option>
+                    <option value="3">3-Fold Rapid Sweep</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-outline flex items-center justify-between gap-3">
+              <span id="hp-status" class="font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">Preset: Regularized Balanced</span>
+              <button type="button" id="btn-apply-hp" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan hover:bg-surface-elevated font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                <span>Lock Hyperparameters</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Feature Engineering Controls (6 cols) -->
+          <div class="xl:col-span-6 glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center text-ice-blue">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">construction</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Feature Engineering</h2>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Select engineered signals &amp; leakage guards</span>
+                  </div>
+                </div>
+                <span id="fe-count" class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">5 / 6 Active</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline-luminous px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface min-w-0 truncate" data-design-text-token="mono-sm">login_velocity_90d</span>
+                  <input type="checkbox" checked class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline-luminous px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface min-w-0 truncate" data-design-text-token="mono-sm">ticket_spike_ratio</span>
+                  <input type="checkbox" checked class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline-luminous px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface min-w-0 truncate" data-design-text-token="mono-sm">tenure_log_transform</span>
+                  <input type="checkbox" checked class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline-luminous px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface min-w-0 truncate" data-design-text-token="mono-sm">seat_utilization_pct</span>
+                  <input type="checkbox" checked class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline-luminous px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface min-w-0 truncate" data-design-text-token="mono-sm">mrr_expansion_delta</span>
+                  <input type="checkbox" checked class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+                <label class="flex items-center justify-between gap-2 min-w-0 rounded bg-surface-base border border-outline px-3.5 py-2.5 cursor-pointer">
+                  <span class="font-mono text-mono-sm text-on-surface-muted min-w-0 truncate" data-design-text-token="mono-sm">nps_sentiment_lag</span>
+                  <input type="checkbox" class="fe-check shrink-0 rounded border-outline bg-surface-elevated text-electric-cyan focus:ring-electric-cyan">
+                </label>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-outline flex items-center justify-between gap-3">
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Zero target leakage verified</span>
+              <button type="button" id="btn-rebuild-fe" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan hover:bg-surface-elevated font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                <span>Rebuild Matrix</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        </div><!-- /#panel-expert -->
+
+      </main>
+
+      <!-- BOTTOM STEP NAVIGATION -->
+      <footer class="mt-auto border-t border-outline bg-midnight-bg px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <button type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface hover:border-outline-luminous font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back: 5. Insights</span>
+        </button>
+        <div class="flex items-center gap-3">
+          <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Next: Step 6 · Predictions</span>
+          <button type="button" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+            <span data-design-text-token="label-lg">Continue to 6. Predictions</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ML LABORATORY LOGIC -->
+  <script>
+    (function () {
+      var sidebar = document.getElementById('app-sidebar');
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          sidebar.classList.toggle('sidebar-collapsed');
+        });
+      }
+
+      // Branch Filter Tabs with smooth entrance replay
+      var supSec = document.getElementById('branch-supervised');
+      var unsupSec = document.getElementById('branch-unsupervised');
+      var unsupGrid = unsupSec ? unsupSec.querySelector('div.flex.flex-col, div.grid') : null;
+      function replayEnter(el, cls) {
+        el.className = cls.replace('animate-enter', '').trim();
+        void el.offsetWidth;
+        el.className = cls;
+      }
+      document.querySelectorAll('.branch-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.dataset.branchFilter;
+          document.querySelectorAll('.branch-tab').forEach(function (t) {
+            var active = t.dataset.branchFilter === filter;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'branch-tab px-4 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg transition-colors duration-state-change'
+              : 'branch-tab px-4 py-1.5 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+          });
+          if (filter === 'all') {
+            supSec.hidden = false; unsupSec.hidden = false;
+            if (unsupGrid) unsupGrid.className = 'flex flex-col gap-5';
+            replayEnter(supSec, 'xl:col-span-7 flex flex-col gap-5 animate-enter delay-1');
+            replayEnter(unsupSec, 'xl:col-span-5 flex flex-col gap-5 animate-enter delay-2');
+          } else if (filter === 'supervised') {
+            supSec.hidden = false; unsupSec.hidden = true;
+            replayEnter(supSec, 'xl:col-span-12 flex flex-col gap-5 animate-enter');
+          } else {
+            supSec.hidden = true; unsupSec.hidden = false;
+            if (unsupGrid) unsupGrid.className = 'grid grid-cols-1 md:grid-cols-3 gap-5';
+            replayEnter(unsupSec, 'xl:col-span-12 flex flex-col gap-5 animate-enter');
+          }
+        });
+      });
+
+      // Algorithm Card Spotlight & Neural Transition Launch
+      document.querySelectorAll('.algo-card').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+        card.addEventListener('click', function () {
+          var algo = card.dataset.algo;
+          var algoName = card.dataset.algoName;
+          var branch = card.dataset.branch;
+          var url = '../ml-training-dashboard/MlTrainingDashboard.html?algo=' + encodeURIComponent(algo) + '&branch=' + encodeURIComponent(branch);
+          if (typeof window.launchNeuralTransition === 'function') {
+            window.launchNeuralTransition('ML Laboratory', 'Training · ' + algoName, url);
+          } else {
+            window.location.href = url;
+          }
+        });
+      });
+
+      // Dual-Mode Architecture Switcher (Auto-Pilot ML <-> Expert Tuning)
+      var panelAuto = document.getElementById('panel-autopilot');
+      var panelExpert = document.getElementById('panel-expert');
+      var labCaption = document.getElementById('lab-mode-caption');
+
+      function setLabMode(labMode) {
+        var isAuto = labMode === 'autopilot';
+        panelAuto.hidden = !isAuto;
+        panelExpert.hidden = isAuto;
+        labCaption.textContent = isAuto
+          ? 'Goal-driven automated pipeline active'
+          : 'Manual algorithms, hyperparameters & features active';
+
+        document.querySelectorAll('.lab-mode-btn').forEach(function (b) {
+          var active = b.dataset.labMode === labMode;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'lab-mode-btn px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change'
+            : 'lab-mode-btn px-4 py-2 rounded font-label text-label-lg text-on-surface-muted hover:text-on-surface inline-flex items-center gap-2 transition-colors duration-state-change';
+        });
+
+        var topMode = isAuto ? 'business' : 'data-scientist';
+        document.querySelectorAll('.mode-btn').forEach(function (b) {
+          var active = b.dataset.mode === topMode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'mode-btn px-3 py-1 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change whitespace-nowrap'
+            : 'mode-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap';
+        });
+      }
+
+      document.querySelectorAll('.lab-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLabMode(btn.dataset.labMode);
+        });
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLabMode(btn.dataset.mode === 'business' ? 'autopilot' : 'expert');
+        });
+      });
+
+      // Auto-Pilot Goal-Driven Pipeline Execution
+      var AP_GOALS = {
+        churn: {
+          sub: 'Auto-selected Supervised Churn Engine · 48,920 records analyzed',
+          s2t: 'Supervised Path Chosen',
+          s2d: 'Selected high-precision retention classification automatically.',
+          s3t: '4 Models Benchmarked',
+          s3d: 'Tuned & cross-validated top performer in 14.2 seconds.'
+        },
+        ltv: {
+          sub: 'Auto-selected Supervised Revenue Forecasting · 48,920 timelines analyzed',
+          s2t: 'Supervised Regression Chosen',
+          s2d: 'Detected continuous LTV target; selected gradient boosting regressor.',
+          s3t: '3 Regressors Benchmarked',
+          s3d: 'Calibrated 12-month expansion curve in 11.8 seconds.'
+        },
+        segments: {
+          sub: 'Auto-selected Unsupervised Cohort Discovery · Zero target labels required',
+          s2t: 'Unsupervised Path Chosen',
+          s2d: 'Grouped accounts by usage cadence, spend, and support patterns.',
+          s3t: '4 Personas Discovered',
+          s3d: 'Optimized cluster separation automatically in 9.4 seconds.'
+        }
+      };
+
+      function runAutoPilot(goal) {
+        var cfg = AP_GOALS[goal] || AP_GOALS.churn;
+        document.getElementById('ap-subtitle').textContent = cfg.sub;
+        document.getElementById('ap-s2-title').textContent = cfg.s2t;
+        document.getElementById('ap-s2-desc').textContent = cfg.s2d;
+        document.getElementById('ap-s3-title').textContent = cfg.s3t;
+        document.getElementById('ap-s3-desc').textContent = cfg.s3d;
+        var bar = document.getElementById('ap-progress-bar');
+        var st = document.getElementById('ap-status-text');
+        st.textContent = 'Executing Pipeline...';
+        bar.style.width = '25%';
+        setTimeout(function () { bar.style.width = '68%'; }, 200);
+        setTimeout(function () { bar.style.width = '100%'; st.textContent = 'Trained & Ready'; }, 480);
+      }
+
+      var activeApGoal = 'churn';
+      document.querySelectorAll('.ap-goal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeApGoal = btn.dataset.apGoal;
+          document.querySelectorAll('.ap-goal-btn').forEach(function (b) {
+            var active = b.dataset.apGoal === activeApGoal;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'ap-goal-btn px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm inline-flex items-center gap-2'
+              : 'ap-goal-btn px-4 py-2 rounded bg-surface-base border border-outline text-on-surface hover:border-outline-luminous font-label text-label-sm inline-flex items-center gap-2';
+          });
+          runAutoPilot(activeApGoal);
+        });
+      });
+
+      document.getElementById('btn-ap-rerun').addEventListener('click', function () {
+        runAutoPilot(activeApGoal);
+      });
+
+      document.getElementById('btn-ap-hub').addEventListener('click', function () {
+        var url = '../predictions-business/PredictionsBusiness.html';
+        if (typeof window.launchNeuralTransition === 'function') {
+          window.launchNeuralTransition('Auto-Pilot ML', 'Executive Predictions', url);
+        } else {
+          window.location.href = url;
+        }
+      });
+
+      // Expert Hyperparameter & Feature Engineering Controls
+      var hpLr = document.getElementById('hp-lr');
+      var hpDepth = document.getElementById('hp-depth');
+      var hpL2 = document.getElementById('hp-l2');
+      if (hpLr && hpDepth && hpL2) {
+        hpLr.addEventListener('input', function () { document.getElementById('val-hp-lr').textContent = Number(hpLr.value).toFixed(2); });
+        hpDepth.addEventListener('input', function () { document.getElementById('val-hp-depth').textContent = hpDepth.value; });
+        hpL2.addEventListener('input', function () { document.getElementById('val-hp-l2').textContent = Number(hpL2.value).toFixed(1); });
+        document.getElementById('btn-apply-hp').addEventListener('click', function () {
+          document.getElementById('hp-status').textContent = 'Locked: η=' + Number(hpLr.value).toFixed(2) + ', depth=' + hpDepth.value + ', λ=' + Number(hpL2.value).toFixed(1);
+        });
+      }
+
+      function updateFeCount() {
+        var checks = document.querySelectorAll('.fe-check');
+        var active = 0;
+        checks.forEach(function (c) { if (c.checked) active++; });
+        document.getElementById('fe-count').textContent = active + ' / ' + checks.length + ' Active';
+      }
+      document.querySelectorAll('.fe-check').forEach(function (c) { c.addEventListener('change', updateFeCount); });
+      document.getElementById('btn-rebuild-fe').addEventListener('click', function () {
+        var el = document.getElementById('fe-count');
+        el.textContent = 'Rebuilding...';
+        setTimeout(updateFeCount, 300);
+      });
+
+      // Ensemble Neural Reactor (Counter-Rotating Model Rings + Inward Signal Sparks + 1,120 Particles)
+      var canvas = document.getElementById('hero-neural-canvas');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = 500, h = 230;
+
+        function resizeHeroCanvas() {
+          var cw = canvas.clientWidth || 500;
+          var ch = canvas.clientHeight || 230;
+          w = cw;
+          h = ch;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeHeroCanvas();
+        if (window.ResizeObserver) new ResizeObserver(resizeHeroCanvas).observe(canvas);
+        else window.addEventListener('resize', resizeHeroCanvas);
+
+        function isAutoPilotMode() {
+          var activeBtn = document.querySelector('.lab-mode-btn[aria-selected="true"]');
+          return activeBtn && activeBtn.getAttribute('data-mode') === 'autopilot';
+        }
+
+        // 660 Dense Reactor Orbital Particles across 5 counter-rotating energy bands
+        var reactorParticles = [];
+        for (var i = 0; i < 660; i++) {
+          var band = i % 5;
+          var baseR = [0.34, 0.50, 0.67, 0.84, 1.02][band];
+          var dir = band % 2 === 0 ? 1 : -1;
+          reactorParticles.push({
+            angle: (i / 660) * Math.PI * 2 + (i % 9) * 0.14,
+            radiusFrac: baseR + (((i * 31) % 100) / 100 - 0.5) * 0.11,
+            speed: dir * (0.34 + band * 0.09 + ((i * 17) % 40) * 0.004),
+            size: 0.75 + (i % 4) * 0.38,
+            trail: 0.09 + (i % 3) * 0.04,
+            hue: i % 5 === 0 ? '33, 196, 93' : (i % 4 === 0 ? '135, 107, 255' : (i % 2 === 0 ? '0, 217, 255' : '115, 231, 255')),
+            seed: i * 0.47
+          });
+        }
+
+        // 200 Inward Signal Sparks firing from outer model rings into the central synthesis core
+        var inwardSparks = [];
+        for (var spk = 0; spk < 200; spk++) {
+          inwardSparks.push({
+            angle: (spk / 200) * Math.PI * 2 + (spk % 7) * 0.19,
+            progress: (spk * 0.037) % 1,
+            speed: 0.36 + (spk % 6) * 0.08,
+            spin: (spk % 2 === 0 ? 1 : -1) * (0.25 + (spk % 4) * 0.08),
+            size: 0.85 + (spk % 3) * 0.45,
+            hue: spk % 4 === 0 ? '33, 196, 93' : (spk % 3 === 0 ? '135, 107, 255' : '0, 217, 255')
+          });
+        }
+
+        // 18 Competing Algorithm Nodes orbiting on the 3 main model rings
+        var modelNodes = [];
+        for (var m = 0; m < 18; m++) {
+          var mRing = m < 5 ? 0.48 : (m < 11 ? 0.72 : 0.96);
+          var mCount = m < 5 ? 5 : (m < 11 ? 6 : 7);
+          modelNodes.push({
+            angle: (m / mCount) * Math.PI * 2,
+            ring: mRing,
+            speed: m < 5 ? 0.32 : (m < 11 ? -0.24 : 0.18),
+            hue: m % 3 === 0 ? '33, 196, 93' : (m % 2 === 0 ? '135, 107, 255' : '0, 217, 255'),
+            seed: m * 0.63
+          });
+        }
+
+        // 260 Ambient Telemetry Starlight Particles
+        var starPts = [];
+        for (var s = 0; s < 260; s++) {
+          starPts.push({
+            xRatio: ((s * 83 + 19) % 100) / 100,
+            yRatio: ((s * 47 + 29) % 100) / 100,
+            vx: 0.004 + (s % 4) * 0.002,
+            size: 0.55 + (s % 3) * 0.35,
+            alpha: 0.15 + (s % 5) * 0.06,
+            twinkle: 1.4 + (s % 4) * 0.6,
+            seed: s * 0.81,
+            hue: s % 4 === 0 ? '135, 107, 255' : '115, 231, 255'
+          });
+        }
+
+        var corePulses = [{ age: 0.12 }, { age: 0.62 }];
+        var lastTs = performance.now();
+
+        function renderHero(now) {
+          var dt = Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001));
+          lastTs = now;
+          var t = now * 0.001;
+          var autoMode = isAutoPilotMode();
+          var rateMult = autoMode ? 1.25 : 1.0;
+
+          ctx.clearRect(0, 0, w, h);
+
+          var cx = w * 0.66;
+          var cy = h * 0.50;
+          var maxRad = Math.min(w * 0.25, h * 0.41);
+
+          // 1. Ambient Telemetry Starlight
+          for (var s = 0; s < starPts.length; s++) {
+            var sp = starPts[s];
+            var sx = ((sp.xRatio + t * sp.vx) % 1) * w;
+            var sy = sp.yRatio * h + Math.sin(t * 0.85 + sp.seed) * 2.5;
+            var tw = 0.55 + 0.45 * Math.sin(t * sp.twinkle + sp.seed);
+            ctx.fillStyle = 'rgba(' + sp.hue + ', ' + (sp.alpha * tw).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(sx, sy, sp.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 2. Central Synthesis Reactor Core Glow
+          var coreGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRad * 1.45);
+          coreGlow.addColorStop(0, autoMode ? 'rgba(33, 196, 93, 0.34)' : 'rgba(0, 217, 255, 0.32)');
+          coreGlow.addColorStop(0.35, 'rgba(135, 107, 255, 0.16)');
+          coreGlow.addColorStop(0.75, 'rgba(54, 123, 255, 0.06)');
+          coreGlow.addColorStop(1, 'rgba(7, 12, 22, 0)');
+          ctx.fillStyle = coreGlow;
+          ctx.beginPath();
+          ctx.arc(cx, cy, maxRad * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 3. Three Counter-Rotating Model Rings & Calibration Ticks
+          var ringSpecs = [
+            { r: 0.48, speed: 0.42, dash: [14, 10], color: 'rgba(0, 217, 255, 0.36)', width: 1.3 },
+            { r: 0.72, speed: -0.28, dash: [6, 8], color: 'rgba(135, 107, 255, 0.34)', width: 1.1 },
+            { r: 0.96, speed: 0.18, dash: [20, 12, 4, 10], color: autoMode ? 'rgba(33, 196, 93, 0.36)' : 'rgba(115, 231, 255, 0.28)', width: 1.1 }
+          ];
+          for (var r = 0; r < ringSpecs.length; r++) {
+            var rs = ringSpecs[r];
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(t * rs.speed * rateMult);
+            ctx.setLineDash(rs.dash);
+            ctx.strokeStyle = rs.color;
+            ctx.lineWidth = rs.width;
+            ctx.beginPath();
+            ctx.arc(0, 0, maxRad * rs.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Fine outer degree ticks
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(-t * 0.12);
+          ctx.strokeStyle = 'rgba(0, 217, 255, 0.22)';
+          ctx.lineWidth = 0.8;
+          for (var tk = 0; tk < 48; tk++) {
+            var ang = (tk / 48) * Math.PI * 2;
+            var rIn = maxRad * 1.03;
+            var rOut = maxRad * (tk % 4 === 0 ? 1.10 : 1.06);
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(ang) * rIn, Math.sin(ang) * rIn);
+            ctx.lineTo(Math.cos(ang) * rOut, Math.sin(ang) * rOut);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // 4. 660 Counter-Rotating Reactor Orbital Particles with Motion Trails
+          for (var i = 0; i < reactorParticles.length; i++) {
+            var rp = reactorParticles[i];
+            rp.angle += rp.speed * dt * rateMult;
+            var pr = maxRad * rp.radiusFrac;
+            var hx = cx + Math.cos(rp.angle) * pr;
+            var hy = cy + Math.sin(rp.angle) * pr;
+            var tailAngle = rp.angle - Math.sign(rp.speed) * rp.trail;
+            var tx = cx + Math.cos(tailAngle) * pr;
+            var ty = cy + Math.sin(tailAngle) * pr;
+
+            var pulse = 0.62 + 0.38 * Math.sin(t * 2.8 + rp.seed);
+            ctx.strokeStyle = 'rgba(' + rp.hue + ', ' + (0.42 * pulse).toFixed(3) + ')';
+            ctx.lineWidth = rp.size * 0.85;
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(hx, hy);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(' + rp.hue + ', ' + (0.90 * pulse).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(hx, hy, rp.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 5. 200 Inward Signal Sparks Firing Toward Central Synthesis Core
+          for (var spk = 0; spk < inwardSparks.length; spk++) {
+            var sk = inwardSparks[spk];
+            sk.progress += sk.speed * dt * rateMult;
+            sk.angle += sk.spin * dt;
+            if (sk.progress >= 1) sk.progress -= 1;
+
+            var rHead = maxRad * (1.06 - sk.progress * 0.94);
+            var rTail = Math.min(maxRad * 1.08, rHead + 10);
+            var sxH = cx + Math.cos(sk.angle) * rHead;
+            var syH = cy + Math.sin(sk.angle) * rHead;
+            var sxT = cx + Math.cos(sk.angle - sk.spin * 0.05) * rTail;
+            var syT = cy + Math.sin(sk.angle - sk.spin * 0.05) * rTail;
+
+            var sAlpha = Math.sin(sk.progress * Math.PI) * 0.92;
+            ctx.strokeStyle = 'rgba(' + sk.hue + ', ' + (sAlpha * 0.65).toFixed(3) + ')';
+            ctx.lineWidth = sk.size * 0.9;
+            ctx.beginPath();
+            ctx.moveTo(sxT, syT);
+            ctx.lineTo(sxH, syH);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(' + sk.hue + ', ' + sAlpha.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(sxH, syH, sk.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 6. 18 Competing Algorithm Nodes & Synaptic Tethers
+          for (var m = 0; m < modelNodes.length; m++) {
+            var mn = modelNodes[m];
+            mn.angle += mn.speed * dt * rateMult;
+            var mx = cx + Math.cos(mn.angle) * maxRad * mn.ring;
+            var my = cy + Math.sin(mn.angle) * maxRad * mn.ring;
+            var mPulse = 0.6 + 0.4 * Math.sin(t * 3.2 + mn.seed);
+
+            ctx.strokeStyle = 'rgba(' + mn.hue + ', ' + (0.24 * mPulse).toFixed(3) + ')';
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(mx, my);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(' + mn.hue + ', ' + (0.95 * mPulse).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(mx, my, 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 7. Expanding Reactor Synthesis Pulse Waves
+          for (var p = corePulses.length - 1; p >= 0; p--) {
+            corePulses[p].age += dt * 0.42 * rateMult;
+            if (corePulses[p].age >= 1) corePulses[p].age = 0;
+            var pa = corePulses[p].age;
+            ctx.strokeStyle = (autoMode ? 'rgba(33, 196, 93, ' : 'rgba(0, 217, 255, ') + ((1 - pa) * 0.45).toFixed(3) + ')';
+            ctx.lineWidth = 1.3 * (1 - pa * 0.4);
+            ctx.beginPath();
+            ctx.arc(cx, cy, maxRad * (0.18 + pa * 0.92), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // 8. Rotating Hexagonal Synthesis Core
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * 0.55 * rateMult);
+          var hexR = maxRad * 0.22;
+          ctx.strokeStyle = autoMode ? 'rgba(33, 196, 93, 0.88)' : 'rgba(0, 217, 255, 0.88)';
+          ctx.fillStyle = 'rgba(13, 22, 37, 0.86)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (var hIdx = 0; hIdx < 6; hIdx++) {
+            var ha = (hIdx / 6) * Math.PI * 2;
+            var hx = Math.cos(ha) * hexR;
+            var hy = Math.sin(ha) * hexR;
+            if (hIdx === 0) ctx.moveTo(hx, hy);
+            else ctx.lineTo(hx, hy);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.rotate(-t * 1.1 * rateMult);
+          ctx.strokeStyle = 'rgba(135, 107, 255, 0.75)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(0, 0, hexR * 0.52, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = autoMode ? 'rgba(33, 196, 93, 0.98)' : 'rgba(115, 231, 255, 0.98)';
+          ctx.beginPath();
+          ctx.arc(0, 0, 3.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          requestAnimationFrame(renderHero);
+        }
+
+        renderHero(performance.now());
+      }
+    })();
+  </script>
+
+  <!-- GLOBAL NEURAL NETWORK TRANSITION SEQUENCE -->
+  <script>
+    (function () {
+      if (window.__neuralTransitionInit) return;
+      window.__neuralTransitionInit = true;
+      var ROUTES = {
+        'overview': { label: 'Intelligence Overview', href: '../intelligence-overview/IntelligenceOverview.html' },
+        'projects': { label: 'Projects Workspace', href: '../intelligence-overview/IntelligenceOverview.html' },
+        '1. upload data': { label: 'Upload Data', href: '../data-ingestion-wizard/DataIngestionWizard.html' },
+        '2. data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        '3. ai cleaning': { label: 'AI Cleaning', href: '../ai-cleaning/AiCleaning.html' },
+        '4. analysis goal': { label: 'Analysis Goal', href: '../analysis-goal/AnalysisGoal.html' },
+        '5. insights': { label: 'Insights', href: '../insights/Insights.html' },
+        'ml laboratory': { label: 'ML Laboratory', href: '../ml-laboratory/MlLaboratory.html' },
+        '6. predictions': { label: 'Predictions', href: '../predictions/Predictions.html' },
+        '7. final report': { label: 'Final Report', href: null },
+        'ai analyst': { label: 'AI Analyst', href: null }
+      };
+      var currentTitle = document.title.split('—')[0].trim() || 'ML Laboratory';
+      var overlay = null, rafId = null, scrollProgress = 0, targetHref = null;
+      function buildOverlay() {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'neural-transition-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.className = 'fixed inset-0 z-50 flex flex-col bg-void-bg/95 backdrop-blur-xl transition-opacity duration-300 opacity-0';
+        overlay.hidden = true;
+        overlay.innerHTML =
+          '<canvas id="nt-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>' +
+          '<div class="relative z-10 h-16 px-5 lg:px-8 border-b border-outline-luminous bg-midnight-bg/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-electric-cyan animate-neural-pulse shrink-0"></span><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan hidden sm:inline">Neural Sequence</span><span id="nt-route-label" class="font-headline text-title-md text-on-surface truncate"></span></div>' +
+            '<div class="flex items-center gap-3 shrink-0">' +
+              '<span id="nt-pct" class="font-mono text-mono-sm text-ice-blue tabular-nums w-10 text-right">0%</span>' +
+              '<button type="button" id="nt-enter-top" class="cta-glow inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue"><span>Enter Workspace</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>' +
+              '<button type="button" id="nt-close" aria-label="Close transition" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 h-0.5 w-full bg-surface-elevated shrink-0"><div id="nt-progress-bar" class="h-full bg-gradient-to-r from-electric-cyan via-ice-blue to-neural-violet transition-[width] duration-150" style="width: 12%"></div></div>' +
+          '<div id="nt-scroller" class="relative z-10 flex-1 overflow-y-auto px-6 py-10"><div class="max-w-2xl mx-auto flex flex-col gap-24 pb-24">' +
+            '<div class="text-center flex flex-col items-center gap-2 pt-4"><span class="font-handwriting text-[22px] text-ice-blue">Scroll through the glowing neural nodes to materialize the next stage</span><span class="material-symbols-outlined text-[20px] text-electric-cyan animate-bounce">keyboard_double_arrow_down</span></div>' +
+            '<article data-nt-card="0" class="nt-stage-card glass-panel rounded-lg border border-electric-cyan p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan">Node 01 · Synaptic Handshake</span><span class="font-handwriting text-[18px] text-ice-blue">Context locked</span></div><h3 id="nt-s1-title" class="font-headline text-headline-md text-on-surface">Detaching Source Telemetry</h3><p class="font-body text-body-md text-on-surface-muted">Preserving dataset schema, target bindings, and feature distributions.</p></article>' +
+            '<article data-nt-card="1" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue">Node 02 · Neural Pathway Routing</span><span class="font-handwriting text-[18px] text-ice-blue">72 synapses firing</span></div><h3 class="font-headline text-headline-md text-on-surface">Propagating Hyperparameter Graph</h3><p class="font-body text-body-md text-on-surface-muted">Initializing cross-validation folds and objective loss surfaces.</p></article>' +
+            '<article data-nt-card="2" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue">Node 03 · Latent Signal Calibration</span><span class="font-handwriting text-[18px] text-ice-blue">Zero drift verified</span></div><h3 class="font-headline text-headline-md text-on-surface">Aligning Training Precision</h3><p class="font-body text-body-md text-on-surface-muted">Synchronizing convergence curves, confusion matrices, and diagnostics.</p></article>' +
+            '<article data-nt-card="3" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-success">Node 04 · Workspace Materialization</span><span class="font-handwriting text-[18px] text-success">Ready to arrive</span></div><h3 id="nt-s4-title" class="font-headline text-headline-md text-on-surface">Destination Neural Core Ready</h3><div><button type="button" id="nt-enter-bottom" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue"><span id="nt-enter-label">Enter Workspace</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></article>' +
+          '</div></div>';
+        document.body.appendChild(overlay);
+        var scroller = overlay.querySelector('#nt-scroller');
+        var cards = overlay.querySelectorAll('[data-nt-card]');
+        scroller.addEventListener('scroll', function () {
+          var max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+          scrollProgress = Math.max(0, Math.min(1, scroller.scrollTop / max));
+          var pct = Math.round(scrollProgress * 100);
+          overlay.querySelector('#nt-progress-bar').style.width = Math.max(10, pct) + '%';
+          overlay.querySelector('#nt-pct').textContent = pct + '%';
+          var activeIdx = Math.min(3, Math.floor(scrollProgress * 3.6));
+          cards.forEach(function (c, i) { c.classList.toggle('border-electric-cyan', i === activeIdx); c.classList.toggle('border-outline-luminous', i !== activeIdx); });
+        });
+        function complete() { if (targetHref) window.location.href = targetHref; else closeOverlay(); }
+        function closeOverlay() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } overlay.classList.add('opacity-0'); setTimeout(function () { overlay.hidden = true; }, 220); }
+        overlay.querySelector('#nt-close').addEventListener('click', closeOverlay);
+        overlay.querySelector('#nt-enter-top').addEventListener('click', complete);
+        overlay.querySelector('#nt-enter-bottom').addEventListener('click', complete);
+        return overlay;
+      }
+      function startCanvas() {
+        var canvas = document.getElementById('nt-canvas'); if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d'), w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var nodes = [];
+        for (var l = 0; l < 5; l++) for (var n = 0; n < 14; n++) {
+          var ang = (n / 14) * Math.PI * 2 + l * 0.45, rad = 0.25 + (n % 3) * 0.22;
+          nodes.push({ layer: l, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z: l / 4, seed: (l * 17 + n) * 0.37, hue: (l + n) % 4 === 0 ? 'violet' : 'cyan' });
+        }
+        var t0 = performance.now();
+        function frame(now) {
+          var t = (now - t0) * 0.001; ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5, cy = h * 0.5, scale = Math.min(w, h) * (0.55 + scrollProgress * 0.45), activeLayer = scrollProgress * 4;
+          var proj = nodes.map(function (nd) {
+            var persp = 1.6 / Math.max(0.35, 1.6 - (nd.z - scrollProgress * 0.65) * 0.9);
+            var rx = nd.x * Math.cos(t * 0.22 + nd.layer * 0.3) - nd.y * Math.sin(t * 0.22 + nd.layer * 0.3);
+            var ry = nd.x * Math.sin(t * 0.22 + nd.layer * 0.3) + nd.y * Math.cos(t * 0.22 + nd.layer * 0.3);
+            return { sx: cx + rx * scale * persp, sy: cy + ry * scale * persp, layer: nd.layer, hue: nd.hue, glow: Math.max(0.2, 1 - Math.abs(nd.layer - activeLayer) * 0.45), pulse: 0.5 + 0.5 * Math.sin(t * 2.8 + nd.seed) };
+          });
+          for (var i = 0; i < proj.length; i++) for (var j = i + 1; j < proj.length; j++) {
+            if (Math.abs(proj[i].layer - proj[j].layer) !== 1) continue;
+            var dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+            if (dx * dx + dy * dy < 32000) { ctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.08 + proj[i].glow * 0.18).toFixed(3) + ')'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke(); }
+          }
+          for (var k = 0; k < proj.length; k++) {
+            var p = proj[k]; ctx.fillStyle = p.hue === 'violet' ? 'rgba(135, 107, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')' : 'rgba(0, 217, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, (2.2 + p.pulse * 2.2) * p.glow, 0, Math.PI * 2); ctx.fill();
+          }
+          rafId = requestAnimationFrame(frame);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      window.launchNeuralTransition = function (fromLabel, toLabel, href) {
+        var el = buildOverlay(); targetHref = href || null; scrollProgress = 0;
+        el.querySelector('#nt-route-label').textContent = (fromLabel || currentTitle) + '  →  ' + (toLabel || 'Next Workspace');
+        el.querySelector('#nt-s1-title').textContent = 'Detaching ' + (fromLabel || currentTitle) + ' Context';
+        el.querySelector('#nt-s4-title').textContent = (toLabel || 'Next Workspace') + ' Neural Core Ready';
+        el.querySelector('#nt-enter-label').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-enter-top').querySelector('span').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-scroller').scrollTop = 0; el.hidden = false;
+        requestAnimationFrame(function () { el.classList.remove('opacity-0'); });
+        startCanvas();
+      };
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('a, button'); if (!target || target.closest('#neural-transition-overlay') || target.id === 'sidebar-toggle') return;
+        var text = (target.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^(back:|next:|continue to)\s*/i, '').trim();
+        var match = ROUTES[text];
+        if (!match && target.matches('footer button')) Object.keys(ROUTES).forEach(function (k) { if (!match && text.indexOf(k) !== -1) match = ROUTES[k]; });
+        if (match) { e.preventDefault(); window.launchNeuralTransition(currentTitle, match.label, match.href); }
+      });
+    })();
+  </script>
+
+
+</body></html>

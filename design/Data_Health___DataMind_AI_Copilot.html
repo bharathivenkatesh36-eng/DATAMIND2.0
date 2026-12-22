@@ -1,0 +1,1412 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Health — DataMind AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cebfe37876827137===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#03060D',
+        'space-bg': '#070C16',
+        'midnight-bg': '#0B1220',
+        'surface-base': '#0D1625',
+        'surface-elevated': '#111E30',
+        'surface-highest': '#14243A',
+        'on-surface': '#F4F6FC',
+        'on-surface-muted': '#A5AEC2',
+        'on-surface-subtle': '#758198',
+        'electric-cyan': '#00D9FF',
+        'on-electric-cyan': '#001F26',
+        'ice-blue': '#73E7FF',
+        'on-ice-blue': '#001F26',
+        'neural-blue': '#367BFF',
+        'on-neural-blue': '#1A1A1A',
+        'neural-violet': '#876BFF',
+        'on-neural-violet': '#1C0062',
+        'outline': '#23354D',
+        'outline-luminous': '#1A4E6B',
+        'success': '#21C45D',
+        'on-success': '#002109',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'info': '#00D9FF',
+        'on-info': '#001F26',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+      letter-spacing: 0.015em;
+    }
+    /* Hybrid typography: Caveat handwriting on hero & section headers + AI callouts; crisp sans & mono for data & controls */
+    h1, .text-display-lg, h2, .text-headline-md, .text-headline-sm, .font-handwriting {
+      font-family: 'Caveat', cursive !important;
+      letter-spacing: 0.016em;
+    }
+    h1, .text-display-lg { font-weight: 700; font-size: 3.1rem !important; line-height: 1.06 !important; }
+    h2, .text-headline-md { font-weight: 700; font-size: 1.85rem !important; line-height: 1.15 !important; }
+    .text-headline-sm { font-weight: 700; font-size: 1.55rem !important; line-height: 1.2 !important; }
+    body, .font-body, .font-label { font-family: 'Inter', system-ui, sans-serif; }
+    .font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    /* Sleek monospaced typography treatment for primary navigation */
+    #app-sidebar,
+    #app-sidebar button,
+    #app-sidebar a,
+    #app-sidebar .font-headline,
+    #app-sidebar .font-body,
+    #app-sidebar .font-label,
+    #app-sidebar .font-title,
+    #app-sidebar .font-mono {
+      font-family: 'IBM Plex Mono', monospace !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #app-sidebar .nav-item {
+      font-size: 0.78rem !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0.025em !important;
+    }
+    #app-sidebar .nav-label {
+      font-size: 0.78rem !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0.025em !important;
+      font-weight: 500 !important;
+    }
+    #app-sidebar .nav-item[aria-current="page"] .nav-label {
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+    }
+    #app-sidebar .text-title-md {
+      font-size: 0.95rem !important;
+      line-height: 1.1 !important;
+      letter-spacing: 0.12em !important;
+      font-weight: 600 !important;
+    }
+    #app-sidebar .text-label-lg {
+      font-size: 0.78rem !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0.025em !important;
+      font-weight: 500 !important;
+    }
+    #app-sidebar .text-body-sm {
+      font-size: 0.6875rem !important;
+      line-height: 1.25 !important;
+      letter-spacing: 0.02em !important;
+    }
+    #app-sidebar .text-mono-sm {
+      font-size: 0.6875rem !important;
+      line-height: 1.2 !important;
+      letter-spacing: 0.08em !important;
+      font-weight: 500 !important;
+    }
+
+    .hero-title-glow { text-shadow: 0 0 28px rgba(0, 217, 255, 0.24); }
+    .sidebar-collapsed { width: 72px !important; }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .sidebar-extra { display: none !important; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    .command-atmosphere {
+      background-color: #03060D;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 18% 12%, rgba(0, 217, 255, 0.09) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 55% at 86% 84%, rgba(54, 123, 255, 0.08) 0%, transparent 62%),
+        linear-gradient(to right, rgba(26, 78, 107, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 78, 107, 0.13) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .hero-atmosphere {
+      background-color: rgba(7, 12, 22, 0.88);
+      background-image:
+        radial-gradient(ellipse 65% 80% at 15% 0%, rgba(0, 217, 255, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 85% 15%, rgba(54, 123, 255, 0.12) 0%, transparent 60%),
+        linear-gradient(to right, rgba(26, 78, 107, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 78, 107, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(13, 22, 37, 0.86) 0%, rgba(7, 12, 22, 0.96) 100%);
+      border-top-color: rgba(0, 217, 255, 0.46);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.15), 0 0 24px -10px rgba(0, 217, 255, 0.12), 0 14px 34px -12px rgba(3, 6, 13, 0.92);
+      backdrop-filter: blur(14px);
+      transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 260ms cubic-bezier(0.2, 0, 0, 1), transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-panel:hover {
+      border-color: rgba(115, 231, 255, 0.48);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.24), 0 14px 36px -12px rgba(0, 217, 255, 0.20);
+    }
+    @keyframes metricDataPulse {
+      0%, 100% { text-shadow: 0 0 10px rgba(0, 217, 255, 0.18); }
+      50% { text-shadow: 0 0 22px rgba(0, 217, 255, 0.48), 0 0 40px rgba(115, 231, 255, 0.18); }
+    }
+    .metric-pulse {
+      animation: metricDataPulse 3.2s ease-in-out infinite;
+    }
+    .cta-glow {
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .cta-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -6px rgba(0, 217, 255, 0.55);
+    }
+    @keyframes surfaceEnter {
+      from { opacity: 0.88; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes ringFill {
+      from { stroke-dashoffset: 377; }
+      to { stroke-dashoffset: 52.78; }
+    }
+    @keyframes barSweep {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes neuralPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-110%); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50% { opacity: 0.65; transform: scale(1.04); }
+    }
+    .animate-enter {
+      animation: surfaceEnter 420ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .delay-1 { animation-delay: 50ms; }
+    .delay-2 { animation-delay: 100ms; }
+    .delay-3 { animation-delay: 150ms; }
+    .animate-orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpin 28s linear infinite;
+    }
+    .animate-orbit-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpinReverse 18s linear infinite;
+    }
+    .animate-ring-fill {
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      animation: ringFill 1000ms cubic-bezier(0.2, 0, 0, 1) 200ms forwards;
+    }
+    .animate-progress {
+      transform-origin: left center;
+      animation: barSweep 750ms cubic-bezier(0.2, 0, 0, 1) 180ms both;
+    }
+    .animate-neural-pulse {
+      animation: neuralPulse 2.4s ease-in-out infinite;
+    }
+    .animate-glow-pulse {
+      animation: glowPulse 3.6s ease-in-out infinite;
+    }
+    .scan-beam {
+      position: absolute;
+      inset: 0;
+      height: 45%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 217, 255, 0.14) 50%, rgba(0, 217, 255, 0.35) 98%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .scan-running .scan-beam {
+      animation: scanSweep 1.1s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    .stat-tile {
+      transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .stat-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 217, 255, 0.5);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.16), 0 8px 20px -10px rgba(0, 217, 255, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-orbit, .animate-orbit-reverse, .animate-ring-fill, .animate-progress, .animate-neural-pulse, .animate-glow-pulse, .metric-pulse, .scan-running .scan-beam {
+        animation: none !important;
+        stroke-dashoffset: 52.78 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-void-bg text-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
+
+  <div class="min-h-screen flex bg-void-bg command-atmosphere relative overflow-x-hidden">
+    <canvas id="health-telemetry-bg" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"></canvas>
+
+    <!-- GLOBAL COLLAPSIBLE SIDEBAR -->
+    <aside id="app-sidebar" class="relative z-10 w-60 shrink-0 min-h-screen bg-midnight-bg/95 backdrop-blur-md border-r border-outline flex flex-col justify-between transition-[width] duration-surface-enter hidden lg:flex">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
+          <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <div class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" stroke="#00D9FF" stroke-width="1.75"></circle>
+                <circle cx="5" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="5" cy="18" r="2" stroke="#367BFF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="18" r="2" stroke="#876BFF" stroke-width="1.5"></circle>
+                <path d="M6.7 7.4L9.8 10.2M17.3 7.4L14.2 10.2M6.7 16.6L9.8 13.8M17.3 16.6L14.2 13.8" stroke="#00D9FF" stroke-width="1.25" stroke-opacity="0.75"></path>
+              </svg>
+            </div>
+            <div class="nav-label flex flex-col">
+              <span class="font-headline text-title-md tracking-tight text-on-surface leading-none">DATAMIND</span>
+              <span class="font-mono text-mono-sm text-electric-cyan tracking-wider leading-none mt-1">AI COPILOT</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Workspace Selector & Create Action -->
+        <div class="sidebar-extra p-3 border-b border-outline flex flex-col gap-2.5">
+          <button type="button" class="w-full px-3 py-2 rounded bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shrink-0"></span>
+              <span class="font-label text-label-lg text-on-surface truncate">Q4 Revenue Churn</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">unfold_more</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>New Project</span>
+          </button>
+        </div>
+
+        <!-- 7-Step Guided Journey Navigation -->
+        <nav aria-label="Workspace Journey" class="p-3 flex flex-col gap-1">
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span class="nav-label font-label text-label-lg">Projects</span>
+          </a>
+          <div class="sidebar-extra my-1.5 px-3 flex items-center justify-between">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-muted">Pipeline Steps</span>
+            <span class="font-mono text-mono-sm text-electric-cyan">2 / 7</span>
+          </div>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg">1. Upload Data</span>
+          </a>
+          <a href="#" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">health_and_safety</span>
+            <span class="nav-label font-label text-label-lg">2. Data Health</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cleaning_services</span>
+            <span class="nav-label font-label text-label-lg">3. AI Cleaning</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">flag</span>
+            <span class="nav-label font-label text-label-lg">4. Analysis Goal</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="nav-label font-label text-label-lg">5. Insights</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">online_prediction</span>
+            <span class="nav-label font-label text-label-lg">6. Predictions</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">summarize</span>
+            <span class="nav-label font-label text-label-lg">7. Final Report</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility & Profile -->
+      <div class="p-3 border-t border-outline flex flex-col gap-1">
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">neurology</span>
+          <span class="nav-label font-label text-label-lg">AI Analyst</span>
+        </a>
+        <div class="mt-2 pt-2 border-t border-outline flex items-center gap-2.5 px-2 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+            <span class="font-mono text-mono-sm text-electric-cyan">EV</span>
+          </div>
+          <div class="nav-label flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate">Lead Data Scientist</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="relative z-10 flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-14 sticky top-0 z-30 bg-midnight-bg/90 backdrop-blur-md border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-base border border-outline text-on-surface-muted hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </button>
+
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono text-mono-sm text-electric-cyan shrink-0" data-design-text-token="mono-sm">Step 2 of 7</span>
+            <span class="text-on-surface-muted shrink-0">/</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Data Health</span>
+          </div>
+
+          <div class="hidden xl:flex items-center gap-2 pl-3 ml-1 border-l border-outline min-w-0">
+            <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-base border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface transition-colors duration-state-change max-w-[220px]">
+              <span class="material-symbols-outlined text-[15px] text-ice-blue shrink-0" aria-hidden="true">table_chart</span>
+              <span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">churn_telemetry_2026.csv</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Mode Toggle & User Utilities -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="mode-toggle" role="group" aria-label="Analysis depth mode" class="inline-flex items-center p-0.5 rounded-full bg-surface-elevated border border-outline shrink-0">
+            <button type="button" data-mode="business" aria-pressed="false" class="mode-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Business Mode
+            </button>
+            <button type="button" data-mode="data-scientist" aria-pressed="true" class="mode-btn px-3 py-1 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Data Scientist Mode
+            </button>
+          </div>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface-muted border border-outline hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-electric-cyan"></span>
+          </button>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-surface-elevated border border-outline-luminous flex items-center justify-center text-electric-cyan hover:border-electric-cyan transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">EV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- WORKSPACE MAIN -->
+      <main class="flex-1 p-6 lg:p-8 pb-24 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- DATA HEALTH HEADER & GEOMETRIC-CENTER GRAVITATIONAL SCORE CORE -->
+        <section id="data-health-header" aria-label="Data Health Score Overview" class="relative overflow-hidden rounded-md border border-outline-luminous bg-void-bg min-h-[296px] p-5 lg:p-6 shadow-[0_0_48px_-14px_rgba(0,217,255,0.28)] animate-enter">
+          <canvas id="starfield-canvas" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center min-h-[250px]">
+            <!-- LEFT 4 COLS: COMPACT HEADER & PRIMARY ACTIONS -->
+            <div id="intro-header-card" class="lg:col-span-4 rounded-md bg-void-bg/85 backdrop-blur-md border border-outline/80 p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="inline-flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-electric-cyan animate-neural-pulse"></span>
+                  <span id="hero-kicker" class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="mono-sm">Automatic Profiling · Distribution Scan</span>
+                </div>
+                <h1 class="font-headline text-display-lg-mobile md:text-display-lg font-bold text-on-surface tracking-tight" data-design-text-token="display-lg">
+                  DATA HEALTH SCORE
+                </h1>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                  DataMind scanned every column for completeness, consistency, and statistical reliability. Nothing has been modified yet.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button id="rescan-btn" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-elevated text-on-surface border border-outline hover:border-electric-cyan hover:bg-surface-highest font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-electric-cyan" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-sm">Re-run Profile</span>
+                </button>
+                <button type="button" class="cta-glow inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cleaning_services</span>
+                  <span data-design-text-token="label-sm">Proceed to AI Cleaning</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- CENTER 4 COLS: SLIGHTLY LEFT-SHIFTED GRAVITATIONAL SCORE CORE -->
+            <div id="health-score-card" class="lg:col-span-4 flex flex-col items-center justify-center text-center py-2">
+              <div id="score-readout-core" class="relative z-10 lg:-translate-x-8 flex flex-col items-center justify-center gap-1.5 px-5 py-3">
+                <div class="flex items-center justify-center gap-2.5">
+                  <span id="health-score-num" class="font-mono text-[4.25rem] md:text-[5rem] leading-none font-semibold text-on-surface tabular-nums metric-pulse drop-shadow-[0_0_26px_rgba(0,217,255,0.45)]" data-count-target="86">86</span>
+                  <span class="font-mono text-mono-sm text-electric-cyan tracking-widest uppercase" data-design-text-token="mono-sm">/ 100 PTS</span>
+                </div>
+                <button id="why-toggle" type="button" aria-expanded="true" class="mt-1 inline-flex items-center gap-1 font-label text-label-sm text-ice-blue hover:text-electric-cyan transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">Why is my score 86?</span>
+                  <span id="why-chevron" class="material-symbols-outlined text-[16px] rotate-180 transition-transform duration-state-change">expand_more</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT 4 COLS: OPEN CELESTIAL VORTEX FIELD -->
+            <div class="hidden lg:block lg:col-span-4 min-h-[230px] pointer-events-none" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- FULL DATASET PROFILE (ADAPTS TO BUSINESS VS DATA SCIENTIST MODE) -->
+        <section class="w-full">
+          <article id="dataset-profile-card" class="w-full relative overflow-hidden glass-panel border border-outline rounded-md p-6 flex flex-col justify-between gap-5 animate-enter delay-1">
+            <div class="scan-beam" aria-hidden="true"></div>
+            <header class="flex items-center justify-between gap-3 relative z-10">
+              <div class="flex flex-col gap-0.5">
+                <span id="profile-kicker" class="font-label text-label-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="label-sm">Full Dataset Profile</span>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">churn_telemetry_2026.csv</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-surface-elevated border border-outline font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">42.8 MB · UTF-8</span>
+            </header>
+
+            <!-- Stat Tiles Grid -->
+            <div id="profile-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 relative z-10">
+              <div class="stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Rows</span>
+                  <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">database</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <span class="font-mono text-mono-lg text-on-surface tabular-nums metric-pulse" data-design-text-token="mono-lg">148,920</span>
+                  <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">100% indexed</span>
+                </div>
+              </div>
+
+              <div class="stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Missing Values</span>
+                  <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">warning</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <span class="font-mono text-mono-lg text-warning tabular-nums metric-pulse" data-design-text-token="mono-lg">1,248</span>
+                  <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">0.84% null</span>
+                </div>
+              </div>
+
+              <div class="stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Duplicate Rows</span>
+                  <span class="material-symbols-outlined text-[18px] text-ice-blue" aria-hidden="true">content_copy</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <span class="font-mono text-mono-lg text-on-surface tabular-nums metric-pulse" data-design-text-token="mono-lg">314</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">0.21%</span>
+                </div>
+              </div>
+
+              <!-- Data Scientist Only Tiles -->
+              <div class="ds-only stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Columns</span>
+                  <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">view_column</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <span class="font-mono text-mono-lg text-on-surface tabular-nums metric-pulse" data-design-text-token="mono-lg">24</span>
+                  <span class="font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">10 cat · 14 num</span>
+                </div>
+              </div>
+
+              <div class="ds-only stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Numeric Features</span>
+                  <span class="material-symbols-outlined text-[18px] text-neural-blue" aria-hidden="true">bar_chart</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <span class="font-mono text-mono-lg text-on-surface tabular-nums metric-pulse" data-design-text-token="mono-lg">14</span>
+                  <svg width="48" height="20" viewBox="0 0 48 20" fill="none" aria-hidden="true" class="shrink-0">
+                    <rect x="2" y="12" width="6" height="8" rx="1" fill="#367BFF" fill-opacity="0.6"></rect>
+                    <rect x="11" y="7" width="6" height="13" rx="1" fill="#00D9FF" fill-opacity="0.7"></rect>
+                    <rect x="20" y="3" width="6" height="17" rx="1" fill="#00D9FF"></rect>
+                    <rect x="29" y="9" width="6" height="11" rx="1" fill="#367BFF" fill-opacity="0.7"></rect>
+                    <rect x="38" y="14" width="6" height="6" rx="1" fill="#876BFF" fill-opacity="0.6"></rect>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="ds-only stat-tile rounded bg-surface-elevated border border-outline p-4 flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Potential Targets</span>
+                  <span class="material-symbols-outlined text-[18px] text-neural-violet" aria-hidden="true">track_changes</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded bg-surface-highest border border-outline-luminous font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">churn_flag</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-highest border border-outline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">ltv_90d</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Business Mode Risk Callout / DS Mode Diagnostic Summary -->
+            <div id="biz-risk-banner" hidden class="rounded bg-surface-elevated border border-warning p-4 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                <strong class="text-on-surface">Business Risk:</strong> 1,248 missing records in customer tenure and support ticket counts could understate Q4 churn exposure by ~4.2% if left uncleaned.
+              </p>
+            </div>
+
+            <div id="ds-diagnostic-banner" class="rounded bg-surface-elevated border border-outline-luminous p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">science</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Class Imbalance: 18.4% positive (churn_flag) · Max Skew: 2.84 (monthly_spend) · 42 IQR outliers</span>
+              </div>
+              <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">KS-Test Passed</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- EXPANDABLE SCORE BREAKDOWN -->
+        <section id="score-breakdown" class="glass-panel border border-outline rounded-md p-6 flex flex-col gap-4 animate-enter delay-2">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Score Breakdown</h2>
+            <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">4 Weighted Dimensions</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Completeness</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">94 / 100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-highest overflow-hidden">
+                <div class="h-full bg-success rounded-full animate-progress" style="width: 94%"></div>
+              </div>
+              <p class="breakdown-note font-body text-body-sm text-on-surface-muted" data-biz="Most customer fields are filled; 3 columns have minor gaps." data-ds="0.84% global null rate; concentrated in tenure_months (412 nulls) and last_ticket_at (680 nulls)." data-design-text-token="body-sm">
+                0.84% global null rate; concentrated in tenure_months (412 nulls) and last_ticket_at (680 nulls).
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Consistency &amp; Format</span>
+                <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">76 / 100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-highest overflow-hidden">
+                <div class="h-full bg-warning rounded-full animate-progress" style="width: 76%"></div>
+              </div>
+              <p class="breakdown-note font-body text-body-sm text-on-surface-muted" data-biz="Some date formats and region labels vary across rows." data-ds="Mixed ISO-8601 / MM-DD-YYYY timestamps in signup_date; 3 casing variants in region_code." data-design-text-token="body-sm">
+                Mixed ISO-8601 / MM-DD-YYYY timestamps in signup_date; 3 casing variants in region_code.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Statistical Validity</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">89 / 100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-highest overflow-hidden">
+                <div class="h-full bg-electric-cyan rounded-full animate-progress" style="width: 89%"></div>
+              </div>
+              <p class="breakdown-note font-body text-body-sm text-on-surface-muted" data-biz="Spending and usage values fall within expected ranges." data-ds="42 extreme right-tail outliers (&gt;3.0 IQR) detected in monthly_spend; zero negative anomalies." data-design-text-token="body-sm">
+                42 extreme right-tail outliers (&gt;3.0 IQR) detected in monthly_spend; zero negative anomalies.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Uniqueness</span>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">85 / 100</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-highest overflow-hidden">
+                <div class="h-full bg-success rounded-full animate-progress" style="width: 85%"></div>
+              </div>
+              <p class="breakdown-note font-body text-body-sm text-on-surface-muted" data-biz="314 duplicate customer records should be merged before modeling." data-ds="314 exact composite-key duplicates on (customer_id, billing_cycle); 99.79% unique rows." data-design-text-token="body-sm">
+                314 exact composite-key duplicates on (customer_id, billing_cycle); 99.79% unique rows.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMN HEALTH & PROFILING TABLE -->
+        <section class="flex flex-col gap-3 animate-enter delay-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Column Health Matrix</h2>
+              <span id="matrix-count" class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">5 key columns of 24</span>
+            </div>
+            <div id="matrix-filters" class="inline-flex items-center p-0.5 rounded-full bg-surface-elevated border border-outline gap-1">
+              <button type="button" data-filter="all" class="matrix-filter-btn px-3 py-1 rounded-full bg-surface-highest text-electric-cyan font-label text-label-sm transition-colors duration-state-change">All (5)</button>
+              <button type="button" data-filter="attention" class="matrix-filter-btn px-3 py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Needs Attention (3)</button>
+              <button type="button" data-filter="healthy" class="matrix-filter-btn px-3 py-1 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Healthy (2)</button>
+            </div>
+          </div>
+
+          <div class="w-full bg-surface-base border border-outline rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-elevated border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Column</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Type</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Completeness</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted ds-only">Distribution / Skew</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Status</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body" class="divide-y divide-outline">
+                <tr data-status="attention" class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">customer_id</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-ice-blue">string (ID)</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-14 h-1.5 rounded-full bg-surface-highest overflow-hidden shrink-0"><div class="h-full bg-success rounded-full" style="width: 100%"></div></div>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">100.0%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums ds-only">148,606 unique · 314 dupes</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-warning text-warning font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Duplicates
+                    </span>
+                  </td>
+                </tr>
+                <tr data-status="attention" class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">monthly_spend</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-electric-cyan">float64</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-14 h-1.5 rounded-full bg-surface-highest overflow-hidden shrink-0"><div class="h-full bg-electric-cyan rounded-full" style="width: 99%"></div></div>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">99.9%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums ds-only">μ = $142.80 · Skew 2.84</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-outline-luminous text-electric-cyan font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-electric-cyan"></span>42 Outliers
+                    </span>
+                  </td>
+                </tr>
+                <tr data-status="attention" class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">tenure_months</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-electric-cyan">int64</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-14 h-1.5 rounded-full bg-surface-highest overflow-hidden shrink-0"><div class="h-full bg-warning rounded-full" style="width: 94%"></div></div>
+                      <span class="font-mono text-mono-sm text-warning tabular-nums">99.7% (412 null)</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums ds-only">μ = 18.4 · σ = 11.2</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-warning text-warning font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>Impute Ready
+                    </span>
+                  </td>
+                </tr>
+                <tr data-status="healthy" class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">support_tickets</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-electric-cyan">int64</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-14 h-1.5 rounded-full bg-surface-highest overflow-hidden shrink-0"><div class="h-full bg-success rounded-full" style="width: 100%"></div></div>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">100.0%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums ds-only">Median 1 · Max 19</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-success text-success font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Healthy
+                    </span>
+                  </td>
+                </tr>
+                <tr data-status="healthy" class="hover:bg-surface-elevated transition-colors duration-state-change">
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface">churn_flag</td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-neural-violet">binary (target)</td>
+                  <td class="px-4 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-14 h-1.5 rounded-full bg-surface-highest overflow-hidden shrink-0"><div class="h-full bg-success rounded-full" style="width: 100%"></div></div>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums">100.0%</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3.5 font-mono text-mono-sm text-on-surface-muted tabular-nums ds-only">18.4% positive class</td>
+                  <td class="px-4 py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated border border-success text-success font-label text-label-sm whitespace-nowrap">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span>Target Ready
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- BOTTOM STEP NAVIGATION BAR -->
+        <footer class="pt-4 border-t border-outline flex items-center justify-between gap-4">
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface hover:border-outline-luminous font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back: Upload Data</span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Next: Step 3 · AI Cleaning</span>
+            <button type="button" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+              <span data-design-text-token="label-lg">Continue to AI Cleaning</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          if (window.innerWidth < 1024) {
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('z-40');
+            sidebar.classList.toggle('inset-y-0');
+            sidebar.classList.toggle('left-0');
+          } else {
+            sidebar.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+
+      // Why is my score toggle
+      var whyBtn = document.getElementById('why-toggle');
+      var whyChevron = document.getElementById('why-chevron');
+      var breakdown = document.getElementById('score-breakdown');
+      if (whyBtn && breakdown) {
+        whyBtn.addEventListener('click', function () {
+          var isHidden = breakdown.hidden;
+          breakdown.hidden = !isHidden;
+          whyBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (whyChevron) {
+            whyChevron.classList.toggle('rotate-180', isHidden);
+          }
+        });
+      }
+
+      // Business Mode vs Data Scientist Mode toggle
+      var modeBtns = document.querySelectorAll('#mode-toggle .mode-btn');
+      var dsOnlyEls = document.querySelectorAll('.ds-only');
+      var bizRiskBanner = document.getElementById('biz-risk-banner');
+      var dsDiagBanner = document.getElementById('ds-diagnostic-banner');
+      var profileKicker = document.getElementById('profile-kicker');
+      var breakdownNotes = document.querySelectorAll('.breakdown-note');
+
+      function applyMode(mode) {
+        var isBiz = mode === 'business';
+        modeBtns.forEach(function (b) {
+          var active = b.getAttribute('data-mode') === mode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            b.classList.add('bg-electric-cyan', 'text-on-electric-cyan');
+            b.classList.remove('text-on-surface-muted', 'hover:text-on-surface');
+          } else {
+            b.classList.remove('bg-electric-cyan', 'text-on-electric-cyan');
+            b.classList.add('text-on-surface-muted', 'hover:text-on-surface');
+          }
+        });
+        dsOnlyEls.forEach(function (el) { el.hidden = isBiz; });
+        if (bizRiskBanner) bizRiskBanner.hidden = !isBiz;
+        if (dsDiagBanner) dsDiagBanner.hidden = isBiz;
+        if (profileKicker) {
+          profileKicker.textContent = isBiz ? 'What Matters Right Now' : 'Full Dataset Profile';
+        }
+        breakdownNotes.forEach(function (el) {
+          el.textContent = isBiz ? el.getAttribute('data-biz') : el.getAttribute('data-ds');
+        });
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      // Score count-up animation
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var counters = document.querySelectorAll('[data-count-target]');
+      if (!reducedMotion && counters.length) {
+        counters.forEach(function (el) {
+          var target = parseInt(el.getAttribute('data-count-target'), 10);
+          if (isNaN(target) || target <= 0) return;
+          var duration = 700;
+          var startTime = null;
+          function step(ts) {
+            if (!startTime) startTime = ts;
+            var progress = Math.min((ts - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(eased * target));
+            if (progress < 1) window.requestAnimationFrame(step);
+            else el.textContent = String(target);
+          }
+          window.requestAnimationFrame(step);
+        });
+      }
+
+      // 0. Futuristic Intelligence Telemetry Matrix Background (inspired by glowing 3D data-city grid)
+      var bgCanvas = document.getElementById('health-telemetry-bg');
+      if (bgCanvas && bgCanvas.getContext) {
+        var bctx = bgCanvas.getContext('2d');
+        var bw = window.innerWidth || 1280, bh = window.innerHeight || 900;
+        var bdpr = Math.min(window.devicePixelRatio || 1, 2);
+        var resizeBg = function () {
+          bw = window.innerWidth || 1280;
+          bh = window.innerHeight || 900;
+          bgCanvas.width = bw * bdpr;
+          bgCanvas.height = bh * bdpr;
+          bctx.setTransform(bdpr, 0, 0, bdpr, 0, 0);
+        };
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        var pillars = [];
+        for (var p = 0; p < 34; p++) {
+          pillars.push({
+            gx: ((p * 1.73) % 9) + 0.5,
+            gy: ((p * 2.41) % 7) + 0.5,
+            h: 24 + (p % 5) * 18,
+            w: 8 + (p % 3) * 4,
+            phase: p * 0.45,
+            tone: p % 4 === 0 ? 'ice' : (p % 3 === 0 ? 'blue' : 'cyan')
+          });
+        }
+        var bokeh = [];
+        for (var b = 0; b < 56; b++) {
+          bokeh.push({
+            x: ((b * 137.5) % 100) / 100,
+            y: ((b * 293.3) % 100) / 100,
+            r: 1.0 + (b % 4) * 0.85,
+            vy: -0.008 - (b % 3) * 0.004,
+            alpha: 0.14 + (b % 5) * 0.07
+          });
+        }
+
+        var bt0 = performance.now();
+        var drawBg = function (now) {
+          var t = ((now || performance.now()) - bt0) * 0.001;
+          bctx.clearRect(0, 0, bw, bh);
+
+          // Isometric telemetry circuit plane
+          var ox = bw * 0.58, oy = bh * 0.18;
+          var tw = Math.max(88, bw * 0.078), th = tw * 0.46;
+          bctx.save();
+          bctx.lineWidth = 0.85;
+          for (var i = 0; i <= 9; i++) {
+            var a1 = { x: ox + (i - 0) * tw * 0.5, y: oy + (i + 0) * th * 0.5 };
+            var a2 = { x: ox + (i - 7) * tw * 0.5, y: oy + (i + 7) * th * 0.5 };
+            bctx.strokeStyle = 'rgba(0, 217, 255, 0.08)';
+            bctx.beginPath();
+            bctx.moveTo(a1.x, a1.y);
+            bctx.lineTo(a2.x, a2.y);
+            bctx.stroke();
+          }
+          for (var j = 0; j <= 7; j++) {
+            var b1 = { x: ox + (0 - j) * tw * 0.5, y: oy + (0 + j) * th * 0.5 };
+            var b2 = { x: ox + (9 - j) * tw * 0.5, y: oy + (9 + j) * th * 0.5 };
+            bctx.strokeStyle = 'rgba(54, 123, 255, 0.08)';
+            bctx.beginPath();
+            bctx.moveTo(b1.x, b1.y);
+            bctx.lineTo(b2.x, b2.y);
+            bctx.stroke();
+          }
+
+          // Luminous vertical data-pillar stacks (depth-layered)
+          for (var k = 0; k < pillars.length; k++) {
+            var pl = pillars[k];
+            var sx = ox + (pl.gx - pl.gy) * tw * 0.5;
+            var sy = oy + (pl.gx + pl.gy) * th * 0.5;
+            var pulse = 0.55 + 0.45 * Math.sin(t * 1.4 + pl.phase);
+            var hNow = pl.h * (0.85 + pulse * 0.25);
+            var grad = bctx.createLinearGradient(sx, sy - hNow, sx, sy);
+            grad.addColorStop(0, pl.tone === 'ice' ? 'rgba(115, 231, 255, ' + (0.34 * pulse).toFixed(3) + ')' : 'rgba(0, 217, 255, ' + (0.28 * pulse).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(13, 22, 37, 0.04)');
+            bctx.fillStyle = grad;
+            bctx.fillRect(sx - pl.w * 0.5, sy - hNow, pl.w, hNow);
+            bctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.22 * pulse).toFixed(3) + ')';
+            bctx.strokeRect(sx - pl.w * 0.5, sy - hNow, pl.w, hNow);
+          }
+
+          // Ambient bokeh data particles
+          for (var d = 0; d < bokeh.length; d++) {
+            var bk = bokeh[d];
+            var by = (((bk.y + bk.vy * t) % 1) + 1) % 1;
+            bctx.fillStyle = 'rgba(115, 231, 255, ' + bk.alpha.toFixed(2) + ')';
+            bctx.beginPath();
+            bctx.arc(bk.x * bw, by * bh, bk.r, 0, Math.PI * 2);
+            bctx.fill();
+          }
+          bctx.restore();
+          if (!reducedMotion) window.requestAnimationFrame(drawBg);
+        };
+        drawBg(bt0);
+      }
+
+      // Maximum-Density Black-Hole-Inspired Celestial Vortex around the Geometric-Center Score Core
+      var starStage = document.getElementById('data-health-header');
+      var starCanvas = document.getElementById('starfield-canvas');
+      var scoreCore = document.getElementById('score-readout-core');
+      var introCard = document.getElementById('intro-header-card');
+      if (starStage && starCanvas && starCanvas.getContext) {
+        var sctx = starCanvas.getContext('2d');
+        var sw = 960, sh = 296;
+        var sdpr = Math.min(window.devicePixelRatio || 1, 2);
+        var sPtr = { x: 0, y: 0, active: false };
+        starStage.addEventListener('mousemove', function (e) {
+          var r = starStage.getBoundingClientRect();
+          sPtr.x = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+          sPtr.y = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+          sPtr.active = true;
+        });
+        starStage.addEventListener('mouseleave', function () { sPtr.active = false; });
+
+        // 1. Ultra-dense twinkling deep-field stars (1,100 stars)
+        var bgStars = [];
+        for (var i = 0; i < 1100; i++) {
+          bgStars.push({
+            x: (i * 0.6180339887) % 1,
+            y: (i * 0.3819660113) % 1,
+            r: i % 13 === 0 ? 1.85 : (i % 4 === 0 ? 1.2 : 0.72),
+            phase: (i * 0.41) % (Math.PI * 2),
+            speed: 1.05 + (i % 5) * 0.42,
+            tone: i % 5 === 0 ? 'cyan' : (i % 3 === 0 ? 'ice' : 'white')
+          });
+        }
+
+        // 2. Ultra-dense, high-vibrancy gravitational vortex & accretion-spiral particles (5,600 particles)
+        var vortexParticles = [];
+        var vortexCount = 5600;
+        for (var o = 0; o < vortexCount; o++) {
+          var arm = o % 7;
+          var frac = (o / vortexCount);
+          var isInnerShell = o % 5 < 2;
+          var rNorm = isInnerShell
+            ? 0.18 + Math.pow((o % 53) / 53, 0.78) * 0.42
+            : 0.25 + Math.pow(frac, 0.68) * 1.08;
+          var spiralTwist = arm * ((Math.PI * 2) / 7) + rNorm * 5.9 + (((o * 0.193) % 1) - 0.5) * 0.56;
+          var tilt = (o % 4 === 0 ? 0.38 : (o % 4 === 1 ? -0.30 : (o % 4 === 2 ? 0.22 : -0.44)));
+          var yaw = (o % 3 === 0 ? 0.14 : (o % 3 === 1 ? -0.18 : 0.05));
+          vortexParticles.push({
+            baseAngle: spiralTwist,
+            rNorm: rNorm,
+            tilt: tilt,
+            yaw: yaw,
+            speed: (0.40 + (1.30 - Math.min(1.18, rNorm)) * 0.74) * (o % 17 === 0 ? 1.32 : 1),
+            size: o % 16 === 0 ? 2.45 : (o % 4 === 0 ? 1.6 : 1.05),
+            phase: (o * 0.23) % (Math.PI * 2),
+            tone: o % 11 === 0 ? 'starlight' : (o % 7 === 0 ? 'violet' : (o % 4 === 0 ? 'blue' : (o % 2 === 0 ? 'cyan' : 'ice')))
+          });
+        }
+
+        var st0 = performance.now();
+        var drawStarfield = function (now) {
+          var t = ((now || performance.now()) - st0) * 0.001;
+          sctx.clearRect(0, 0, sw, sh);
+
+          var stageRect = starStage.getBoundingClientRect();
+          var coreRect = scoreCore ? scoreCore.getBoundingClientRect() : null;
+          var introRect = introCard ? introCard.getBoundingClientRect() : null;
+
+          // Anchor the gravitational core directly on the slightly left-shifted score readout
+          var cx = (coreRect ? (coreRect.left - stageRect.left + coreRect.width * 0.5) : sw * 0.46) + (sPtr.active ? sPtr.x * 10 : 0);
+          var cy = (coreRect ? (coreRect.top - stageRect.top + coreRect.height * 0.5) : sh * 0.5) + (sPtr.active ? sPtr.y * 7 : 0);
+          var clearRx = coreRect ? coreRect.width * 0.54 : 112;
+          var clearRy = coreRect ? coreRect.height * 0.50 : 58;
+          var vortexR = Math.max(sw * 0.56, sh * 1.10);
+
+          // Gravitational core aura & vibrant event-horizon luminous halo
+          var aura = sctx.createRadialGradient(cx, cy, 16, cx, cy, vortexR * 0.90);
+          aura.addColorStop(0, 'rgba(0, 217, 255, 0.38)');
+          aura.addColorStop(0.22, 'rgba(115, 231, 255, 0.24)');
+          aura.addColorStop(0.45, 'rgba(54, 123, 255, 0.16)');
+          aura.addColorStop(0.72, 'rgba(135, 107, 255, 0.10)');
+          aura.addColorStop(1, 'rgba(3, 6, 13, 0)');
+          sctx.fillStyle = aura;
+          sctx.fillRect(0, 0, sw, sh);
+
+          var iBox = introRect ? {
+            left: introRect.left - stageRect.left,
+            top: introRect.top - stageRect.top,
+            right: introRect.right - stageRect.left,
+            bottom: introRect.bottom - stageRect.top
+          } : null;
+
+          var getOcclusion = function (px, py) {
+            // 1. Fade out over the geometric-center score digits
+            var nx = (px - cx) / Math.max(1, clearRx);
+            var ny = (py - cy) / Math.max(1, clearRy);
+            var nd = Math.sqrt(nx * nx + ny * ny);
+            if (nd < 0.80) return 0;
+            var scoreVis = Math.min(1, (nd - 0.80) / 0.42);
+            if (!iBox) return scoreVis;
+            // 2. Fade out over the left intro header card
+            var dx = Math.max(iBox.left - px, 0, px - iBox.right);
+            var dy = Math.max(iBox.top - py, 0, py - iBox.bottom);
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist === 0) return 0;
+            var cardVis = dist < 16 ? dist / 16 : 1;
+            return Math.min(scoreVis, cardVis);
+          };
+
+          sctx.save();
+          sctx.globalCompositeOperation = 'lighter';
+
+          // 1. Deep-field stars with subtle luminous shimmer
+          for (var i = 0; i < bgStars.length; i++) {
+            var st = bgStars[i];
+            var sx = st.x * sw;
+            var sy = st.y * sh;
+            var vis = getOcclusion(sx, sy);
+            if (vis <= 0.02) continue;
+            var twinkle = 0.48 + 0.52 * (0.5 + 0.5 * Math.sin(t * st.speed + st.phase));
+            var alpha = twinkle * vis * 0.92;
+            if (i % 13 === 0) {
+              sctx.fillStyle = st.tone === 'cyan'
+                ? 'rgba(0, 217, 255, ' + (alpha * 0.24).toFixed(3) + ')'
+                : 'rgba(115, 231, 255, ' + (alpha * 0.22).toFixed(3) + ')';
+              sctx.beginPath();
+              sctx.arc(sx, sy, st.r * 2.9, 0, Math.PI * 2);
+              sctx.fill();
+            }
+            sctx.fillStyle = st.tone === 'cyan'
+              ? 'rgba(0, 217, 255, ' + alpha.toFixed(3) + ')'
+              : (st.tone === 'ice'
+                ? 'rgba(115, 231, 255, ' + alpha.toFixed(3) + ')'
+                : 'rgba(244, 246, 252, ' + (alpha * 0.85).toFixed(3) + ')');
+            sctx.beginPath();
+            sctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+            sctx.fill();
+          }
+
+          // 2. Ultra-dense, luminous black-hole-inspired vortex & celestial accretion particles
+          for (var o = 0; o < vortexParticles.length; o++) {
+            var vp = vortexParticles[o];
+            var ang = vp.baseAngle + t * vp.speed;
+            var rad = vp.rNorm * vortexR;
+            var x0 = Math.cos(ang) * rad;
+            var z0 = Math.sin(ang) * rad;
+
+            var tiltNow = vp.tilt + (sPtr.active ? sPtr.y * 0.24 : 0);
+            var y1 = z0 * Math.sin(tiltNow);
+            var z1 = z0 * Math.cos(tiltNow);
+
+            var yawNow = vp.yaw + (sPtr.active ? sPtr.x * 0.20 : 0);
+            var x2 = x0 * Math.cos(yawNow) - y1 * Math.sin(yawNow);
+            var y2 = x0 * Math.sin(yawNow) + y1 * Math.cos(yawNow);
+
+            var persp = 540 / (540 - z1);
+            var px = cx + x2 * persp;
+            var py = cy + y2 * 0.54 * persp;
+
+            if (px < -12 || px > sw + 12 || py < -12 || py > sh + 12) continue;
+            var visV = getOcclusion(px, py);
+            if (visV <= 0.02) continue;
+
+            var depthAlpha = Math.max(0.32, Math.min(1, (z1 / Math.max(1, vortexR) + 1.15) * 0.58));
+            var pulseV = 0.70 + 0.30 * Math.sin(t * 2.6 + vp.phase);
+            var alphaV = Math.min(1, depthAlpha * pulseV * visV * (1.15 - Math.min(0.42, vp.rNorm * 0.32)));
+            var rDraw = vp.size * persp;
+
+            if (o % 9 === 0) {
+              sctx.fillStyle = vp.tone === 'violet'
+                ? 'rgba(135, 107, 255, ' + (alphaV * 0.28).toFixed(3) + ')'
+                : (vp.tone === 'starlight'
+                  ? 'rgba(244, 246, 252, ' + (alphaV * 0.24).toFixed(3) + ')'
+                  : 'rgba(0, 217, 255, ' + (alphaV * 0.28).toFixed(3) + ')');
+              sctx.beginPath();
+              sctx.arc(px, py, rDraw * 3.1, 0, Math.PI * 2);
+              sctx.fill();
+            }
+
+            sctx.fillStyle = vp.tone === 'starlight'
+              ? 'rgba(244, 246, 252, ' + (alphaV * 0.92).toFixed(3) + ')'
+              : (vp.tone === 'violet'
+                ? 'rgba(135, 107, 255, ' + alphaV.toFixed(3) + ')'
+                : (vp.tone === 'blue'
+                  ? 'rgba(54, 123, 255, ' + alphaV.toFixed(3) + ')'
+                  : (vp.tone === 'ice'
+                    ? 'rgba(115, 231, 255, ' + alphaV.toFixed(3) + ')'
+                    : 'rgba(0, 217, 255, ' + alphaV.toFixed(3) + ')')));
+            sctx.beginPath();
+            sctx.arc(px, py, rDraw, 0, Math.PI * 2);
+            sctx.fill();
+          }
+
+          sctx.restore();
+
+          if (!reducedMotion) window.requestAnimationFrame(drawStarfield);
+        };
+
+        var resizeStarfield = function () {
+          var r = starStage.getBoundingClientRect();
+          sw = Math.max(300, Math.floor(r.width));
+          sh = Math.max(220, Math.floor(r.height));
+          if (starCanvas.width !== sw * sdpr || starCanvas.height !== sh * sdpr) {
+            starCanvas.width = sw * sdpr;
+            starCanvas.height = sh * sdpr;
+          }
+          sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+          drawStarfield(st0);
+        };
+        resizeStarfield();
+        if (window.ResizeObserver) new ResizeObserver(resizeStarfield).observe(starStage);
+        else window.addEventListener('resize', resizeStarfield);
+      }
+
+      // Column Health Matrix filter pills
+      var filterBtns = document.querySelectorAll('#matrix-filters .matrix-filter-btn');
+      var matrixRows = document.querySelectorAll('#matrix-body tr');
+      if (filterBtns.length && matrixRows.length) {
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var f = btn.getAttribute('data-filter');
+            filterBtns.forEach(function (b) {
+              var active = b.getAttribute('data-filter') === f;
+              if (active) {
+                b.classList.add('bg-surface-highest', 'text-electric-cyan');
+                b.classList.remove('text-on-surface-muted', 'hover:text-on-surface');
+              } else {
+                b.classList.remove('bg-surface-highest', 'text-electric-cyan');
+                b.classList.add('text-on-surface-muted', 'hover:text-on-surface');
+              }
+            });
+            matrixRows.forEach(function (row) {
+              row.hidden = f !== 'all' && row.getAttribute('data-status') !== f;
+            });
+          });
+        });
+      }
+
+      // Re-run Profile live scan sweep
+      var rescanBtn = document.getElementById('rescan-btn');
+      var scoreCard = document.getElementById('health-score-card');
+      var profileCard = document.getElementById('dataset-profile-card');
+      var ringArc = document.getElementById('health-ring-arc');
+      var scoreNum = document.getElementById('health-score-num');
+      if (rescanBtn && !reducedMotion) {
+        rescanBtn.addEventListener('click', function () {
+          [scoreCard, profileCard].forEach(function (card) {
+            if (!card) return;
+            card.classList.remove('scan-running');
+            void card.offsetWidth;
+            card.classList.add('scan-running');
+          });
+          if (ringArc) {
+            ringArc.classList.remove('animate-ring-fill');
+            void ringArc.getBoundingClientRect();
+            ringArc.classList.add('animate-ring-fill');
+          }
+          if (scoreNum) {
+            var start = null;
+            function recount(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / 700, 1);
+              scoreNum.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * 86));
+              if (p < 1) window.requestAnimationFrame(recount);
+              else scoreNum.textContent = '86';
+            }
+            window.requestAnimationFrame(recount);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- GLOBAL NEURAL NETWORK TRANSITION SEQUENCE -->
+  <script>
+    (function () {
+      if (window.__neuralTransitionInit) return;
+      window.__neuralTransitionInit = true;
+      var ROUTES = {
+        'overview': { label: 'Intelligence Overview', href: '../intelligence-overview/IntelligenceOverview.html' },
+        'projects': { label: 'Projects Workspace', href: '../intelligence-overview/IntelligenceOverview.html' },
+        '1. upload data': { label: 'Upload Data', href: '../data-ingestion-wizard/DataIngestionWizard.html' },
+        'upload data': { label: 'Upload Data', href: '../data-ingestion-wizard/DataIngestionWizard.html' },
+        '2. data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        '3. ai cleaning': { label: 'AI Cleaning', href: '../ai-cleaning/AiCleaning.html' },
+        'ai cleaning': { label: 'AI Cleaning', href: '../ai-cleaning/AiCleaning.html' },
+        '4. analysis goal': { label: 'Analysis Goal', href: '../analysis-goal/AnalysisGoal.html' },
+        '5. insights': { label: 'Insights', href: '../insights/Insights.html' },
+        '6. predictions': { label: 'Predictions', href: null },
+        '7. final report': { label: 'Final Report', href: null },
+        'ai analyst': { label: 'AI Analyst', href: null }
+      };
+      var currentTitle = document.title.split('—')[0].trim() || 'Data Health';
+      var overlay = null, rafId = null, scrollProgress = 0, targetHref = null;
+      function buildOverlay() {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'neural-transition-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.className = 'fixed inset-0 z-50 flex flex-col bg-void-bg/95 backdrop-blur-xl transition-opacity duration-300 opacity-0';
+        overlay.hidden = true;
+        overlay.innerHTML =
+          '<canvas id="nt-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>' +
+          '<div class="relative z-10 h-16 px-5 lg:px-8 border-b border-outline-luminous bg-midnight-bg/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-electric-cyan animate-neural-pulse shrink-0"></span><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan hidden sm:inline">Neural Sequence</span><span id="nt-route-label" class="font-headline text-title-md text-on-surface truncate"></span></div>' +
+            '<div class="flex items-center gap-3 shrink-0">' +
+              '<span id="nt-pct" class="font-mono text-mono-sm text-ice-blue tabular-nums w-10 text-right">0%</span>' +
+              '<button type="button" id="nt-enter-top" class="cta-glow inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue"><span>Enter Workspace</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>' +
+              '<button type="button" id="nt-close" aria-label="Close transition" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 h-0.5 w-full bg-surface-elevated shrink-0"><div id="nt-progress-bar" class="h-full bg-gradient-to-r from-electric-cyan via-ice-blue to-neural-violet transition-[width] duration-150" style="width: 12%"></div></div>' +
+          '<div id="nt-scroller" class="relative z-10 flex-1 overflow-y-auto px-6 py-10"><div class="max-w-2xl mx-auto flex flex-col gap-24 pb-24">' +
+            '<div class="text-center flex flex-col items-center gap-2 pt-4"><span class="font-handwriting text-[22px] text-ice-blue">Scroll through the glowing neural nodes to materialize the next stage</span><span class="material-symbols-outlined text-[20px] text-electric-cyan animate-bounce">keyboard_double_arrow_down</span></div>' +
+            '<article data-nt-card="0" class="nt-stage-card glass-panel rounded-lg border border-electric-cyan p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan">Node 01 · Synaptic Handshake</span><span class="font-handwriting text-[18px] text-ice-blue">Context locked</span></div><h3 id="nt-s1-title" class="font-headline text-headline-md text-on-surface">Detaching Source Telemetry</h3><p class="font-body text-body-md text-on-surface-muted">Preserving health diagnostics, null-rate vectors, and outlier flags.</p></article>' +
+            '<article data-nt-card="1" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue">Node 02 · Neural Pathway Routing</span><span class="font-handwriting text-[18px] text-ice-blue">72 synapses firing</span></div><h3 class="font-headline text-headline-md text-on-surface">Propagating Feature Embeddings</h3><p class="font-body text-body-md text-on-surface-muted">Mapping schema relationships and cleaning rules across glowing neural layers.</p></article>' +
+            '<article data-nt-card="2" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-neural-violet">Node 03 · Latent Signal Calibration</span><span class="font-handwriting text-[18px] text-ice-blue">Zero drift verified</span></div><h3 class="font-headline text-headline-md text-on-surface">Aligning Analytical Precision</h3><p class="font-body text-body-md text-on-surface-muted">Synchronizing interactive charts, confidence intervals, and diagnostic KPIs.</p></article>' +
+            '<article data-nt-card="3" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-success">Node 04 · Workspace Materialization</span><span class="font-handwriting text-[18px] text-success">Ready to arrive</span></div><h3 id="nt-s4-title" class="font-headline text-headline-md text-on-surface">Destination Neural Core Ready</h3><div><button type="button" id="nt-enter-bottom" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue"><span id="nt-enter-label">Enter Workspace</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></article>' +
+          '</div></div>';
+        document.body.appendChild(overlay);
+        var scroller = overlay.querySelector('#nt-scroller');
+        var cards = overlay.querySelectorAll('[data-nt-card]');
+        scroller.addEventListener('scroll', function () {
+          var max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+          scrollProgress = Math.max(0, Math.min(1, scroller.scrollTop / max));
+          var pct = Math.round(scrollProgress * 100);
+          overlay.querySelector('#nt-progress-bar').style.width = Math.max(10, pct) + '%';
+          overlay.querySelector('#nt-pct').textContent = pct + '%';
+          var activeIdx = Math.min(3, Math.floor(scrollProgress * 3.6));
+          cards.forEach(function (c, i) { c.classList.toggle('border-electric-cyan', i === activeIdx); c.classList.toggle('border-outline-luminous', i !== activeIdx); });
+        });
+        function complete() { if (targetHref) window.location.href = targetHref; else closeOverlay(); }
+        function closeOverlay() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } overlay.classList.add('opacity-0'); setTimeout(function () { overlay.hidden = true; }, 220); }
+        overlay.querySelector('#nt-close').addEventListener('click', closeOverlay);
+        overlay.querySelector('#nt-enter-top').addEventListener('click', complete);
+        overlay.querySelector('#nt-enter-bottom').addEventListener('click', complete);
+        return overlay;
+      }
+      function startCanvas() {
+        var canvas = document.getElementById('nt-canvas'); if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d'), w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var nodes = [];
+        for (var l = 0; l < 5; l++) for (var n = 0; n < 14; n++) {
+          var ang = (n / 14) * Math.PI * 2 + l * 0.45, rad = 0.25 + (n % 3) * 0.22;
+          nodes.push({ layer: l, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z: l / 4, seed: (l * 17 + n) * 0.37, hue: (l + n) % 4 === 0 ? 'violet' : 'cyan' });
+        }
+        var t0 = performance.now();
+        function frame(now) {
+          var t = (now - t0) * 0.001; ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5, cy = h * 0.5, scale = Math.min(w, h) * (0.55 + scrollProgress * 0.45), activeLayer = scrollProgress * 4;
+          var proj = nodes.map(function (nd) {
+            var persp = 1.6 / Math.max(0.35, 1.6 - (nd.z - scrollProgress * 0.65) * 0.9);
+            var rx = nd.x * Math.cos(t * 0.22 + nd.layer * 0.3) - nd.y * Math.sin(t * 0.22 + nd.layer * 0.3);
+            var ry = nd.x * Math.sin(t * 0.22 + nd.layer * 0.3) + nd.y * Math.cos(t * 0.22 + nd.layer * 0.3);
+            return { sx: cx + rx * scale * persp, sy: cy + ry * scale * persp, layer: nd.layer, hue: nd.hue, glow: Math.max(0.2, 1 - Math.abs(nd.layer - activeLayer) * 0.45), pulse: 0.5 + 0.5 * Math.sin(t * 2.8 + nd.seed) };
+          });
+          for (var i = 0; i < proj.length; i++) for (var j = i + 1; j < proj.length; j++) {
+            if (Math.abs(proj[i].layer - proj[j].layer) !== 1) continue;
+            var dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+            if (dx * dx + dy * dy < 32000) { ctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.08 + proj[i].glow * 0.18).toFixed(3) + ')'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke(); }
+          }
+          for (var k = 0; k < proj.length; k++) {
+            var p = proj[k]; ctx.fillStyle = p.hue === 'violet' ? 'rgba(135, 107, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')' : 'rgba(0, 217, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, (2.2 + p.pulse * 2.2) * p.glow, 0, Math.PI * 2); ctx.fill();
+          }
+          rafId = requestAnimationFrame(frame);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      window.launchNeuralTransition = function (fromLabel, toLabel, href) {
+        var el = buildOverlay(); targetHref = href || null; scrollProgress = 0;
+        el.querySelector('#nt-route-label').textContent = (fromLabel || currentTitle) + '  →  ' + (toLabel || 'Next Workspace');
+        el.querySelector('#nt-s1-title').textContent = 'Detaching ' + (fromLabel || currentTitle) + ' Context';
+        el.querySelector('#nt-s4-title').textContent = (toLabel || 'Next Workspace') + ' Neural Core Ready';
+        el.querySelector('#nt-enter-label').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-enter-top').querySelector('span').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-scroller').scrollTop = 0; el.hidden = false;
+        requestAnimationFrame(function () { el.classList.remove('opacity-0'); });
+        startCanvas();
+      };
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('a, button'); if (!target || target.closest('#neural-transition-overlay') || target.id === 'sidebar-toggle') return;
+        var text = (target.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^(back:|next:|continue to)\s*/i, '').trim();
+        var match = ROUTES[text];
+        if (!match && target.matches('footer button')) Object.keys(ROUTES).forEach(function (k) { if (!match && text.indexOf(k) !== -1) match = ROUTES[k]; });
+        if (match) { e.preventDefault(); window.launchNeuralTransition(currentTitle, match.label, match.href); }
+      });
+    })();
+  </script>
+
+
+</body></html>

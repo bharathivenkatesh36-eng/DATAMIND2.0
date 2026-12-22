@@ -1,0 +1,1283 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Cleaning — DataMind AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cebfe37876827137===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#03060D',
+        'space-bg': '#070C16',
+        'midnight-bg': '#0B1220',
+        'surface-base': '#0D1625',
+        'surface-elevated': '#111E30',
+        'surface-highest': '#14243A',
+        'on-surface': '#F4F6FC',
+        'on-surface-muted': '#A5AEC2',
+        'on-surface-subtle': '#758198',
+        'electric-cyan': '#00D9FF',
+        'on-electric-cyan': '#001F26',
+        'ice-blue': '#73E7FF',
+        'on-ice-blue': '#001F26',
+        'neural-blue': '#367BFF',
+        'on-neural-blue': '#1A1A1A',
+        'neural-violet': '#876BFF',
+        'on-neural-violet': '#1C0062',
+        'outline': '#23354D',
+        'outline-luminous': '#1A4E6B',
+        'success': '#21C45D',
+        'on-success': '#002109',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'info': '#00D9FF',
+        'on-info': '#001F26',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .font-handwriting { font-family: 'Caveat', cursive; letter-spacing: 0.015em; }
+    /* Hybrid typography: Caveat handwriting on hero & section headers + AI callouts; crisp sans & mono for data & controls */
+    h1, .text-display-lg, h2, .text-headline-md, .text-headline-sm, .font-handwriting {
+      font-family: 'Caveat', cursive !important;
+      letter-spacing: 0.016em;
+    }
+    h1, .text-display-lg { font-weight: 700; font-size: 3.1rem !important; line-height: 1.06 !important; }
+    h2, .text-headline-md { font-weight: 700; font-size: 1.85rem !important; line-height: 1.15 !important; }
+    .text-headline-sm { font-weight: 700; font-size: 1.55rem !important; line-height: 1.2 !important; }
+    body, .font-body, .font-label { font-family: 'Inter', system-ui, sans-serif; }
+    .font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .rec-card {
+      max-height: 600px;
+      transition: opacity 320ms cubic-bezier(0.2, 0, 0, 1),
+                  transform 320ms cubic-bezier(0.2, 0, 0, 1),
+                  max-height 420ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+                  padding-top 420ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+                  padding-bottom 420ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+                  margin 420ms cubic-bezier(0.2, 0, 0, 1) 100ms,
+                  border-width 320ms ease 100ms,
+                  border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+                  box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .rec-card.is-vanishing {
+      opacity: 0 !important;
+      transform: scale(0.97) translateY(-8px) !important;
+      max-height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      border-width: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+    .hero-title-glow { text-shadow: 0 0 28px rgba(0, 217, 255, 0.20); }
+    .sidebar-collapsed { width: 72px !important; }
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .sidebar-extra { display: none !important; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+
+    .hero-atmosphere {
+      background-image:
+        radial-gradient(ellipse 65% 80% at 15% 0%, rgba(0, 217, 255, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 85% 15%, rgba(135, 107, 255, 0.10) 0%, transparent 60%),
+        linear-gradient(to right, rgba(35, 53, 77, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 53, 77, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .hero-core-glow {
+      background: radial-gradient(circle at 88% 24%, rgba(0, 217, 255, 0.14) 0%, rgba(135, 107, 255, 0.06) 32%, transparent 62%);
+      pointer-events: none;
+    }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(17, 30, 48, 0.78) 0%, rgba(13, 22, 37, 0.92) 100%);
+      border-top-color: rgba(0, 217, 255, 0.42);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.12), 0 12px 32px -12px rgba(3, 6, 13, 0.85);
+      backdrop-filter: blur(12px);
+      transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 260ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .glass-panel:hover {
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.24), 0 16px 40px -12px rgba(0, 217, 255, 0.18);
+    }
+    .rec-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 217, 255, 0.08), transparent 65%);
+      transition: opacity 240ms ease-out;
+    }
+    .rec-card:hover::before {
+      opacity: 1;
+    }
+    .rec-card:hover {
+      transform: translateY(-2px);
+    }
+    .cta-glow {
+      transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .cta-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px -6px rgba(0, 217, 255, 0.55);
+    }
+    .health-bar-fill {
+      background: linear-gradient(90deg, #00D9FF 0%, #73E7FF 55%, #21C45D 100%);
+      box-shadow: 0 0 14px rgba(0, 217, 255, 0.45);
+      transition: width 520ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @keyframes surfaceEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes neuralPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-110%); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(220%); opacity: 0; }
+    }
+    @keyframes drawerReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter {
+      animation: surfaceEnter 460ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .animate-drawer {
+      animation: drawerReveal 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .delay-1 { animation-delay: 60ms; }
+    .delay-2 { animation-delay: 120ms; }
+    .delay-3 { animation-delay: 180ms; }
+    .animate-neural-pulse {
+      animation: neuralPulse 2.4s ease-in-out infinite;
+    }
+    .scan-beam {
+      position: absolute;
+      inset: 0;
+      height: 45%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 217, 255, 0.16) 50%, rgba(0, 217, 255, 0.40) 98%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .scan-running .scan-beam {
+      animation: scanSweep 1.05s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter, .animate-neural-pulse, .animate-drawer, .scan-running .scan-beam {
+        animation: none !important;
+      }
+      .rec-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-void-bg text-on-surface font-body antialiased selection:bg-electric-cyan selection:text-on-electric-cyan">
+
+  <div class="min-h-screen flex bg-space-bg">
+
+    <!-- GLOBAL COLLAPSIBLE SIDEBAR -->
+    <aside id="app-sidebar" class="w-60 shrink-0 min-h-screen bg-midnight-bg border-r border-outline flex flex-col justify-between transition-[width] duration-surface-enter hidden lg:flex">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
+          <a href="#" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded">
+            <div class="w-8 h-8 rounded bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" stroke="#00D9FF" stroke-width="1.75"></circle>
+                <circle cx="5" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="6" r="2" stroke="#73E7FF" stroke-width="1.5"></circle>
+                <circle cx="5" cy="18" r="2" stroke="#367BFF" stroke-width="1.5"></circle>
+                <circle cx="19" cy="18" r="2" stroke="#876BFF" stroke-width="1.5"></circle>
+                <path d="M6.7 7.4L9.8 10.2M17.3 7.4L14.2 10.2M6.7 16.6L9.8 13.8M17.3 16.6L14.2 13.8" stroke="#00D9FF" stroke-width="1.25" stroke-opacity="0.75"></path>
+              </svg>
+            </div>
+            <div class="nav-label flex flex-col">
+              <span class="font-headline text-title-md tracking-tight text-on-surface leading-none" data-design-text-token="title-md">DATAMIND</span>
+              <span class="font-mono text-mono-sm text-electric-cyan tracking-wider leading-none mt-1" data-design-text-token="mono-sm">AI COPILOT</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Workspace Selector & Create Action -->
+        <div class="sidebar-extra p-3 border-b border-outline flex flex-col gap-2.5">
+          <button type="button" class="w-full px-3 py-2 rounded bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors duration-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shrink-0"></span>
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Q4 Revenue Churn</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0">unfold_more</span>
+          </button>
+
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">New Project</span>
+          </button>
+        </div>
+
+        <!-- 7-Step Guided Journey Navigation -->
+        <nav aria-label="Workspace Journey" class="p-3 flex flex-col gap-1">
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">Projects</span>
+          </a>
+          <div class="sidebar-extra my-1.5 px-3 flex items-center justify-between">
+            <span class="font-mono text-mono-sm uppercase tracking-wider text-on-surface-muted" data-design-text-token="mono-sm">Pipeline Steps</span>
+            <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">3 / 7</span>
+          </div>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">1. Upload Data</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0 text-success" aria-hidden="true">check_circle</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">2. Data Health</span>
+          </a>
+          <a href="#" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2 rounded bg-surface-highest border border-outline-luminous text-electric-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cleaning_services</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">3. AI Cleaning</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">flag</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">4. Analysis Goal</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">5. Insights</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">online_prediction</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">6. Predictions</span>
+          </a>
+          <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base border border-transparent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">summarize</span>
+            <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">7. Final Report</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Utility & Profile -->
+      <div class="p-3 border-t border-outline flex flex-col gap-1">
+        <a href="#" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface-base transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">neurology</span>
+          <span class="nav-label font-label text-label-lg" data-design-text-token="label-lg">AI Analyst</span>
+        </a>
+        <div class="mt-2 pt-2 border-t border-outline flex items-center gap-2.5 px-2 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+            <span class="font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">EV</span>
+          </div>
+          <div class="nav-label flex flex-col min-w-0">
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">Lead Data Scientist</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-14 sticky top-0 z-30 bg-midnight-bg border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-base border border-outline text-on-surface-muted hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </button>
+
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-mono text-mono-sm text-electric-cyan shrink-0" data-design-text-token="mono-sm">Step 3 of 7</span>
+            <span class="text-on-surface-muted shrink-0">/</span>
+            <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">AI Cleaning</span>
+          </div>
+
+          <div class="hidden xl:flex items-center gap-2 pl-3 ml-1 border-l border-outline min-w-0">
+            <button type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-base border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface transition-colors duration-state-change max-w-[220px]">
+              <span class="material-symbols-outlined text-[15px] text-ice-blue shrink-0" aria-hidden="true">table_chart</span>
+              <span class="font-mono text-mono-sm truncate" data-design-text-token="mono-sm">churn_telemetry_2026.csv</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Mode Toggle & User Utilities -->
+        <div class="flex items-center gap-3 shrink-0">
+          <div id="mode-toggle" role="group" aria-label="Analysis depth mode" class="inline-flex items-center p-0.5 rounded-full bg-surface-elevated border border-outline shrink-0">
+            <button type="button" data-mode="business" aria-pressed="false" class="mode-btn px-3 py-1 rounded-full font-label text-label-sm text-on-surface-muted hover:text-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Business Mode
+            </button>
+            <button type="button" data-mode="data-scientist" aria-pressed="true" class="mode-btn px-3 py-1 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-sm">
+              Data Scientist Mode
+            </button>
+          </div>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-elevated text-on-surface-muted border border-outline hover:text-electric-cyan hover:border-outline-luminous transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 inline-block w-2 h-2 rounded-full bg-electric-cyan"></span>
+          </button>
+
+          <button type="button" aria-label="User profile menu" class="w-9 h-9 rounded-full bg-surface-elevated border border-outline-luminous flex items-center justify-center text-electric-cyan hover:border-electric-cyan transition-colors duration-state-change">
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">EV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- WORKSPACE MAIN -->
+      <main class="flex-1 p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+
+        <!-- HERO / AI CLEANING STUDIO HEADER -->
+        <section id="hero-banner" class="relative overflow-hidden hero-atmosphere rounded-lg border border-outline-luminous p-6 flex flex-col md:flex-row md:items-end justify-between gap-5 animate-enter">
+          <div class="hero-core-glow absolute inset-0" aria-hidden="true"></div>
+          <canvas id="hero-particles" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-90"></canvas>
+          <div class="relative z-10 flex flex-col gap-2 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-electric-cyan animate-neural-pulse"></span>
+                <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="mono-sm">Nothing Changes Without Your Say-So</span>
+              </div>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-elevated/80 border border-outline-luminous font-mono text-mono-sm text-ice-blue" data-design-text-token="mono-sm">148,920 rows · 3 rules</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-design-text-token="display-lg">
+              AI CLEANING STUDIO
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+              Review the reasoning for each issue DataMind found, then accept, customize the method, or skip it.
+            </p>
+          </div>
+
+          <div class="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
+            <button id="accept-all-btn" type="button" class="cta-glow inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+              <span data-design-text-token="label-lg">Accept All Recommended</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- BEFORE -> AFTER LIVE IMPACT SUMMARY -->
+        <section id="impact-summary" class="relative overflow-hidden glass-panel border border-outline-luminous rounded-md p-5 flex flex-col gap-4 animate-enter delay-1">
+          <div class="scan-beam" aria-hidden="true"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-md bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px] text-electric-cyan" aria-hidden="true">trending_up</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="mono-sm">Projected Health Delta</span>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-headline-sm text-on-surface-muted tabular-nums" data-design-text-token="headline-sm">86</span>
+                  <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">arrow_forward</span>
+                  <span id="projected-score" class="font-mono text-headline-sm text-success tabular-nums" data-design-text-token="headline-sm">91 / 100</span>
+                  <span id="projected-delta" class="px-2 py-0.5 rounded-full bg-surface-elevated border border-success font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+5 pts applied</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Actions Resolved</span>
+                <span id="resolved-count" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1 of 3</span>
+              </div>
+              <div class="h-8 w-px bg-outline hidden sm:block"></div>
+              <button type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded bg-surface-elevated border border-outline hover:border-electric-cyan text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download Cleaned CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Animated Health Bar -->
+          <div class="relative z-10 flex items-center gap-3">
+            <div class="flex-1 h-2 rounded-full bg-surface-elevated border border-outline overflow-hidden">
+              <div id="health-bar-fill" class="health-bar-fill h-full rounded-full" style="width: 91%;"></div>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="mono-sm">Target: 98+</span>
+          </div>
+        </section>
+
+        <!-- FILTER BAR -->
+        <div class="flex flex-wrap items-center justify-between gap-3 animate-enter delay-2">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter cleaning recommendations">
+            <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              All (3)
+            </button>
+            <button type="button" data-filter="pending" class="filter-pill px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              Pending (2)
+            </button>
+            <button type="button" data-filter="applied" class="filter-pill px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              Applied (1)
+            </button>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Non-destructive · Snapshots saved automatically</span>
+        </div>
+
+        <!-- RECOMMENDATION CARDS STACK -->
+        <section aria-label="Cleaning Recommendations" class="flex flex-col gap-4 animate-enter delay-2">
+
+          <!-- CARD 1: APPLIED (DUPLICATES) -->
+          <article class="rec-card relative overflow-hidden glass-panel border border-success/60 rounded-md p-6 flex flex-col gap-4" data-rec-id="rec-1" data-status="applied" data-pts="5" hidden>
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 relative z-10">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue" data-design-text-token="mono-sm">Column: customer_id</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-outline font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">duplicate rows</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-success/50 font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+5 pts</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">314 exact composite-key duplicates detected</h2>
+              </div>
+              <span role="status" class="rec-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-success text-success font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Applied</span>
+              </span>
+            </div>
+
+            <div class="rounded bg-surface-elevated border border-outline p-4 flex flex-col gap-2 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Method: Deduplicate (Keep Latest Billing Cycle)</span>
+              </div>
+              <p class="mode-copy font-body text-body-sm text-on-surface-muted text-pretty" data-biz="Removes repeated customer rows while keeping their most recent billing record." data-ds="Drops 314 composite-key duplicates on (customer_id, billing_cycle) ordered by updated_at DESC, preventing data leakage across train/test splits." data-design-text-token="body-sm">
+                Drops 314 composite-key duplicates on (customer_id, billing_cycle) ordered by updated_at DESC, preventing data leakage across train/test splits.
+              </p>
+              <div class="pt-2 border-t border-outline flex flex-wrap items-center gap-4 font-mono text-mono-sm">
+                <span class="text-on-surface-subtle tabular-nums">Before: 148,920 rows</span>
+                <span class="text-success tabular-nums">After: 148,606 unique rows</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: PENDING (MISSING VALUES) -->
+          <article class="rec-card relative overflow-hidden glass-panel border border-outline rounded-md p-6 flex flex-col gap-4" data-rec-id="rec-2" data-status="pending" data-pts="4">
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 relative z-10">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="mono-sm">Column: tenure_months</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-warning text-warning font-label text-label-sm" data-design-text-token="label-sm">missing values</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-outline-luminous font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">+4 pts</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">412 missing values detected (0.28%)</h2>
+              </div>
+              <span role="status" class="rec-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-warning text-warning font-label text-label-sm whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning animate-neural-pulse"></span>
+                <span data-design-text-token="label-sm">Pending Review</span>
+              </span>
+            </div>
+
+            <div class="rounded bg-surface-elevated border border-outline p-4 flex flex-col gap-3 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+                <span class="rec-method font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Recommended method: Median Imputation (18.4 mo)</span>
+              </div>
+              <p class="mode-copy font-body text-body-sm text-on-surface-muted text-pretty" data-biz="Fills missing customer tenure with the typical midpoint so churn forecasts stay accurate." data-ds="Right-skewed distribution (γ = 1.42); median imputation preserves IQR without inflating variance or dropping 412 valid accounts." data-design-text-token="body-sm">
+                Right-skewed distribution (γ = 1.42); median imputation preserves IQR without inflating variance or dropping 412 valid accounts.
+              </p>
+
+              <div class="rec-actions flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="button" class="accept-btn cta-glow inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">check</span>
+                  <span>Accept</span>
+                </button>
+                <button type="button" class="customize-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline hover:border-electric-cyan text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[17px] text-electric-cyan" aria-hidden="true">tune</span>
+                  <span>Customize</span>
+                </button>
+                <button type="button" class="skip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-transparent border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span>Skip</span>
+                </button>
+              </div>
+
+              <!-- Customize Drawer -->
+              <div class="customize-drawer pt-3 border-t border-outline flex flex-wrap items-center gap-2.5" hidden>
+                <label class="sr-only" for="method-rec-2">Select imputation method</label>
+                <select id="method-rec-2" class="method-select rounded bg-surface-base border border-outline text-on-surface font-mono text-mono-sm px-3 py-2 focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan">
+                  <option value="Median Imputation (18.4 mo)">Median Imputation (18.4 mo)</option>
+                  <option value="KNN Imputation (k=5)">KNN Imputation (k=5)</option>
+                  <option value="Drop Missing Rows">Drop Missing Rows</option>
+                </select>
+                <button type="button" class="apply-custom-btn px-3.5 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue transition-colors duration-state-change">
+                  Apply Selected Method
+                </button>
+              </div>
+
+              <div class="rec-diff pt-2 border-t border-outline flex flex-wrap items-center gap-4 font-mono text-mono-sm" hidden>
+                <span class="text-on-surface-subtle tabular-nums">Before: 412 nulls</span>
+                <span class="text-success tabular-nums">After: 0 nulls (100% complete)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: PENDING (OUTLIERS) -->
+          <article class="rec-card relative overflow-hidden glass-panel border border-outline rounded-md p-6 flex flex-col gap-4" data-rec-id="rec-3" data-status="pending" data-pts="3">
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 relative z-10">
+              <div class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan" data-design-text-token="mono-sm">Column: monthly_spend</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-outline-luminous text-electric-cyan font-label text-label-sm" data-design-text-token="label-sm">outliers</span>
+                  <span class="px-2 py-0.5 rounded bg-surface-elevated border border-outline-luminous font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">+3 pts</span>
+                </div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">42 extreme right-tail outliers (&gt;3.0 IQR)</h2>
+              </div>
+              <span role="status" class="rec-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-warning text-warning font-label text-label-sm whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-warning animate-neural-pulse"></span>
+                <span data-design-text-token="label-sm">Pending Review</span>
+              </span>
+            </div>
+
+            <div class="rounded bg-surface-elevated border border-outline p-4 flex flex-col gap-3 relative z-10">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">auto_awesome</span>
+                <span class="rec-method font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Recommended method: Winsorize at 99th Percentile ($685.00)</span>
+              </div>
+              <p class="mode-copy font-body text-body-sm text-on-surface-muted text-pretty" data-biz="Caps extreme one-off enterprise invoices so typical customer spend trends aren&#39;t skewed." data-ds="Clips 42 values above Q3 + 3.0×IQR to the 99th percentile ($685.00), reducing skewness from 2.84 to 0.91 without losing enterprise rows." data-design-text-token="body-sm">
+                Clips 42 values above Q3 + 3.0×IQR to the 99th percentile ($685.00), reducing skewness from 2.84 to 0.91 without losing enterprise rows.
+              </p>
+
+              <div class="rec-actions flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="button" class="accept-btn cta-glow inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">check</span>
+                  <span>Accept</span>
+                </button>
+                <button type="button" class="customize-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-highest border border-outline hover:border-electric-cyan text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[17px] text-electric-cyan" aria-hidden="true">tune</span>
+                  <span>Customize</span>
+                </button>
+                <button type="button" class="skip-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-transparent border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                  <span>Skip</span>
+                </button>
+              </div>
+
+              <!-- Customize Drawer -->
+              <div class="customize-drawer pt-3 border-t border-outline flex flex-wrap items-center gap-2.5" hidden>
+                <label class="sr-only" for="method-rec-3">Select outlier handling method</label>
+                <select id="method-rec-3" class="method-select rounded bg-surface-base border border-outline text-on-surface font-mono text-mono-sm px-3 py-2 focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan">
+                  <option value="Winsorize at 99th Percentile ($685.00)">Winsorize at 99th Percentile ($685.00)</option>
+                  <option value="Log1p Transform">Log1p Transform</option>
+                  <option value="Keep Raw Values">Keep Raw Values</option>
+                </select>
+                <button type="button" class="apply-custom-btn px-3.5 py-2 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue transition-colors duration-state-change">
+                  Apply Selected Method
+                </button>
+              </div>
+
+              <div class="rec-diff pt-2 border-t border-outline flex flex-wrap items-center gap-4 font-mono text-mono-sm" hidden>
+                <span class="text-on-surface-subtle tabular-nums">Before: Skew 2.84 (42 outliers)</span>
+                <span class="text-success tabular-nums">After: Skew 0.91 (capped at $685.00)</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- VERSION HISTORY -->
+        <section class="glass-panel border border-outline rounded-md p-5 flex flex-col gap-3 animate-enter delay-3">
+          <button id="version-toggle" type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-3 text-left">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-electric-cyan" aria-hidden="true">history</span>
+              <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Version History (2 Snapshots)</span>
+            </div>
+            <span id="version-chevron" class="material-symbols-outlined text-[18px] text-on-surface-muted transition-transform duration-state-change">expand_more</span>
+          </button>
+
+          <div id="version-list" class="flex flex-col gap-2 pt-2 border-t border-outline" hidden>
+            <div class="flex items-center justify-between gap-3 rounded bg-surface-elevated border border-outline px-4 py-3">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">v1.1 · Deduplicated customer_id</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Health Score: 91 <span class="text-success">(+5)</span> · Current Active</span>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-surface-highest border border-outline-luminous font-mono text-mono-sm text-electric-cyan" data-design-text-token="mono-sm">Active</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded bg-surface-elevated border border-outline px-4 py-3">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">v1.0 · Raw Upload Snapshot</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Health Score: 86 · 148,920 rows</span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-base border border-outline hover:border-electric-cyan text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">settings_backup_restore</span>
+                <span>Restore</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BOTTOM STEP NAVIGATION BAR -->
+        <footer class="pt-4 border-t border-outline flex items-center justify-between gap-4">
+          <button type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface hover:border-outline-luminous font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back: Data Health</span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <span class="hidden sm:inline font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Next: Step 4 · Analysis Goal</span>
+            <button type="button" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue">
+              <span data-design-text-token="label-lg">Continue to Analysis Goal</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sidebar-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', function () {
+          if (window.innerWidth < 1024) {
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('z-40');
+            sidebar.classList.toggle('inset-y-0');
+            sidebar.classList.toggle('left-0');
+          } else {
+            sidebar.classList.toggle('sidebar-collapsed');
+          }
+        });
+      }
+
+      // Business Mode vs Data Scientist Mode toggle
+      var modeBtns = document.querySelectorAll('#mode-toggle .mode-btn');
+      var modeCopies = document.querySelectorAll('.mode-copy');
+      function applyMode(mode) {
+        var isBiz = mode === 'business';
+        modeBtns.forEach(function (b) {
+          var active = b.getAttribute('data-mode') === mode;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            b.classList.add('bg-electric-cyan', 'text-on-electric-cyan');
+            b.classList.remove('text-on-surface-muted', 'hover:text-on-surface');
+          } else {
+            b.classList.remove('bg-electric-cyan', 'text-on-electric-cyan');
+            b.classList.add('text-on-surface-muted', 'hover:text-on-surface');
+          }
+        });
+        modeCopies.forEach(function (el) {
+          el.textContent = isBiz ? el.getAttribute('data-biz') : el.getAttribute('data-ds');
+        });
+      }
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      // Version history toggle
+      var vToggle = document.getElementById('version-toggle');
+      var vList = document.getElementById('version-list');
+      var vChevron = document.getElementById('version-chevron');
+      if (vToggle && vList) {
+        vToggle.addEventListener('click', function () {
+          var isHidden = vList.hidden;
+          vList.hidden = !isHidden;
+          if (isHidden) {
+            vList.classList.remove('animate-drawer');
+            void vList.offsetWidth;
+            vList.classList.add('animate-drawer');
+          }
+          vToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (vChevron) vChevron.classList.toggle('rotate-180', isHidden);
+        });
+      }
+
+      // Filter pills
+      var activeFilter = 'all';
+      var filterPills = document.querySelectorAll('.filter-pill');
+      function applyFilter(filter) {
+        activeFilter = filter;
+        var cards = document.querySelectorAll('.rec-card');
+        var pendingCnt = 0, appliedCnt = 0;
+        cards.forEach(function (c) {
+          var st = c.getAttribute('data-status');
+          if (st === 'pending') pendingCnt++;
+          if (st === 'applied') appliedCnt++;
+          var show = false;
+          if (filter === 'applied') {
+            show = st === 'applied';
+          } else if (filter === 'pending') {
+            show = st === 'pending';
+          } else {
+            show = st !== 'applied';
+          }
+          if (show) {
+            c.classList.remove('is-vanishing');
+            c.hidden = false;
+          } else if (!c.classList.contains('is-vanishing')) {
+            c.hidden = true;
+          }
+        });
+        filterPills.forEach(function (pill) {
+          var f = pill.getAttribute('data-filter');
+          if (f === 'all') pill.textContent = 'All (' + cards.length + ')';
+          if (f === 'pending') pill.textContent = 'Pending (' + pendingCnt + ')';
+          if (f === 'applied') pill.textContent = 'Applied (' + appliedCnt + ')';
+          var isActive = f === filter;
+          if (isActive) {
+            pill.className = 'filter-pill px-3 py-1.5 rounded-full bg-electric-cyan text-on-electric-cyan font-label text-label-sm transition-colors duration-state-change';
+          } else {
+            pill.className = 'filter-pill px-3 py-1.5 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-sm transition-colors duration-state-change';
+          }
+        });
+      }
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyFilter(pill.getAttribute('data-filter'));
+        });
+      });
+
+      // Recommendation card actions + animated score counter
+      var resolvedEl = document.getElementById('resolved-count');
+      var projScoreEl = document.getElementById('projected-score');
+      var projDeltaEl = document.getElementById('projected-delta');
+      var healthBarEl = document.getElementById('health-bar-fill');
+      var impactCard = document.getElementById('impact-summary');
+      var currentDisplayedScore = 91;
+
+      function animateScoreTo(targetScore) {
+        if (!projScoreEl) return;
+        var startScore = currentDisplayedScore;
+        if (startScore === targetScore) {
+          projScoreEl.textContent = targetScore + ' / 100';
+          return;
+        }
+        var startTime = performance.now();
+        var duration = 420;
+        function step(now) {
+          var progress = Math.min(1, (now - startTime) / duration);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var val = Math.round(startScore + (targetScore - startScore) * eased);
+          projScoreEl.textContent = val + ' / 100';
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            currentDisplayedScore = targetScore;
+          }
+        }
+        window.requestAnimationFrame(step);
+      }
+
+      function updateSummary() {
+        var cards = document.querySelectorAll('.rec-card');
+        var resolved = 0;
+        var addedPts = 0;
+        cards.forEach(function (c) {
+          var st = c.getAttribute('data-status');
+          if (st === 'applied' || st === 'skipped') resolved++;
+          if (st === 'applied') addedPts += parseInt(c.getAttribute('data-pts') || '4', 10);
+        });
+        var newScore = Math.min(98, 86 + addedPts);
+        if (resolvedEl) resolvedEl.textContent = resolved + ' of ' + cards.length;
+        animateScoreTo(newScore);
+        if (projDeltaEl) projDeltaEl.textContent = '+' + (newScore - 86) + ' pts applied';
+        if (healthBarEl) healthBarEl.style.width = newScore + '%';
+        if (impactCard) {
+          impactCard.classList.remove('scan-running');
+          void impactCard.offsetWidth;
+          impactCard.classList.add('scan-running');
+        }
+        applyFilter(activeFilter);
+      }
+
+      function markCard(card, status, customMethod) {
+        card.setAttribute('data-status', status);
+        var badge = card.querySelector('.rec-badge');
+        var actions = card.querySelector('.rec-actions');
+        var drawer = card.querySelector('.customize-drawer');
+        var diff = card.querySelector('.rec-diff');
+        var methodEl = card.querySelector('.rec-method');
+        if (customMethod && methodEl) {
+          methodEl.textContent = 'Applied method: ' + customMethod;
+        }
+        if (actions) actions.hidden = true;
+        if (drawer) drawer.hidden = true;
+        if (status === 'applied') {
+          card.classList.remove('border-outline');
+          card.classList.add('border-success/60');
+          if (diff) diff.hidden = false;
+          if (badge) {
+            badge.className = 'rec-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-success text-success font-label text-label-sm whitespace-nowrap';
+            badge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span><span>Applied</span>';
+          }
+          card.classList.remove('scan-running');
+          void card.offsetWidth;
+          card.classList.add('scan-running');
+          if (activeFilter !== 'applied') {
+            window.setTimeout(function () {
+              card.classList.add('is-vanishing');
+              window.setTimeout(function () {
+                if (activeFilter !== 'applied') card.hidden = true;
+              }, 480);
+            }, 220);
+          }
+        } else {
+          if (badge) {
+            badge.className = 'rec-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm whitespace-nowrap';
+            badge.innerHTML = '<span>Skipped</span>';
+          }
+          card.classList.remove('scan-running');
+          void card.offsetWidth;
+          card.classList.add('scan-running');
+        }
+        updateSummary();
+      }
+
+      document.querySelectorAll('.rec-card').forEach(function (card) {
+        var acceptBtn = card.querySelector('.accept-btn');
+        var custBtn = card.querySelector('.customize-btn');
+        var skipBtn = card.querySelector('.skip-btn');
+        var drawer = card.querySelector('.customize-drawer');
+        var applyCustom = card.querySelector('.apply-custom-btn');
+        var select = card.querySelector('.method-select');
+
+        card.addEventListener('mousemove', function (e) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+
+        if (acceptBtn) acceptBtn.addEventListener('click', function () { markCard(card, 'applied'); });
+        if (skipBtn) skipBtn.addEventListener('click', function () { markCard(card, 'skipped'); });
+        if (custBtn && drawer) {
+          custBtn.addEventListener('click', function () {
+            var opening = drawer.hidden;
+            drawer.hidden = !opening;
+            if (opening) {
+              drawer.classList.remove('animate-drawer');
+              void drawer.offsetWidth;
+              drawer.classList.add('animate-drawer');
+            }
+          });
+        }
+        if (applyCustom && select) {
+          applyCustom.addEventListener('click', function () { markCard(card, 'applied', select.value); });
+        }
+      });
+
+      var acceptAllBtn = document.getElementById('accept-all-btn');
+      if (acceptAllBtn) {
+        acceptAllBtn.addEventListener('click', function () {
+          var pending = document.querySelectorAll('.rec-card[data-status="pending"]');
+          pending.forEach(function (card, idx) {
+            window.setTimeout(function () {
+              markCard(card, 'applied');
+            }, idx * 140);
+          });
+        });
+      }
+
+      // Subtle black-hole orbital particle animation around the central data-clearing core
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var heroBanner = document.getElementById('hero-banner');
+      var canvas = document.getElementById('hero-particles');
+      if (canvas && canvas.getContext) {
+        var ctx = canvas.getContext('2d');
+        var width = 0, height = 0;
+        var ptrX = -999, ptrY = -999, ptrActive = false;
+        var smoothShiftX = 0, smoothShiftY = 0;
+        if (heroBanner && !reducedMotion) {
+          heroBanner.addEventListener('mousemove', function (e) {
+            var r = canvas.getBoundingClientRect();
+            ptrX = e.clientX - r.left;
+            ptrY = e.clientY - r.top;
+            ptrActive = true;
+          });
+          heroBanner.addEventListener('mouseleave', function () { ptrActive = false; });
+        }
+
+        // Ultra-dense concentric black-hole orbital rings + luminous celestial accretion field
+        var ringSpecs = [
+          { rFrac: 0.18, count: 72, speed: 0.90, size: 1.25, alpha: 0.95, tilt: 0.80, hue: 'white-cyan' },
+          { rFrac: 0.21, count: 88, speed: 0.82, size: 1.40, alpha: 0.98, tilt: 0.79, hue: 'ice' },
+          { rFrac: 0.25, count: 104, speed: 0.74, size: 1.50, alpha: 0.98, tilt: 0.78, hue: 'cyan' },
+          { rFrac: 0.29, count: 116, speed: 0.66, size: 1.45, alpha: 0.95, tilt: 0.77, hue: 'white-cyan' },
+          { rFrac: 0.33, count: 128, speed: 0.59, size: 1.45, alpha: 0.94, tilt: 0.76, hue: 'cyan' },
+          { rFrac: 0.38, count: 140, speed: 0.52, size: 1.40, alpha: 0.92, tilt: 0.75, hue: 'ice' },
+          { rFrac: 0.43, count: 152, speed: 0.46, size: 1.38, alpha: 0.90, tilt: 0.74, hue: 'cyan' },
+          { rFrac: 0.48, count: 164, speed: 0.40, size: 1.35, alpha: 0.86, tilt: 0.73, hue: 'violet' },
+          { rFrac: 0.54, count: 172, speed: 0.35, size: 1.30, alpha: 0.82, tilt: 0.72, hue: 'cyan' },
+          { rFrac: 0.60, count: 180, speed: 0.30, size: 1.25, alpha: 0.78, tilt: 0.71, hue: 'ice' },
+          { rFrac: 0.66, count: 188, speed: 0.26, size: 1.22, alpha: 0.72, tilt: 0.70, hue: 'cyan' },
+          { rFrac: 0.73, count: 196, speed: 0.22, size: 1.18, alpha: 0.66, tilt: 0.69, hue: 'blue' },
+          { rFrac: 0.80, count: 204, speed: 0.19, size: 1.15, alpha: 0.60, tilt: 0.68, hue: 'ice' },
+          { rFrac: 0.88, count: 212, speed: 0.16, size: 1.10, alpha: 0.52, tilt: 0.67, hue: 'cyan' },
+          { rFrac: 0.96, count: 220, speed: 0.13, size: 1.05, alpha: 0.46, tilt: 0.66, hue: 'violet' },
+          { rFrac: 1.05, count: 228, speed: 0.11, size: 1.00, alpha: 0.38, tilt: 0.65, hue: 'ice' },
+          { rFrac: 1.14, count: 236, speed: 0.09, size: 0.95, alpha: 0.30, tilt: 0.64, hue: 'cyan' },
+          { rFrac: 1.24, count: 244, speed: 0.07, size: 0.90, alpha: 0.24, tilt: 0.63, hue: 'ice' }
+        ];
+        var rings = [];
+        for (var r = 0; r < ringSpecs.length; r++) {
+          var spec = ringSpecs[r];
+          var pts = [];
+          for (var p = 0; p < spec.count; p++) {
+            var baseAng = (p / spec.count) * Math.PI * 2 + (r * 0.37) + Math.sin(p * 3.17 + r) * 0.045;
+            var jitterR = 1 + (Math.sin(p * 12.9898 + r * 78.233) * 0.065);
+            pts.push({
+              ang: baseAng,
+              rMult: jitterR,
+              phase: (p * 0.6180339 + r * 0.23) % 1,
+              bright: (p % 4 === 0) ? 1.55 : ((p % 2 === 0) ? 1.10 : 0.78),
+              halo: (p % 6 === 0)
+            });
+          }
+          rings.push({ spec: spec, pts: pts });
+        }
+
+        // Dense spiraling accretion star-dust orbiting the black hole
+        var accretionDust = [];
+        for (var ad = 0; ad < 1400; ad++) {
+          var u = ((ad * 0.6180339887) % 1);
+          var rFrac = 0.17 + Math.pow(u, 0.72) * 1.15;
+          accretionDust.push({
+            rFrac: rFrac,
+            ang: (ad * 2.3999632) % (Math.PI * 2),
+            speed: (0.10 + (1.2 - Math.min(1.1, rFrac)) * 0.72),
+            size: 0.65 + (ad % 5) * 0.30,
+            alpha: 0.42 + Math.max(0, 1.1 - rFrac) * 0.52,
+            hue: ad % 7 === 0 ? 'violet' : (ad % 3 === 0 ? 'white-cyan' : (ad % 2 === 0 ? 'cyan' : 'ice')),
+            phase: (ad * 0.381966) % 1
+          });
+        }
+
+        var startTs = performance.now();
+        function drawBlackHole(now) {
+          if (!width || !height) return;
+          var t = reducedMotion ? 0 : (now - startTs) * 0.001;
+          ctx.clearRect(0, 0, width, height);
+
+          var targetX = ptrActive ? ((ptrX / width) - 0.5) * 14 : 0;
+          var targetY = ptrActive ? ((ptrY / height) - 0.5) * 8 : 0;
+          smoothShiftX += (targetX - smoothShiftX) * 0.08;
+          smoothShiftY += (targetY - smoothShiftY) * 0.08;
+
+          var cx = (width > 640 ? width * 0.88 : width * 0.84) + smoothShiftX;
+          var cy = height * 0.22 + smoothShiftY;
+          var maxR = Math.min(height * 1.05, width * 0.38);
+
+          // Luminous outer celestial accretion corona
+          var glowGrad = ctx.createRadialGradient(cx, cy, maxR * 0.11, cx, cy, maxR * 1.30);
+          glowGrad.addColorStop(0, 'rgba(3, 6, 13, 1)');
+          glowGrad.addColorStop(0.15, 'rgba(0, 217, 255, 0.36)');
+          glowGrad.addColorStop(0.32, 'rgba(115, 231, 255, 0.18)');
+          glowGrad.addColorStop(0.55, 'rgba(135, 107, 255, 0.09)');
+          glowGrad.addColorStop(0.80, 'rgba(0, 217, 255, 0.04)');
+          glowGrad.addColorStop(1, 'rgba(3, 6, 13, 0)');
+          ctx.fillStyle = glowGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, maxR * 1.30, 0, Math.PI * 2);
+          ctx.fill();
+
+          var rotAngle = -0.18;
+          var cosR = Math.cos(rotAngle), sinR = Math.sin(rotAngle);
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          // Dense spiraling accretion star-dust
+          for (var dIdx = 0; dIdx < accretionDust.length; dIdx++) {
+            var dp = accretionDust[dIdx];
+            var da = dp.ang + t * dp.speed;
+            var dr = maxR * dp.rFrac;
+            var dex = Math.cos(da) * dr;
+            var dey = Math.sin(da) * dr * 0.70;
+            var dsx = cx + dex * cosR - dey * sinR;
+            var dsy = cy + dex * sinR + dey * cosR;
+            var dTwinkle = 0.65 + 0.35 * Math.sin(t * 3.0 + dp.phase * 6.283);
+            var dAlpha = Math.min(0.98, dp.alpha * dTwinkle);
+            ctx.fillStyle = dp.hue === 'violet'
+              ? 'rgba(135, 107, 255, ' + dAlpha.toFixed(3) + ')'
+              : (dp.hue === 'white-cyan'
+                ? 'rgba(225, 252, 255, ' + dAlpha.toFixed(3) + ')'
+                : (dp.hue === 'ice'
+                  ? 'rgba(155, 240, 255, ' + dAlpha.toFixed(3) + ')'
+                  : 'rgba(0, 217, 255, ' + dAlpha.toFixed(3) + ')'));
+            ctx.beginPath();
+            ctx.arc(dsx, dsy, dp.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Luminous concentric orbital particle rings
+          for (var rIdx = 0; rIdx < rings.length; rIdx++) {
+            var ring = rings[rIdx];
+            var sp = ring.spec;
+            var baseRad = maxR * sp.rFrac;
+            for (var pIdx = 0; pIdx < ring.pts.length; pIdx++) {
+              var pt = ring.pts[pIdx];
+              var a = pt.ang + t * sp.speed;
+              var ex = Math.cos(a) * baseRad * pt.rMult;
+              var ey = Math.sin(a) * baseRad * pt.rMult * sp.tilt;
+              var sx = cx + ex * cosR - ey * sinR;
+              var sy = cy + ex * sinR + ey * cosR;
+              var depth = 0.72 + 0.28 * Math.sin(a);
+              var twinkle = 0.75 + 0.25 * Math.sin(t * 2.8 + pt.phase * 6.283);
+              var alpha = Math.min(1, sp.alpha * depth * twinkle);
+              var rad = sp.size * pt.bright * (0.85 + 0.24 * depth);
+
+              if (pt.halo) {
+                ctx.fillStyle = 'rgba(0, 217, 255, ' + (alpha * 0.28).toFixed(3) + ')';
+                ctx.beginPath();
+                ctx.arc(sx, sy, rad * 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              if (sp.hue === 'white-cyan') {
+                ctx.fillStyle = 'rgba(225, 252, 255, ' + alpha.toFixed(3) + ')';
+              } else if (sp.hue === 'ice') {
+                ctx.fillStyle = 'rgba(115, 231, 255, ' + alpha.toFixed(3) + ')';
+              } else if (sp.hue === 'violet') {
+                ctx.fillStyle = 'rgba(135, 107, 255, ' + alpha.toFixed(3) + ')';
+              } else if (sp.hue === 'blue') {
+                ctx.fillStyle = 'rgba(54, 123, 255, ' + alpha.toFixed(3) + ')';
+              } else {
+                ctx.fillStyle = 'rgba(0, 217, 255, ' + alpha.toFixed(3) + ')';
+              }
+              ctx.beginPath();
+              ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.restore();
+
+          // Central dark event-horizon void + intense luminous cyan accretion rim
+          var coreR = maxR * 0.145;
+          var coreGrad = ctx.createRadialGradient(cx, cy, coreR * 0.42, cx, cy, coreR * 1.45);
+          coreGrad.addColorStop(0, 'rgba(3, 6, 13, 1)');
+          coreGrad.addColorStop(0.68, 'rgba(3, 6, 13, 0.98)');
+          coreGrad.addColorStop(0.84, 'rgba(0, 217, 255, 0.58)');
+          coreGrad.addColorStop(0.92, 'rgba(180, 248, 255, 0.34)');
+          coreGrad.addColorStop(1, 'rgba(0, 217, 255, 0)');
+          ctx.fillStyle = coreGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreR * 1.45, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (!reducedMotion) {
+            window.requestAnimationFrame(drawBlackHole);
+          }
+        }
+
+        function resizeCanvas() {
+          var rect = canvas.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(1, Math.floor(rect.width));
+          height = Math.max(1, Math.floor(rect.height));
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          drawBlackHole(performance.now());
+        }
+        resizeCanvas();
+        if (window.ResizeObserver) new ResizeObserver(resizeCanvas).observe(canvas);
+        else window.addEventListener('resize', resizeCanvas);
+      }
+    })();
+  </script>
+
+  <!-- GLOBAL NEURAL NETWORK TRANSITION SEQUENCE -->
+  <script>
+    (function () {
+      if (window.__neuralTransitionInit) return;
+      window.__neuralTransitionInit = true;
+      var ROUTES = {
+        'overview': { label: 'Intelligence Overview', href: '../intelligence-overview/IntelligenceOverview.html' },
+        'projects': { label: 'Projects Workspace', href: '../intelligence-overview/IntelligenceOverview.html' },
+        '1. upload data': { label: 'Upload Data', href: '../data-ingestion-wizard/DataIngestionWizard.html' },
+        '2. data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        'data health': { label: 'Data Health', href: '../data-health/DataHealth.html' },
+        '3. ai cleaning': { label: 'AI Cleaning', href: '../ai-cleaning/AiCleaning.html' },
+        '4. analysis goal': { label: 'Analysis Goal', href: '../analysis-goal/AnalysisGoal.html' },
+        'analysis goal': { label: 'Analysis Goal', href: '../analysis-goal/AnalysisGoal.html' },
+        '5. insights': { label: 'Insights', href: '../insights/Insights.html' },
+        '6. predictions': { label: 'Predictions', href: null },
+        '7. final report': { label: 'Final Report', href: null },
+        'ai analyst': { label: 'AI Analyst', href: null }
+      };
+      var currentTitle = document.title.split('—')[0].trim() || 'AI Cleaning';
+      var overlay = null, rafId = null, scrollProgress = 0, targetHref = null;
+      function buildOverlay() {
+        if (overlay) return overlay;
+        overlay = document.createElement('div');
+        overlay.id = 'neural-transition-overlay';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.className = 'fixed inset-0 z-50 flex flex-col bg-void-bg/95 backdrop-blur-xl transition-opacity duration-300 opacity-0';
+        overlay.hidden = true;
+        overlay.innerHTML =
+          '<canvas id="nt-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>' +
+          '<div class="relative z-10 h-16 px-5 lg:px-8 border-b border-outline-luminous bg-midnight-bg/80 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0"><span class="w-2.5 h-2.5 rounded-full bg-electric-cyan animate-neural-pulse shrink-0"></span><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan hidden sm:inline">Neural Sequence</span><span id="nt-route-label" class="font-headline text-title-md text-on-surface truncate"></span></div>' +
+            '<div class="flex items-center gap-3 shrink-0">' +
+              '<span id="nt-pct" class="font-mono text-mono-sm text-ice-blue tabular-nums w-10 text-right">0%</span>' +
+              '<button type="button" id="nt-enter-top" class="cta-glow inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-sm hover:bg-ice-blue"><span>Enter Workspace</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button>' +
+              '<button type="button" id="nt-close" aria-label="Close transition" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 h-0.5 w-full bg-surface-elevated shrink-0"><div id="nt-progress-bar" class="h-full bg-gradient-to-r from-electric-cyan via-ice-blue to-neural-violet transition-[width] duration-150" style="width: 12%"></div></div>' +
+          '<div id="nt-scroller" class="relative z-10 flex-1 overflow-y-auto px-6 py-10"><div class="max-w-2xl mx-auto flex flex-col gap-24 pb-24">' +
+            '<div class="text-center flex flex-col items-center gap-2 pt-4"><span class="font-handwriting text-[22px] text-ice-blue">Scroll through the glowing neural nodes to materialize the next stage</span><span class="material-symbols-outlined text-[20px] text-electric-cyan animate-bounce">keyboard_double_arrow_down</span></div>' +
+            '<article data-nt-card="0" class="nt-stage-card glass-panel rounded-lg border border-electric-cyan p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-electric-cyan">Node 01 · Synaptic Handshake</span><span class="font-handwriting text-[18px] text-ice-blue">Context locked</span></div><h3 id="nt-s1-title" class="font-headline text-headline-md text-on-surface">Detaching Source Telemetry</h3><p class="font-body text-body-md text-on-surface-muted">Preserving imputed records, outlier caps, and 98/100 dataset health score.</p></article>' +
+            '<article data-nt-card="1" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-ice-blue">Node 02 · Neural Pathway Routing</span><span class="font-handwriting text-[18px] text-ice-blue">72 synapses firing</span></div><h3 class="font-headline text-headline-md text-on-surface">Propagating Feature Embeddings</h3><p class="font-body text-body-md text-on-surface-muted">Mapping cleaned feature vectors across glowing neural layers.</p></article>' +
+            '<article data-nt-card="2" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-2"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-neural-violet">Node 03 · Latent Signal Calibration</span><span class="font-handwriting text-[18px] text-ice-blue">Zero drift verified</span></div><h3 class="font-headline text-headline-md text-on-surface">Aligning Analytical Precision</h3><p class="font-body text-body-md text-on-surface-muted">Synchronizing interactive charts, confidence intervals, and diagnostic KPIs.</p></article>' +
+            '<article data-nt-card="3" class="nt-stage-card glass-panel rounded-lg border border-outline-luminous p-6 flex flex-col gap-4"><div class="flex items-center justify-between"><span class="font-mono text-mono-sm uppercase tracking-wider text-success">Node 04 · Workspace Materialization</span><span class="font-handwriting text-[18px] text-success">Ready to arrive</span></div><h3 id="nt-s4-title" class="font-headline text-headline-md text-on-surface">Destination Neural Core Ready</h3><div><button type="button" id="nt-enter-bottom" class="cta-glow inline-flex items-center gap-2 px-5 py-2.5 rounded bg-electric-cyan text-on-electric-cyan font-label text-label-lg hover:bg-ice-blue"><span id="nt-enter-label">Enter Workspace</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button></div></article>' +
+          '</div></div>';
+        document.body.appendChild(overlay);
+        var scroller = overlay.querySelector('#nt-scroller');
+        var cards = overlay.querySelectorAll('[data-nt-card]');
+        scroller.addEventListener('scroll', function () {
+          var max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+          scrollProgress = Math.max(0, Math.min(1, scroller.scrollTop / max));
+          var pct = Math.round(scrollProgress * 100);
+          overlay.querySelector('#nt-progress-bar').style.width = Math.max(10, pct) + '%';
+          overlay.querySelector('#nt-pct').textContent = pct + '%';
+          var activeIdx = Math.min(3, Math.floor(scrollProgress * 3.6));
+          cards.forEach(function (c, i) { c.classList.toggle('border-electric-cyan', i === activeIdx); c.classList.toggle('border-outline-luminous', i !== activeIdx); });
+        });
+        function complete() { if (targetHref) window.location.href = targetHref; else closeOverlay(); }
+        function closeOverlay() { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } overlay.classList.add('opacity-0'); setTimeout(function () { overlay.hidden = true; }, 220); }
+        overlay.querySelector('#nt-close').addEventListener('click', closeOverlay);
+        overlay.querySelector('#nt-enter-top').addEventListener('click', complete);
+        overlay.querySelector('#nt-enter-bottom').addEventListener('click', complete);
+        return overlay;
+      }
+      function startCanvas() {
+        var canvas = document.getElementById('nt-canvas'); if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d'), w = window.innerWidth, h = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var nodes = [];
+        for (var l = 0; l < 5; l++) for (var n = 0; n < 14; n++) {
+          var ang = (n / 14) * Math.PI * 2 + l * 0.45, rad = 0.25 + (n % 3) * 0.22;
+          nodes.push({ layer: l, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, z: l / 4, seed: (l * 17 + n) * 0.37, hue: (l + n) % 4 === 0 ? 'violet' : 'cyan' });
+        }
+        var t0 = performance.now();
+        function frame(now) {
+          var t = (now - t0) * 0.001; ctx.clearRect(0, 0, w, h);
+          var cx = w * 0.5, cy = h * 0.5, scale = Math.min(w, h) * (0.55 + scrollProgress * 0.45), activeLayer = scrollProgress * 4;
+          var proj = nodes.map(function (nd) {
+            var persp = 1.6 / Math.max(0.35, 1.6 - (nd.z - scrollProgress * 0.65) * 0.9);
+            var rx = nd.x * Math.cos(t * 0.22 + nd.layer * 0.3) - nd.y * Math.sin(t * 0.22 + nd.layer * 0.3);
+            var ry = nd.x * Math.sin(t * 0.22 + nd.layer * 0.3) + nd.y * Math.cos(t * 0.22 + nd.layer * 0.3);
+            return { sx: cx + rx * scale * persp, sy: cy + ry * scale * persp, layer: nd.layer, hue: nd.hue, glow: Math.max(0.2, 1 - Math.abs(nd.layer - activeLayer) * 0.45), pulse: 0.5 + 0.5 * Math.sin(t * 2.8 + nd.seed) };
+          });
+          for (var i = 0; i < proj.length; i++) for (var j = i + 1; j < proj.length; j++) {
+            if (Math.abs(proj[i].layer - proj[j].layer) !== 1) continue;
+            var dx = proj[i].sx - proj[j].sx, dy = proj[i].sy - proj[j].sy;
+            if (dx * dx + dy * dy < 32000) { ctx.strokeStyle = 'rgba(0, 217, 255, ' + (0.08 + proj[i].glow * 0.18).toFixed(3) + ')'; ctx.lineWidth = 0.9; ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[j].sx, proj[j].sy); ctx.stroke(); }
+          }
+          for (var k = 0; k < proj.length; k++) {
+            var p = proj[k]; ctx.fillStyle = p.hue === 'violet' ? 'rgba(135, 107, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')' : 'rgba(0, 217, 255, ' + (0.35 + p.glow * 0.6).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, (2.2 + p.pulse * 2.2) * p.glow, 0, Math.PI * 2); ctx.fill();
+          }
+          rafId = requestAnimationFrame(frame);
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+      window.launchNeuralTransition = function (fromLabel, toLabel, href) {
+        var el = buildOverlay(); targetHref = href || null; scrollProgress = 0;
+        el.querySelector('#nt-route-label').textContent = (fromLabel || currentTitle) + '  →  ' + (toLabel || 'Next Workspace');
+        el.querySelector('#nt-s1-title').textContent = 'Detaching ' + (fromLabel || currentTitle) + ' Context';
+        el.querySelector('#nt-s4-title').textContent = (toLabel || 'Next Workspace') + ' Neural Core Ready';
+        el.querySelector('#nt-enter-label').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-enter-top').querySelector('span').textContent = 'Enter ' + (toLabel || 'Workspace');
+        el.querySelector('#nt-scroller').scrollTop = 0; el.hidden = false;
+        requestAnimationFrame(function () { el.classList.remove('opacity-0'); });
+        startCanvas();
+      };
+      document.addEventListener('click', function (e) {
+        var target = e.target.closest('a, button'); if (!target || target.closest('#neural-transition-overlay') || target.id === 'sidebar-toggle') return;
+        var text = (target.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase().replace(/^(back:|next:|continue to)\s*/i, '').trim();
+        var match = ROUTES[text];
+        if (!match && target.matches('footer button')) Object.keys(ROUTES).forEach(function (k) { if (!match && text.indexOf(k) !== -1) match = ROUTES[k]; });
+        if (match) { e.preventDefault(); window.launchNeuralTransition(currentTitle, match.label, match.href); }
+      });
+    })();
+  </script>
+
+
+</body></html>

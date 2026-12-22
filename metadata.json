@@ -1,0 +1,6 @@
+{
+  "name": "DataMind AI Copilot",
+  "description": "Intelligent data analytics, automated data health scoring, AI cleaning studio, machine learning laboratory, and predictive command center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

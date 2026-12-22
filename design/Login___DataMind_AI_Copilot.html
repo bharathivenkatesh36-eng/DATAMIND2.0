@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — DataMind AI Copilot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cebfe37876827137===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'void-bg': '#03060D',
+        'space-bg': '#070C16',
+        'midnight-bg': '#0B1220',
+        'surface-base': '#0D1625',
+        'surface-elevated': '#111E30',
+        'surface-highest': '#14243A',
+        'on-surface': '#F4F6FC',
+        'on-surface-muted': '#A5AEC2',
+        'on-surface-subtle': '#758198',
+        'electric-cyan': '#00D9FF',
+        'on-electric-cyan': '#001F26',
+        'ice-blue': '#73E7FF',
+        'on-ice-blue': '#001F26',
+        'neural-blue': '#367BFF',
+        'on-neural-blue': '#1A1A1A',
+        'neural-violet': '#876BFF',
+        'on-neural-violet': '#1C0062',
+        'outline': '#23354D',
+        'outline-luminous': '#1A4E6B',
+        'success': '#21C45D',
+        'on-success': '#002109',
+        'warning': '#EE9800',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'info': '#00D9FF',
+        'on-info': '#001F26',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    [hidden] { display: none !important; }
+    .font-handwriting { font-family: 'Caveat', cursive; letter-spacing: 0.015em; }
+    /* Hybrid typography: Caveat handwriting on hero & section headers + AI callouts; crisp sans & mono for data & controls */
+    h1, .text-display-lg, h2, .text-headline-md, .text-headline-sm, .font-handwriting {
+      font-family: 'Caveat', cursive !important;
+      letter-spacing: 0.016em;
+    }
+    h1, .text-display-lg { font-weight: 700; font-size: 3.35rem !important; line-height: 1.04 !important; }
+    h2, .text-headline-md { font-weight: 700; font-size: 1.95rem !important; line-height: 1.12 !important; }
+    .text-headline-sm { font-weight: 700; font-size: 1.55rem !important; line-height: 1.2 !important; }
+    body, .font-body, .font-label { font-family: 'Inter', system-ui, sans-serif; }
+    .font-title { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .hero-title-glow { text-shadow: 0 0 32px rgba(0, 217, 255, 0.24); }
+    .auth-atmosphere {
+      background-color: #03060D;
+      background-image:
+        radial-gradient(ellipse 62% 78% at 28% 48%, rgba(0, 217, 255, 0.13) 0%, rgba(54, 123, 255, 0.06) 44%, transparent 74%),
+        radial-gradient(ellipse 48% 60% at 82% 20%, rgba(135, 107, 255, 0.09) 0%, transparent 65%),
+        linear-gradient(to right, rgba(35, 53, 77, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(35, 53, 77, 0.16) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(17, 30, 48, 0.80) 0%, rgba(11, 18, 32, 0.94) 100%);
+      border-top-color: rgba(0, 217, 255, 0.50);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.18), 0 24px 64px -16px rgba(3, 6, 13, 0.92), 0 0 40px -18px rgba(0, 217, 255, 0.20);
+      backdrop-filter: blur(18px);
+    }
+
+    .glass-chip {
+      background: linear-gradient(180deg, rgba(17, 30, 48, 0.66) 0%, rgba(11, 18, 32, 0.84) 100%);
+      box-shadow: inset 0 1px 0 0 rgba(115, 231, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .cta-glow {
+      transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1), transform 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .cta-glow:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px -6px rgba(0, 217, 255, 0.58);
+    }
+
+    @keyframes cardFloatIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card-in {
+      animation: cardFloatIn 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .scan-beam {
+      animation: scanSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .pulse-beacon {
+      animation: pulseRing 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="auth-atmosphere text-on-surface font-body antialiased min-h-screen relative overflow-x-hidden flex flex-col justify-between">
+
+  <!-- Full-Bleed Interactive 3D Neural Gateway Particle Canvas -->
+  <canvas id="auth-particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Subtle Top Utility Bar (No App Nav — Auth Framing) -->
+  <header class="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 pt-6 pb-2 flex items-center justify-between">
+    <a href="../intelligence-overview/IntelligenceOverview.html" class="inline-flex items-center gap-3 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+      <div class="w-9 h-9 rounded-lg bg-electric-cyan/10 border border-electric-cyan/40 flex items-center justify-center shadow-[0_0_20px_-4px_rgba(0,217,255,0.45)] group-hover:border-electric-cyan transition-colors">
+        <span class="material-symbols-outlined text-electric-cyan text-[20px]">hub</span>
+      </div>
+      <div class="flex flex-col">
+        <span class="font-title font-bold text-[15px] tracking-widest text-on-surface leading-none">DATAMIND</span>
+        <span class="font-mono text-[10px] tracking-widest text-electric-cyan mt-1 leading-none">AI COPILOT</span>
+      </div>
+    </a>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-chip border border-outline text-on-surface-muted font-mono text-[11px]">
+        <span class="w-2 h-2 rounded-full bg-success pulse-beacon"></span>
+        <span>NEURAL GATEWAY ONLINE</span>
+        <span class="text-outline-luminous">·</span>
+        <span class="text-ice-blue">14ms</span>
+      </div>
+      <a href="../projects/Projects.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-elevated/80 border border-outline hover:border-outline-luminous text-on-surface-muted hover:text-on-surface text-xs font-medium transition-colors">
+        <span>Explore Demo</span>
+        <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Auth Stage -->
+  <main class="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 py-8 lg:py-10 flex-1 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left Stage: Brand Narrative & Live Neural Telemetry -->
+      <section class="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-cyan/10 border border-electric-cyan/30 text-ice-blue font-mono text-[11px] tracking-wider uppercase">
+          <span class="material-symbols-outlined text-[14px] text-electric-cyan">verified_user</span>
+          <span>Zero-Trust Enclave · Quantum-Safe Auth</span>
+        </div>
+
+        <div class="space-y-3 max-w-xl">
+          <h1 class="text-display-lg text-on-surface hero-title-glow">
+            Enter your Neural Workspace
+          </h1>
+          <p class="text-on-surface text-[15px] leading-relaxed font-body">
+            Orchestrate automated data health, real-time anomaly telemetry, and dual-mode machine learning pipelines from a single intelligent command center.
+          </p>
+        </div>
+
+        <!-- Handwritten AI Copilot Annotation -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg glass-chip border border-outline/80">
+          <span class="material-symbols-outlined text-electric-cyan text-[18px]">auto_awesome</span>
+          <span class="font-handwriting text-[1.35rem] leading-none text-ice-blue">
+            “Your Q4 Revenue Churn pipeline is synced and ready for inference.”
+          </span>
+        </div>
+
+        <!-- Compact Telemetry Metrics Row -->
+        <div class="grid grid-cols-3 gap-3.5 w-full max-w-lg pt-2">
+          <div class="glass-chip rounded-xl border border-outline p-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">Active Nodes</div>
+            <div class="font-title font-bold text-lg text-on-surface mt-1">3.2M</div>
+            <div class="font-mono text-[11px] text-electric-cyan mt-0.5">99.4% coherence</div>
+          </div>
+          <div class="glass-chip rounded-xl border border-outline p-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">Model Accuracy</div>
+            <div class="font-title font-bold text-lg text-on-surface mt-1">0.941</div>
+            <div class="font-mono text-[11px] text-success mt-0.5">XGBoost AUC</div>
+          </div>
+          <div class="glass-chip rounded-xl border border-outline p-3.5">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-on-surface-muted">Enclave Uptime</div>
+            <div class="font-title font-bold text-lg text-on-surface mt-1">99.98%</div>
+            <div class="font-mono text-[11px] text-ice-blue mt-0.5">SOC2 Type II</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Stage: Luminous Glass Auth Card -->
+      <section class="lg:col-span-5 w-full max-w-md mx-auto lg:ml-auto lg:mr-0">
+        <div class="glass-panel rounded-2xl border border-outline relative overflow-hidden p-7 sm:p-8 animate-card-in">
+          <!-- Subtle top cyan scan beam -->
+          <div class="absolute top-0 left-0 right-0 h-1 overflow-hidden pointer-events-none">
+            <div class="w-1/2 h-full bg-gradient-to-r from-transparent via-electric-cyan to-transparent scan-beam"></div>
+          </div>
+
+          <!-- Card Header + Mode Switcher -->
+          <div class="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <h2 id="auth-card-title" class="text-headline-md text-on-surface">Welcome Back</h2>
+              <p id="auth-card-subtitle" class="text-xs text-on-surface-muted mt-1">Authenticate to resume your active ML workspace.</p>
+            </div>
+            <div class="inline-flex p-0.5 rounded-lg bg-midnight-bg border border-outline shrink-0" role="tablist" aria-label="Authentication mode">
+              <button type="button" id="tab-signin" role="tab" aria-selected="true" class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-electric-cyan text-on-electric-cyan transition-colors">Sign In</button>
+              <button type="button" id="tab-signup" role="tab" aria-selected="false" class="px-2.5 py-1 rounded-md text-[11px] font-medium text-on-surface-muted hover:text-on-surface transition-colors">Sign Up</button>
+            </div>
+          </div>
+
+          <!-- Auth Form -->
+          <form id="login-form" class="space-y-4" novalidate>
+            <!-- Full Name (shown only in Sign Up mode) -->
+            <div id="fullname-group" hidden>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-xs font-medium text-on-surface-muted">Full name</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">person</span>
+                  <input id="fullname-input" type="text" placeholder="Elena Vance" class="w-full pl-10 pr-3 py-2.5 rounded-lg bg-surface-elevated border border-outline text-on-surface placeholder-on-surface-subtle text-sm focus:outline-none focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan transition-colors">
+                </div>
+              </label>
+            </div>
+
+            <!-- Work Email -->
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-xs font-medium text-on-surface-muted">Work email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">mail</span>
+                <input id="email-input" type="email" value="elena.vance@datamind.ai" placeholder="name@company.com" required class="w-full pl-10 pr-3 py-2.5 rounded-lg bg-surface-elevated border border-outline text-on-surface placeholder-on-surface-subtle text-sm focus:outline-none focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan transition-colors">
+              </div>
+            </label>
+
+            <!-- Password with Reveal Toggle -->
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-xs font-medium text-on-surface-muted">Password</span>
+                <button type="button" id="forgot-btn" class="text-xs text-electric-cyan hover:text-ice-blue rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  Forgot password?
+                </button>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">lock</span>
+                <input id="password-input" type="password" value="••••••••••••" placeholder="Enter your password" required class="w-full pl-10 pr-10 py-2.5 rounded-lg bg-surface-elevated border border-outline text-on-surface placeholder-on-surface-subtle text-sm focus:outline-none focus:border-electric-cyan focus:ring-1 focus:ring-electric-cyan transition-colors">
+                <button type="button" id="toggle-password" aria-label="Show password" class="absolute right-2.5 p-1 rounded text-on-surface-muted hover:text-electric-cyan transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Session Options -->
+            <div class="flex items-center justify-between pt-0.5">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" checked class="w-4 h-4 rounded bg-surface-elevated border-outline text-electric-cyan focus:ring-electric-cyan focus:ring-offset-0">
+                <span class="text-xs text-on-surface-muted">Keep neural session active (14 days)</span>
+              </label>
+            </div>
+
+            <!-- Inline Feedback Banner (for Forgot Password or Auth Scan) -->
+            <div id="auth-status-banner" hidden class="px-3 py-2 rounded-lg bg-electric-cyan/10 border border-electric-cyan/30 text-ice-blue text-xs flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px] text-electric-cyan shrink-0">info</span>
+              <span id="auth-status-text"></span>
+            </div>
+
+            <!-- Primary Submit CTA -->
+            <button id="submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-electric-cyan text-on-electric-cyan font-label font-semibold text-sm hover:bg-ice-blue cta-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan">
+              <span id="submit-icon" class="material-symbols-outlined text-[18px]">bolt</span>
+              <span id="submit-label">Sign In to Workspace</span>
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="relative my-5 flex items-center">
+            <div class="flex-grow border-t border-outline"></div>
+            <span class="px-3 font-mono text-[10px] uppercase tracking-widest text-on-surface-subtle">Or continue with</span>
+            <div class="flex-grow border-t border-outline"></div>
+          </div>
+
+          <!-- Social / Enterprise SSO Alternatives -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-sso="Google" class="sso-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-elevated border border-outline hover:border-outline-luminous hover:bg-surface-highest text-on-surface text-xs font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"></path>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button type="button" data-sso="GitHub" class="sso-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-elevated border border-outline hover:border-outline-luminous hover:bg-surface-highest text-on-surface text-xs font-medium transition-colors">
+              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>GitHub</span>
+            </button>
+            <button type="button" data-sso="Enterprise SSO" class="sso-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-surface-elevated border border-outline hover:border-outline-luminous hover:bg-surface-highest text-on-surface text-xs font-medium transition-colors">
+              <span class="material-symbols-outlined text-[16px] text-electric-cyan">shield_person</span>
+              <span>SSO</span>
+            </button>
+          </div>
+
+          <!-- Enclave Security Footer -->
+          <div class="mt-6 pt-4 border-t border-outline/70 flex items-center justify-between text-[11px] font-mono text-on-surface-subtle">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[14px] text-success">encrypted</span>
+              <span>AES-256 Enclave</span>
+            </span>
+            <span>v4.2 Neural Core</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="relative z-10 w-full max-w-[1280px] mx-auto px-6 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4 text-[11px] text-on-surface-subtle font-mono">
+    <span>© 2026 DataMind AI Copilot. All telemetry encrypted.</span>
+    <div class="flex items-center gap-5">
+      <a href="../intelligence-overview/IntelligenceOverview.html" class="hover:text-electric-cyan transition-colors">System Status</a>
+      <a href="../data-health/DataHealth.html" class="hover:text-electric-cyan transition-colors">Security Enclave</a>
+      <a href="../final-report/FinalReport.html" class="hover:text-electric-cyan transition-colors">Compliance</a>
+    </div>
+  </footer>
+
+  <!-- Neural Transition Overlay -->
+  <div id="neural-transition-overlay" class="fixed inset-0 z-50 bg-void-bg/95 backdrop-blur-md flex flex-col items-center justify-center gap-4 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-16 h-16 rounded-2xl bg-electric-cyan/10 border border-electric-cyan/50 flex items-center justify-center shadow-[0_0_40px_rgba(0,217,255,0.45)]">
+      <span id="overlay-spinner" class="material-symbols-outlined text-electric-cyan text-[32px] animate-spin">hub</span>
+    </div>
+    <p id="overlay-heading" class="font-handwriting text-3xl text-ice-blue">Synchronizing Neural Workspace...</p>
+    <p id="overlay-subtext" class="font-mono text-xs text-on-surface-muted tracking-wider">VERIFYING ENCLAVE TOKEN · AES-256</p>
+    <a id="overlay-continue-link" href="../intelligence-overview/IntelligenceOverview.html" class="hidden mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-electric-cyan text-on-electric-cyan font-label font-semibold text-sm hover:bg-ice-blue cta-glow">
+      <span>Enter Intelligence Overview</span>
+      <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    </a>
+  </div>
+
+  <script>
+    // 1. Interactive 3D Neural Gateway & Multi-Layer Orbital Particle Constellation (3,200 particles)
+    (function initNeuralGatewayCanvas() {
+      const canvas = document.getElementById('auth-particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let time = 0;
+      let mouse = { x: 0.3, y: 0.5, targetX: 0.3, targetY: 0.5 };
+
+      const PARTICLE_COUNT = 3200;
+      const particles = [];
+      const pulseWaves = [
+        { phase: 0.0 },
+        { phase: 0.5 }
+      ];
+
+      function pickColor() {
+        const r = Math.random();
+        if (r < 0.54) return 'rgba(0, 217, 255,';
+        if (r < 0.80) return 'rgba(115, 231, 255,';
+        if (r < 0.93) return 'rgba(54, 123, 255,';
+        return 'rgba(135, 107, 255,';
+      }
+
+      function createParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          let role = 'dust';
+          if (i < 1100) role = 'core';
+          else if (i < 1600) role = 'ringA';
+          else if (i < 2050) role = 'ringB';
+          else if (i < 2600) role = 'spiral';
+
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos((Math.random() * 2) - 1);
+          const arm = i % 5;
+
+          const radius = role === 'core'
+            ? 125 + (Math.random() - 0.5) * 44
+            : role === 'ringA'
+              ? 220 + (Math.random() - 0.5) * 28
+              : role === 'ringB'
+                ? 275 + (Math.random() - 0.5) * 34
+                : role === 'spiral'
+                  ? 110 + Math.random() * 310
+                  : 0;
+
+          particles.push({
+            role,
+            theta,
+            phi,
+            arm,
+            radius,
+            progress: Math.random(),
+            xFrac: Math.random(),
+            yFrac: Math.random(),
+            vx: (Math.random() - 0.5) * 0.00022,
+            vy: (Math.random() - 0.5) * 0.00022,
+            speed: role === 'ringA'
+              ? (0.0032 + Math.random() * 0.0035)
+              : role === 'ringB'
+                ? -(0.0026 + Math.random() * 0.0030)
+                : role === 'spiral'
+                  ? (0.0024 + Math.random() * 0.0028)
+                  : (0.0016 + Math.random() * 0.0028),
+            size: role === 'dust'
+              ? (0.65 + Math.random() * 1.45)
+              : role === 'spiral'
+                ? (0.9 + Math.random() * 1.7)
+                : (0.95 + Math.random() * 1.85),
+            alpha: role === 'dust'
+              ? (0.20 + Math.random() * 0.48)
+              : (0.36 + Math.random() * 0.58),
+            twinklePhase: Math.random() * Math.PI * 2,
+            color: pickColor()
+          });
+        }
+      }
+
+      function resize() {
+        width = window.innerWidth || 1280;
+        height = window.innerHeight || 800;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Smooth mouse interpolation for fluid parallax
+        mouse.x += (mouse.targetX - mouse.x) * 0.08;
+        mouse.y += (mouse.targetY - mouse.y) * 0.08;
+
+        const cx = width >= 1024 ? width * 0.30 : width * 0.5;
+        const cy = height * 0.48;
+        const parallaxX = (mouse.x - 0.5) * 34;
+        const parallaxY = (mouse.y - 0.5) * 26;
+        const centerX = cx + parallaxX;
+        const centerY = cy + parallaxY;
+
+        // Soft core halo (kept subtle for high text contrast)
+        const coreGlow = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, 290);
+        coreGlow.addColorStop(0, 'rgba(0, 217, 255, 0.15)');
+        coreGlow.addColorStop(0.38, 'rgba(54, 123, 255, 0.07)');
+        coreGlow.addColorStop(1, 'rgba(3, 6, 13, 0)');
+        ctx.fillStyle = coreGlow;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 290, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Expanding neural pulse waves
+        for (let w = 0; w < pulseWaves.length; w++) {
+          const waveProg = (time * 0.22 + pulseWaves[w].phase) % 1;
+          const waveR = 90 + waveProg * 280;
+          const waveAlpha = (1 - waveProg) * 0.16;
+          ctx.strokeStyle = 'rgba(0, 217, 255,' + waveAlpha.toFixed(3) + ')';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, waveR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const rotY = time * 0.30 + (mouse.x - 0.5) * 0.40;
+        const rotX = 0.42 + Math.sin(time * 0.22) * 0.16 + (mouse.y - 0.5) * 0.28;
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+
+        const projectedNodes = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (p.role === 'dust') {
+            p.xFrac = (p.xFrac + p.vx + 1) % 1;
+            p.yFrac = (p.yFrac + p.vy + 1) % 1;
+            const sx = p.xFrac * width + parallaxX * 0.25;
+            const sy = p.yFrac * height + parallaxY * 0.25;
+            const twinkle = 0.55 + 0.45 * Math.sin(time * 2.8 + p.twinklePhase);
+            ctx.fillStyle = p.color + (p.alpha * twinkle).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(sx, sy, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+
+          p.theta += p.speed;
+          let x3, y3, z3;
+
+          if (p.role === 'ringA') {
+            const wave = Math.sin(p.theta * 4 + time * 2.2) * 14;
+            const r = p.radius + wave;
+            const rx0 = r * Math.cos(p.theta);
+            const rz0 = r * Math.sin(p.theta);
+            const ry0 = Math.sin(p.theta * 2 - time) * 20;
+            // Tilt Ring A
+            x3 = rx0;
+            y3 = ry0 * Math.cos(0.38) - rz0 * Math.sin(0.38);
+            z3 = ry0 * Math.sin(0.38) + rz0 * Math.cos(0.38);
+          } else if (p.role === 'ringB') {
+            const wave = Math.cos(p.theta * 3 - time * 1.9) * 16;
+            const r = p.radius + wave;
+            const rx0 = r * Math.cos(p.theta);
+            const rz0 = r * Math.sin(p.theta);
+            const ry0 = Math.cos(p.theta * 2 + time) * 22;
+            // Counter-tilt Ring B
+            x3 = rx0 * Math.cos(-0.48) - ry0 * Math.sin(-0.48);
+            y3 = rx0 * Math.sin(-0.48) + ry0 * Math.cos(-0.48);
+            z3 = rz0;
+          } else if (p.role === 'spiral') {
+            p.progress = (p.progress + 0.0022) % 1;
+            const spiralR = 420 * (1 - p.progress) + 75;
+            const spiralAngle = p.arm * (Math.PI * 2 / 5) + p.progress * Math.PI * 2.6 + time * 0.45;
+            x3 = spiralR * Math.cos(spiralAngle);
+            z3 = spiralR * Math.sin(spiralAngle);
+            y3 = Math.sin(p.progress * Math.PI * 3 + time * 1.5) * 48 * (1 - p.progress * 0.5);
+          } else {
+            const breathe = 1 + 0.055 * Math.sin(time * 2.1 + p.phi * 4);
+            const r = p.radius * breathe;
+            const sinPhi = Math.sin(p.phi);
+            x3 = r * sinPhi * Math.cos(p.theta);
+            y3 = r * Math.cos(p.phi);
+            z3 = r * sinPhi * Math.sin(p.theta);
+          }
+
+          // Global 3D rotation
+          const rx = x3 * cosY - z3 * sinY;
+          const rz = x3 * sinY + z3 * cosY;
+          const ry = y3 * cosX - rz * sinX;
+          const rz2 = y3 * sinX + rz * cosX;
+
+          const perspective = 640 / (640 + rz2);
+          if (perspective <= 0.1) continue;
+          const sx = centerX + rx * perspective;
+          const sy = centerY + ry * perspective;
+
+          if (sx < -24 || sx > width + 24 || sy < -24 || sy > height + 24) continue;
+
+          const depthAlpha = Math.max(0.14, Math.min(1, (rz2 + 340) / 600));
+          const twinkle = 0.70 + 0.30 * Math.sin(time * 2.6 + p.twinklePhase);
+          const finalAlpha = Math.min(0.96, p.alpha * depthAlpha * twinkle);
+          const size = p.size * perspective;
+
+          ctx.fillStyle = p.color + finalAlpha.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(sx, sy, size, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (p.role === 'core' && i % 22 === 0 && rz2 > -50) {
+            projectedNodes.push({ x: sx, y: sy });
+          }
+        }
+
+        // Synaptic neural filaments between featured core nodes
+        ctx.lineWidth = 0.75;
+        for (let a = 0; a < projectedNodes.length; a++) {
+          for (let b = a + 1; b < projectedNodes.length; b++) {
+            const dx = projectedNodes[a].x - projectedNodes[b].x;
+            const dy = projectedNodes[a].y - projectedNodes[b].y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 7600) {
+              const lineAlpha = (1 - distSq / 7600) * 0.25;
+              ctx.strokeStyle = 'rgba(0, 217, 255,' + lineAlpha.toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.moveTo(projectedNodes[a].x, projectedNodes[a].y);
+              ctx.lineTo(projectedNodes[b].x, projectedNodes[b].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function animate() {
+        time += 0.016;
+        drawFrame();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        mouse.targetX = e.clientX / Math.max(1, width);
+        mouse.targetY = e.clientY / Math.max(1, height);
+      }, { passive: true });
+
+      window.addEventListener('resize', resize);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(resize).observe(document.body);
+      }
+
+      createParticles();
+      resize();
+      drawFrame(); // Synchronous initial draw
+      requestAnimationFrame(animate);
+    })();
+
+    // 2. Auth Card Interactions: Mode Tabs, Password Reveal, Forgot Password, SSO & Neural Submit
+    (function initAuthInteractions() {
+      const tabSignin = document.getElementById('tab-signin');
+      const tabSignup = document.getElementById('tab-signup');
+      const fullnameGroup = document.getElementById('fullname-group');
+      const cardTitle = document.getElementById('auth-card-title');
+      const cardSubtitle = document.getElementById('auth-card-subtitle');
+      const submitLabel = document.getElementById('submit-label');
+      const togglePasswordBtn = document.getElementById('toggle-password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+      const passwordInput = document.getElementById('password-input');
+      const forgotBtn = document.getElementById('forgot-btn');
+      const statusBanner = document.getElementById('auth-status-banner');
+      const statusText = document.getElementById('auth-status-text');
+      const form = document.getElementById('login-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const overlay = document.getElementById('neural-transition-overlay');
+
+      function setMode(mode) {
+        const isSignup = mode === 'signup';
+        tabSignin.setAttribute('aria-selected', String(!isSignup));
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+        tabSignin.className = !isSignup
+          ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-electric-cyan text-on-electric-cyan transition-colors'
+          : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-on-surface-muted hover:text-on-surface transition-colors';
+        tabSignup.className = isSignup
+          ? 'px-2.5 py-1 rounded-md text-[11px] font-medium bg-electric-cyan text-on-electric-cyan transition-colors'
+          : 'px-2.5 py-1 rounded-md text-[11px] font-medium text-on-surface-muted hover:text-on-surface transition-colors';
+
+        fullnameGroup.hidden = !isSignup;
+        cardTitle.textContent = isSignup ? 'Create Workspace Account' : 'Welcome Back';
+        cardSubtitle.textContent = isSignup
+          ? 'Provision a zero-trust DataMind AI Copilot seat.'
+          : 'Authenticate to resume your active ML workspace.';
+        submitLabel.textContent = isSignup ? 'Initialize Neural Account' : 'Sign In to Workspace';
+        statusBanner.hidden = true;
+      }
+
+      tabSignin.addEventListener('click', () => setMode('signin'));
+      tabSignup.addEventListener('click', () => setMode('signup'));
+
+      togglePasswordBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+
+      forgotBtn.addEventListener('click', () => {
+        const email = document.getElementById('email-input').value.trim() || 'your work email';
+        statusText.textContent = 'Encrypted recovery link dispatched to ' + email + '.';
+        statusBanner.hidden = false;
+      });
+
+      function launchWorkspaceTransition() {
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Verifying Enclave Token...';
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          const spinner = document.getElementById('overlay-spinner');
+          const heading = document.getElementById('overlay-heading');
+          const subtext = document.getElementById('overlay-subtext');
+          const continueLink = document.getElementById('overlay-continue-link');
+          if (spinner) {
+            spinner.classList.remove('animate-spin');
+            spinner.textContent = 'verified';
+          }
+          if (heading) heading.textContent = 'Neural Enclave Authenticated';
+          if (subtext) subtext.textContent = 'SESSION ACTIVE · READY FOR WORKSPACE';
+          if (continueLink) continueLink.classList.remove('hidden');
+        }, 650);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        launchWorkspaceTransition();
+      });
+
+      document.querySelectorAll('.sso-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const provider = btn.getAttribute('data-sso') || 'SSO';
+          statusText.textContent = 'Connecting via ' + provider + ' OAuth2 Enclave...';
+          statusBanner.hidden = false;
+          setTimeout(launchWorkspaceTransition, 450);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
