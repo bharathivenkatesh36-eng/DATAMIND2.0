@@ -17,7 +17,7 @@ import { AnimatedNumber } from '../components/AnimatedNumber';
 import { AppShell } from '../components/AppShell';
 import { NeuralCanvas } from '../components/NeuralCanvas';
 import { useWorkspace } from '../context/WorkspaceContext';
-import { ANOMALY_STREAM } from '../data/mockWorkspace';
+import { ANOMALY_STREAM, NEURAL_CORE_IMAGE } from '../data/mockWorkspace';
 
 const TELEMETRY_SERIES: Record<'7D' | '30D' | '90D', { labels: string[]; auc: number[]; rows: number[] }> = {
   '7D': {
@@ -464,26 +464,53 @@ export function IntelligenceOverviewView() {
         {/* Right Column: Ask AI Analyst, Dataset Health, Quick Actions, Activity */}
         <div className="xl:col-span-4 flex flex-col gap-5">
           {/* Ask AI Analyst Card */}
-          <div className="glass-panel rounded-xl p-5 flex flex-col gap-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
-                  <svg className="absolute inset-0 w-8 h-8 animate-orbit pointer-events-none" viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="16" fill="none" stroke="#00D9FF" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="4 6" />
-                  </svg>
-                  <svg className="absolute inset-0 w-8 h-8 animate-orbit-reverse pointer-events-none" viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="12.5" fill="none" stroke="#876BFF" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 7" />
-                  </svg>
-                  <Brain className="w-4 h-4 text-electric-cyan relative z-10" />
-                </div>
-                <h2 className="dm-section-title text-2xl text-on-surface">Ask AI Analyst</h2>
+          <div className="glass-panel border border-outline-luminous rounded-xl overflow-hidden flex flex-col">
+            <div className="relative h-32 w-full overflow-hidden">
+              <img
+                src={NEURAL_CORE_IMAGE}
+                alt="Glowing cyan neural intelligence core"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-surface-base via-surface-base/70 to-transparent" />
+              <svg
+                className="absolute right-3 top-2 w-24 h-24 opacity-65 pointer-events-none animate-orbit"
+                viewBox="0 0 100 100"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="50" cy="50" r="44" stroke="#00D9FF" strokeWidth="0.8" strokeDasharray="4 6" strokeOpacity="0.65" />
+                <circle cx="50" cy="50" r="32" stroke="#73E7FF" strokeWidth="0.75" strokeDasharray="10 8" strokeOpacity="0.5" />
+                <circle cx="50" cy="6" r="2.2" fill="#00D9FF" />
+                <circle cx="82" cy="50" r="1.8" fill="#876BFF" />
+              </svg>
+              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-midnight-bg border border-outline-luminous text-electric-cyan font-mono text-[11px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-electric-cyan animate-neural-pulse" />
+                  <span>AI Analyst Ready</span>
+                </span>
               </div>
-              <span className="font-mono text-[11px] text-success">Ready</span>
             </div>
-            <p className="text-xs text-on-surface-muted leading-relaxed">
-              Query dataset relationships, surface hidden anomalies, or request model
-              recommendations.
-            </p>
+            <div className="p-5 flex flex-col gap-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
+                    <svg className="absolute inset-0 w-8 h-8 animate-orbit pointer-events-none" viewBox="0 0 36 36">
+                      <circle cx="18" cy="18" r="16" fill="none" stroke="#00D9FF" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="4 6" />
+                    </svg>
+                    <svg className="absolute inset-0 w-8 h-8 animate-orbit-reverse pointer-events-none" viewBox="0 0 36 36">
+                      <circle cx="18" cy="18" r="12.5" fill="none" stroke="#876BFF" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 7" />
+                    </svg>
+                    <Brain className="w-4 h-4 text-electric-cyan relative z-10" />
+                  </div>
+                  <h2 className="dm-section-title text-2xl text-on-surface">Ask AI Analyst</h2>
+                </div>
+                <span className="font-mono text-[11px] text-success">Ready</span>
+              </div>
+              <p className="text-xs text-on-surface-muted leading-relaxed">
+                Query dataset relationships, surface hidden anomalies, or request model
+                recommendations.
+              </p>
             <div className="flex flex-wrap gap-1.5">
               {['Summarize Q4 Churn', 'Find top correlations'].map((chip) => (
                 <button
@@ -512,6 +539,7 @@ export function IntelligenceOverviewView() {
                 <span>Open AI Analyst</span>
               </button>
             </form>
+            </div>
           </div>
 
           {/* Dataset Health Mini Summary */}

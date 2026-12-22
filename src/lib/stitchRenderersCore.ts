@@ -1019,7 +1019,7 @@ export function createHealthVortexRenderer(): StitchRenderer {
     tone: (i % 5 === 0 ? 'cyan' : i % 3 === 0 ? 'ice' : 'white') as 'cyan' | 'ice' | 'white',
   }));
 
-  const vortexCount = 2100;
+  const vortexCount = 5600;
   const vortexParticles = Array.from({ length: vortexCount }, (_, o) => {
     const arm = o % 7;
     const frac = o / vortexCount;
