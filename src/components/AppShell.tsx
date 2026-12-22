@@ -1,17 +1,25 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Bell,
   Brain,
-  CheckCircle2,
   ChevronsUpDown,
+  CloudUpload,
+  Cpu,
+  FileText,
   FolderOpen,
   LayoutDashboard,
+  Lightbulb,
   LogOut,
   Menu,
   PanelLeft,
   Plus,
+  ShieldCheck,
+  Sparkles,
   Table2,
+  Target,
+  TrendingUp,
   X,
+  type LucideIcon,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import type { RouteId } from '../types';
@@ -26,15 +34,15 @@ interface AppShellProps {
   ambientVariant?: NeuralCanvasVariant | 'none';
 }
 
-const PIPELINE_ITEMS: { route: RouteId; label: string; aliases?: RouteId[] }[] = [
-  { route: 'ingestion', label: '1. Upload Data' },
-  { route: 'data-health', label: '2. Data Health' },
-  { route: 'ai-cleaning', label: '3. AI Cleaning' },
-  { route: 'analysis-goal', label: '4. Analysis Goal', aliases: ['goal-dashboard'] },
-  { route: 'insights', label: '5. Insights' },
-  { route: 'ml-lab', label: 'ML Laboratory', aliases: ['autopilot-hub', 'ml-training'] },
-  { route: 'predictions', label: '6. Predictions', aliases: ['predictions-business'] },
-  { route: 'final-report', label: '7. Final Report' },
+const PIPELINE_ITEMS: { route: RouteId; label: string; icon: LucideIcon; aliases?: RouteId[] }[] = [
+  { route: 'ingestion', label: '1. Upload Data', icon: CloudUpload },
+  { route: 'data-health', label: '2. Data Health', icon: ShieldCheck },
+  { route: 'ai-cleaning', label: '3. AI Cleaning', icon: Sparkles },
+  { route: 'analysis-goal', label: '4. Analysis Goal', icon: Target, aliases: ['goal-dashboard'] },
+  { route: 'insights', label: '5. Insights', icon: Lightbulb },
+  { route: 'ml-lab', label: 'ML Laboratory', icon: Cpu, aliases: ['autopilot-hub', 'ml-training'] },
+  { route: 'predictions', label: '6. Predictions', icon: TrendingUp, aliases: ['predictions-business'] },
+  { route: 'final-report', label: '7. Final Report', icon: FileText },
 ];
 
 export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambient-neural' }: AppShellProps) {
@@ -60,20 +68,36 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
   const [wsOpen, setWsOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const wsRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!wsOpen) return;
+    const onOutsideClick = (e: MouseEvent) => {
+      if (wsRef.current && !wsRef.current.contains(e.target as Node)) {
+        setWsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onOutsideClick);
+    return () => document.removeEventListener('mousedown', onOutsideClick);
+  }, [wsOpen]);
 
   const isNavActive = (itemRoute: RouteId, aliases?: RouteId[]) =>
     route === itemRoute || (aliases ? aliases.includes(route) : false);
 
   const renderSidebarContent = (isCollapsed: boolean) => (
-    <div className="flex flex-col h-full justify-between font-mono tabular-nums">
-      <div className="flex flex-col">
-        {/* Brand Header */}
-        <div className="h-14 px-4 border-b border-outline flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('overview')}
-            className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded text-left"
-          >
+    <div className="flex flex-col h-full min-h-0 font-mono tabular-nums">
+      {/* Brand Header (pinned) */}
+      <div
+        className={`h-14 shrink-0 border-b border-outline flex items-center gap-2 ${
+          isCollapsed ? 'justify-center px-0' : 'justify-between px-4'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => navigate('overview')}
+          title="DataMind AI Copilot"
+          className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded text-left"
+        >
             <div className="w-8 h-8 rounded-md bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <circle cx="12" cy="12" r="3" stroke="#00D9FF" strokeWidth="1.75" />
@@ -112,40 +136,49 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
 
         {/* Workspace selector & New Project */}
         {!isCollapsed && (
-          <div className="p-3 border-b border-outline flex flex-col gap-2.5 relative">
-            <button
-              type="button"
-              onClick={() => setWsOpen((o) => !o)}
-              className="w-full px-3 py-2 rounded-md bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors"
-            >
-              <span className="text-[12px] text-on-surface truncate">{activeProject.name}</span>
-              <ChevronsUpDown className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
-            </button>
-            {wsOpen && (
-              <div className="absolute left-3 right-3 top-[52px] z-40 rounded-lg bg-surface-elevated border border-outline-luminous shadow-xl py-1 max-h-56 overflow-y-auto">
-                {projects.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveProjectId(p.id);
-                      setWsOpen(false);
-                      navigate(p.route);
-                    }}
-                    className={`w-full px-3 py-2 text-left text-[12px] flex items-center justify-between hover:bg-surface-highest transition-colors ${
-                      p.id === activeProject.id ? 'text-electric-cyan' : 'text-on-surface-muted'
-                    }`}
-                  >
-                    <span className="truncate">{p.name}</span>
-                    <span className="text-[10px] opacity-75 shrink-0 ml-2">{p.progress}%</span>
-                  </button>
-                ))}
-              </div>
-            )}
+          <div className="p-3 shrink-0 border-b border-outline flex flex-col gap-2.5">
+            <div ref={wsRef} className="relative">
+              <button
+                type="button"
+                aria-expanded={wsOpen}
+                onClick={() => setWsOpen((o) => !o)}
+                className="w-full px-3 py-2 rounded-md bg-surface-base border border-outline hover:border-outline-luminous flex items-center justify-between gap-2 text-left transition-colors"
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-electric-cyan shrink-0" />
+                  <span className="text-[12px] text-on-surface truncate">{activeProject.name}</span>
+                </span>
+                <ChevronsUpDown className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
+              </button>
+              {wsOpen && (
+                <div className="absolute left-0 right-0 top-full mt-1 z-50 rounded-lg bg-surface-elevated border border-outline-luminous shadow-2xl py-1 max-h-56 overflow-y-auto">
+                  {projects.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveProjectId(p.id);
+                        setWsOpen(false);
+                        navigate(p.route);
+                      }}
+                      className={`w-full px-3 py-2 text-left text-[12px] flex items-center justify-between hover:bg-surface-highest transition-colors ${
+                        p.id === activeProject.id ? 'text-electric-cyan font-semibold' : 'text-on-surface-muted'
+                      }`}
+                    >
+                      <span className="truncate">{p.name}</span>
+                      <span className="text-[10px] opacity-75 shrink-0 ml-2">{p.progress}%</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <button
               type="button"
-              onClick={() => setCreateModalOpen(true)}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setCreateModalOpen(true);
+              }}
               className="cta-glow w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md bg-electric-cyan text-on-electric-cyan text-[12px] font-semibold tracking-wider hover:bg-ice-blue whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
@@ -154,13 +187,14 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
           </div>
         )}
 
-        {/* Navigation Links */}
-        <nav aria-label="Workspace Journey" className="p-3 flex flex-col gap-1">
+        {/* Scrollable Navigation Links */}
+        <nav aria-label="Workspace Journey" className="flex-1 min-h-0 overflow-y-auto p-3 flex flex-col gap-1">
           <button
             type="button"
+            title="Overview"
             onClick={() => navigate('overview')}
-            className={`flex items-center gap-3 px-3 py-2 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
-              isCollapsed ? 'justify-center px-0' : ''
+            className={`flex items-center gap-3 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
+              isCollapsed ? 'w-10 h-10 mx-auto justify-center px-0' : 'px-3 py-2'
             } ${
               route === 'overview'
                 ? 'bg-surface-highest border-outline-luminous text-electric-cyan font-semibold'
@@ -173,9 +207,10 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
 
           <button
             type="button"
+            title="Projects"
             onClick={() => navigate('projects')}
-            className={`flex items-center gap-3 px-3 py-2 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
-              isCollapsed ? 'justify-center px-0' : ''
+            className={`flex items-center gap-3 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
+              isCollapsed ? 'w-10 h-10 mx-auto justify-center px-0' : 'px-3 py-2'
             } ${
               route === 'projects'
                 ? 'bg-surface-highest border-outline-luminous text-electric-cyan font-semibold'
@@ -186,14 +221,17 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
             {!isCollapsed && <span>Projects</span>}
           </button>
 
-          {!isCollapsed && (
+          {!isCollapsed ? (
             <div className="my-2 px-3 flex items-center justify-between text-[11px]">
-              <span className="text-on-surface-subtle tracking-wider">Pipeline Steps</span>
+              <span className="text-on-surface-subtle tracking-wider uppercase">Pipeline Steps</span>
               <span className="text-electric-cyan">7 / 7</span>
             </div>
+          ) : (
+            <div className="my-2 mx-2 border-t border-outline" />
           )}
 
           {PIPELINE_ITEMS.map((item) => {
+            const Icon = item.icon;
             const active = isNavActive(item.route, item.aliases);
             const targetRoute: RouteId =
               item.route === 'predictions' && mode === 'business'
@@ -205,31 +243,45 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
                 type="button"
                 onClick={() => navigate(targetRoute)}
                 title={item.label}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
-                  isCollapsed ? 'justify-center px-0' : ''
+                aria-current={active ? 'page' : undefined}
+                className={`flex items-center gap-2.5 rounded-md text-[12px] transition-colors border whitespace-nowrap ${
+                  isCollapsed ? 'w-10 h-10 mx-auto justify-center px-0' : 'px-3 py-2'
                 } ${
                   active
                     ? 'bg-surface-highest border-outline-luminous text-electric-cyan font-semibold'
                     : 'border-transparent text-on-surface-muted hover:text-on-surface hover:bg-surface-base'
                 }`}
               >
-                <CheckCircle2
-                  className={`w-4 h-4 shrink-0 ${active ? 'text-electric-cyan' : 'text-success'}`}
+                <Icon
+                  className={`w-4 h-4 shrink-0 ${active ? 'text-electric-cyan' : 'text-on-surface-muted'}`}
                 />
-                {!isCollapsed && <span className="truncate">{item.label}</span>}
+                {!isCollapsed && (
+                  <>
+                    <span className="truncate flex-1 text-left">{item.label}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                        active ? 'bg-electric-cyan animate-neural-pulse' : 'bg-success/80'
+                      }`}
+                    />
+                  </>
+                )}
               </button>
             );
           })}
         </nav>
-      </div>
 
-      {/* Bottom utility & profile */}
-      <div className="p-3 border-t border-outline flex flex-col gap-1">
+      {/* Bottom utility & profile (pinned) */}
+      <div className="p-3 shrink-0 border-t border-outline flex flex-col gap-1">
         <button
           type="button"
-          onClick={() => setAnalystOpen(true)}
-          className={`flex items-center gap-3 px-3 py-2 rounded-md text-[12px] text-on-surface-muted hover:text-electric-cyan hover:bg-surface-base transition-colors whitespace-nowrap ${
-            isCollapsed ? 'justify-center px-0' : ''
+          title="AI Analyst"
+          onClick={() => {
+            setMobileMenuOpen(false);
+            setAnalystOpen(true);
+          }}
+          className={`flex items-center gap-3 rounded-md text-[12px] text-on-surface-muted hover:text-electric-cyan hover:bg-surface-base transition-colors whitespace-nowrap ${
+            isCollapsed ? 'w-10 h-10 mx-auto justify-center px-0' : 'px-3 py-2'
           }`}
         >
           <Brain className="w-4 h-4 shrink-0 text-electric-cyan" />
@@ -237,11 +289,14 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
         </button>
 
         <div
-          className={`mt-2 pt-2 border-t border-outline flex items-center gap-2.5 px-2 py-1.5 ${
-            isCollapsed ? 'justify-center px-0' : ''
+          className={`mt-2 pt-2 border-t border-outline flex items-center gap-2.5 py-1.5 ${
+            isCollapsed ? 'justify-center px-0' : 'px-2'
           }`}
         >
-          <div className="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0">
+          <div
+            title={`${user.name} · ${user.role}`}
+            className="w-8 h-8 rounded-full bg-surface-highest border border-outline-luminous flex items-center justify-center shrink-0"
+          >
             <span className="text-[11px] text-electric-cyan">{user.initials}</span>
           </div>
           {!isCollapsed && (
@@ -256,7 +311,7 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
   );
 
   return (
-    <div className="min-h-screen flex bg-void-bg text-on-surface relative overflow-x-hidden">
+    <div className="min-h-screen flex bg-void-bg text-on-surface relative overflow-x-clip">
       {ambientVariant !== 'none' && (
         <NeuralCanvas
           variant={ambientVariant}
@@ -266,9 +321,9 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
         />
       )}
 
-      {/* Desktop Sidebar */}
+      {/* Desktop Sidebar (sticky full-viewport height) */}
       <aside
-        className={`relative z-20 shrink-0 min-h-screen bg-midnight-bg/95 backdrop-blur-xs border-r border-outline hidden lg:flex flex-col transition-all duration-200 ${
+        className={`sticky top-0 h-screen z-20 shrink-0 bg-midnight-bg/95 backdrop-blur-xs border-r border-outline hidden lg:flex flex-col transition-[width] duration-200 ${
           sidebarCollapsed ? 'w-[72px]' : 'w-60'
         }`}
       >
