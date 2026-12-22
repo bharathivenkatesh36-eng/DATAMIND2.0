@@ -147,11 +147,14 @@ export function NeuralCanvas({
 
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, isFullscreen ? 1.5 : 2);
     let rafId = 0;
     let destroyed = false;
     let lastNow: number | null = null;
     let time = 0;
+    let rectsDirty = true;
+    let cachedAnchorRect: { left: number; top: number; width: number; height: number } | null = null;
+    let cachedOccludeRect: { left: number; top: number; width: number; height: number } | null = null;
 
     const pointer = {
       x: 0,
@@ -159,16 +162,6 @@ export function NeuralCanvas({
       normX: variant === 'auth-gateway' || variant === 'auth' ? 0.3 : 0.72,
       normY: 0.5,
       active: false,
-    };
-
-    const resize = () => {
-      const parent = canvas.parentElement;
-      width = isFullscreen ? window.innerWidth || 1280 : Math.max(120, parent?.clientWidth || 460);
-      height = isFullscreen ? window.innerHeight || 800 : Math.max(120, parent?.clientHeight || 240);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const getRelativeRect = (selector?: string) => {
@@ -187,7 +180,32 @@ export function NeuralCanvas({
       };
     };
 
+    const measureRects = () => {
+      rectsDirty = false;
+      cachedAnchorRect = getRelativeRect(anchorSelectorRef.current);
+      cachedOccludeRect = getRelativeRect(occludeSelectorRef.current);
+    };
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      const nextW = isFullscreen ? window.innerWidth || 1280 : Math.max(120, parent?.clientWidth || 460);
+      const nextH = isFullscreen ? window.innerHeight || 800 : Math.max(120, parent?.clientHeight || 240);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, isFullscreen ? 1.5 : 2);
+      if (nextW !== width || nextH !== height || nextDpr !== dpr) {
+        width = nextW;
+        height = nextH;
+        dpr = nextDpr;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      rectsDirty = true;
+    };
+
     const renderFrame = (dt: number) => {
+      if (rectsDirty && (anchorSelectorRef.current || occludeSelectorRef.current)) {
+        measureRects();
+      }
       ctx.clearRect(0, 0, width, height);
       renderer.draw(ctx, {
         width,
@@ -197,13 +215,16 @@ export function NeuralCanvas({
         pointer,
         activeKey: activeKeyRef.current,
         boost: boostRef.current,
-        anchorRect: getRelativeRect(anchorSelectorRef.current),
-        occludeRect: getRelativeRect(occludeSelectorRef.current),
+        anchorRect: cachedAnchorRect,
+        occludeRect: cachedOccludeRect,
       });
     };
 
     const animate = (now: number) => {
-      if (destroyed) return;
+      if (destroyed || document.hidden) {
+        rafId = 0;
+        return;
+      }
       if (lastNow === null) {
         lastNow = now;
       }
@@ -212,6 +233,23 @@ export function NeuralCanvas({
       time += dt;
       renderFrame(dt);
       rafId = window.requestAnimationFrame(animate);
+    };
+
+    const startLoop = () => {
+      if (destroyed || rafId !== 0 || document.hidden) return;
+      lastNow = null;
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        startLoop();
+      }
     };
 
     const onMove = (e: MouseEvent) => {
@@ -246,24 +284,35 @@ export function NeuralCanvas({
       pointer.active = false;
     };
 
+    const onScroll = () => {
+      if (anchorSelectorRef.current || occludeSelectorRef.current) {
+        rectsDirty = true;
+      }
+    };
+
     resize();
+    measureRects();
     renderFrame(0.016);
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     if (ro) ro.observe(canvas.parentElement || canvas);
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseleave', onLeave);
-    rafId = window.requestAnimationFrame(animate);
+    document.addEventListener('visibilitychange', onVisibility);
+    startLoop();
 
     return () => {
       destroyed = true;
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       ro?.disconnect();
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [variant]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
+  return <canvas ref={canvasRef} aria-hidden="true" className={`will-change-transform ${className}`} />;
 }

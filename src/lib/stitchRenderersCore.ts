@@ -157,6 +157,19 @@ export function createOverviewSphereRenderer(): StitchRenderer {
     };
   });
 
+  const projected: {
+    sx: number;
+    sy: number;
+    z: number;
+    persp: number;
+    pulse: number;
+    hue: 'cyan' | 'ice';
+    kind: 'shell' | 'stream';
+  }[] = new Array(spherePts.length + streamPts.length);
+  for (let p = 0; p < projected.length; p++) {
+    projected[p] = { sx: 0, sy: 0, z: 0, persp: 1, pulse: 0, hue: 'cyan', kind: 'shell' };
+  }
+
   return {
     draw(ctx, { width, height, t, pointer }) {
       const cx = width > 768 ? width * 0.74 : width * 0.78;
@@ -211,13 +224,12 @@ export function createOverviewSphereRenderer(): StitchRenderer {
         if (gx < -10 || gx > width + 10 || gy < -10 || gy > height + 10) continue;
         const twinkle = 0.55 + 0.45 * Math.sin(t * 1.9 + gp.phase);
         const gAlpha = gp.alphaBase * twinkle;
+        const gSize = gp.r * 2;
         ctx.fillStyle =
           gp.hue === 'cyan'
             ? `rgba(0, 217, 255, ${gAlpha.toFixed(3)})`
             : `rgba(115, 231, 255, ${gAlpha.toFixed(3)})`;
-        ctx.beginPath();
-        safeArc(ctx, gx, gy, gp.r);
-        ctx.fill();
+        ctx.fillRect(gx - gp.r, gy - gp.r, gSize, gSize);
       }
       ctx.restore();
 
@@ -229,15 +241,7 @@ export function createOverviewSphereRenderer(): StitchRenderer {
 
       const ptrOffsetX = pointer.active ? (pointer.normX - 0.5) * 0.55 : 0;
       const ptrOffsetY = pointer.active ? (pointer.normY - 0.5) * 0.45 : 0;
-      const projected: {
-        sx: number;
-        sy: number;
-        z: number;
-        persp: number;
-        pulse: number;
-        hue: 'cyan' | 'ice';
-        kind: 'shell' | 'stream';
-      }[] = [];
+      let pIdx = 0;
 
       for (let i = 0; i < spherePts.length; i++) {
         const sp = spherePts[i];
@@ -256,15 +260,14 @@ export function createOverviewSphereRenderer(): StitchRenderer {
         const rScale = baseRadius * sp.shell;
         const persp = 3.1 / Math.max(0.5, 3.1 - z2 * sp.shell);
         const pulse = 0.5 + 0.5 * Math.sin(t * 2.8 - sp.seed * 6.283 + sp.x * 2.4);
-        projected.push({
-          sx: cx + x1 * rScale * persp,
-          sy: cy + y2 * rScale * persp,
-          z: z2 * sp.shell,
-          persp,
-          pulse,
-          hue: sp.hue,
-          kind: 'shell',
-        });
+        const slot = projected[pIdx++];
+        slot.sx = cx + x1 * rScale * persp;
+        slot.sy = cy + y2 * rScale * persp;
+        slot.z = z2 * sp.shell;
+        slot.persp = persp;
+        slot.pulse = pulse;
+        slot.hue = sp.hue;
+        slot.kind = 'shell';
       }
 
       for (let k = 0; k < streamPts.length; k++) {
@@ -272,22 +275,20 @@ export function createOverviewSphereRenderer(): StitchRenderer {
         const a = rp.angle + t * rp.speed * rp.dir;
         const rx = Math.cos(a) * rp.rad;
         const rz = Math.sin(a) * rp.rad;
-        const ry = 0;
-        const cy1 = ry * Math.cos(rp.tiltX + ptrOffsetY) - rz * Math.sin(rp.tiltX + ptrOffsetY);
-        const cz1 = ry * Math.sin(rp.tiltX + ptrOffsetY) + rz * Math.cos(rp.tiltX + ptrOffsetY);
+        const cy1 = -rz * Math.sin(rp.tiltX + ptrOffsetY);
+        const cz1 = rz * Math.cos(rp.tiltX + ptrOffsetY);
         const cx2 = rx * Math.cos(rp.tiltZ + ptrOffsetX) - cy1 * Math.sin(rp.tiltZ + ptrOffsetX);
         const cy2 = rx * Math.sin(rp.tiltZ + ptrOffsetX) + cy1 * Math.cos(rp.tiltZ + ptrOffsetX);
         const pPersp = 3.1 / Math.max(0.5, 3.1 - cz1);
         const rPulse = 0.5 + 0.5 * Math.sin(t * 4.2 + rp.seed);
-        projected.push({
-          sx: cx + cx2 * baseRadius * pPersp,
-          sy: cy + cy2 * baseRadius * pPersp,
-          z: cz1,
-          persp: pPersp,
-          pulse: rPulse,
-          hue: rp.hue,
-          kind: 'stream',
-        });
+        const slot = projected[pIdx++];
+        slot.sx = cx + cx2 * baseRadius * pPersp;
+        slot.sy = cy + cy2 * baseRadius * pPersp;
+        slot.z = cz1;
+        slot.persp = pPersp;
+        slot.pulse = rPulse;
+        slot.hue = rp.hue;
+        slot.kind = 'stream';
       }
 
       projected.sort((a, b) => a.z - b.z);
@@ -316,7 +317,7 @@ export function createOverviewSphereRenderer(): StitchRenderer {
           ctx.lineTo(aPt.sx, aPt.sy);
           ctx.stroke();
         }
-        const limit = Math.min(i + 9, projected.length);
+        const limit = Math.min(i + 7, projected.length);
         for (let j = i + 1; j < limit; j++) {
           const bPt = projected[j];
           const ddx = aPt.sx - bPt.sx;
@@ -335,9 +336,7 @@ export function createOverviewSphereRenderer(): StitchRenderer {
 
             if (isCollision && d2 < 210) {
               ctx.fillStyle = 'rgba(244, 246, 252, 0.88)';
-              ctx.beginPath();
-              safeArc(ctx, (aPt.sx + bPt.sx) * 0.5, (aPt.sy + bPt.sy) * 0.5, 2.1);
-              ctx.fill();
+              ctx.fillRect((aPt.sx + bPt.sx) * 0.5 - 2, (aPt.sy + bPt.sy) * 0.5 - 2, 4, 4);
             }
           }
         }
@@ -352,9 +351,13 @@ export function createOverviewSphereRenderer(): StitchRenderer {
           pt.hue === 'cyan'
             ? `rgba(0, 217, 255, ${alpha.toFixed(3)})`
             : `rgba(191, 234, 255, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        safeArc(ctx, pt.sx, pt.sy, size);
-        ctx.fill();
+        if (size < 1.9) {
+          ctx.fillRect(pt.sx - size, pt.sy - size, size * 2, size * 2);
+        } else {
+          ctx.beginPath();
+          safeArc(ctx, pt.sx, pt.sy, size);
+          ctx.fill();
+        }
       }
       ctx.restore();
     },
@@ -1148,16 +1151,15 @@ export function createHealthVortexRenderer(): StitchRenderer {
         const alphaV = Math.min(1, depthAlpha * pulseV * visV * (1.15 - Math.min(0.42, vp.rNorm * 0.32)));
         const rDraw = vp.size * persp;
 
-        if (o % 9 === 0) {
+        if (o % 14 === 0) {
           ctx.fillStyle =
             vp.tone === 'violet'
-              ? `rgba(135, 107, 255, ${(alphaV * 0.28).toFixed(3)})`
+              ? `rgba(135, 107, 255, ${(alphaV * 0.24).toFixed(3)})`
               : vp.tone === 'starlight'
-                ? `rgba(244, 246, 252, ${(alphaV * 0.24).toFixed(3)})`
-                : `rgba(0, 217, 255, ${(alphaV * 0.28).toFixed(3)})`;
-          ctx.beginPath();
-          safeArc(ctx, px, py, rDraw * 3.1);
-          ctx.fill();
+                ? `rgba(244, 246, 252, ${(alphaV * 0.2).toFixed(3)})`
+                : `rgba(0, 217, 255, ${(alphaV * 0.24).toFixed(3)})`;
+          const hr = rDraw * 2.8;
+          ctx.fillRect(px - hr, py - hr, hr * 2, hr * 2);
         }
         ctx.fillStyle =
           vp.tone === 'starlight'
@@ -1169,9 +1171,13 @@ export function createHealthVortexRenderer(): StitchRenderer {
                 : vp.tone === 'ice'
                   ? `rgba(115, 231, 255, ${alphaV.toFixed(3)})`
                   : `rgba(0, 217, 255, ${alphaV.toFixed(3)})`;
-        ctx.beginPath();
-        safeArc(ctx, px, py, rDraw);
-        ctx.fill();
+        if (rDraw < 2.15) {
+          ctx.fillRect(px - rDraw, py - rDraw, rDraw * 2, rDraw * 2);
+        } else {
+          ctx.beginPath();
+          safeArc(ctx, px, py, rDraw);
+          ctx.fill();
+        }
       }
       ctx.restore();
     },

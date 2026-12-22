@@ -195,17 +195,12 @@ export function createBrainNetworkRenderer(): StitchRenderer {
         const sx0 = sp.x * width;
         const sy0 = sp.y * height;
         if (sp.bright) {
-          const sg = ctx.createRadialGradient(sx0, sy0, 0, sx0, sy0, sp.r * 4.5);
-          sg.addColorStop(
-            0,
+          ctx.fillStyle =
             sp.hue === 'violet'
-              ? `rgba(135, 107, 255, ${(0.45 * twinkle).toFixed(3)})`
-              : `rgba(0, 217, 255, ${(0.48 * twinkle).toFixed(3)})`
-          );
-          sg.addColorStop(1, 'rgba(0, 217, 255, 0)');
-          ctx.fillStyle = sg;
+              ? `rgba(135, 107, 255, ${(0.22 * twinkle).toFixed(3)})`
+              : `rgba(0, 217, 255, ${(0.24 * twinkle).toFixed(3)})`;
           ctx.beginPath();
-          safeArc(ctx, sx0, sy0, sp.r * 4.5);
+          safeArc(ctx, sx0, sy0, sp.r * 3.2);
           ctx.fill();
         }
         ctx.fillStyle =
@@ -293,17 +288,12 @@ export function createBrainNetworkRenderer(): StitchRenderer {
         const alpha = depthAlpha * (0.6 + pt.pulse * 0.4);
         const size = (pt.hub ? 1.85 : pt.region === 'cerebellum' ? 0.95 : 1.15) * (0.82 + pt.pulse * 0.42) * pt.persp;
         if (pt.hub) {
-          const hg = ctx.createRadialGradient(pt.sx, pt.sy, 0, pt.sx, pt.sy, size * 3.8);
-          hg.addColorStop(
-            0,
+          ctx.fillStyle =
             pt.hue === 'violet'
-              ? `rgba(135, 107, 255, ${(alpha * 0.7).toFixed(3)})`
-              : `rgba(0, 217, 255, ${(alpha * 0.75).toFixed(3)})`
-          );
-          hg.addColorStop(1, 'rgba(0, 217, 255, 0)');
-          ctx.fillStyle = hg;
+              ? `rgba(135, 107, 255, ${(alpha * 0.26).toFixed(3)})`
+              : `rgba(0, 217, 255, ${(alpha * 0.28).toFixed(3)})`;
           ctx.beginPath();
-          safeArc(ctx, pt.sx, pt.sy, size * 3.8);
+          safeArc(ctx, pt.sx, pt.sy, size * 2.9);
           ctx.fill();
         }
         ctx.fillStyle =
@@ -329,17 +319,12 @@ export function createBrainNetworkRenderer(): StitchRenderer {
         const osy = cy + oy * scale * oPersp;
         const oAlpha = Math.max(0.16, Math.min(0.92, (oz2 + 1.45) * 0.36));
         if (op.glow) {
-          const og = ctx.createRadialGradient(osx, osy, 0, osx, osy, op.size * 3.5);
-          og.addColorStop(
-            0,
+          ctx.fillStyle =
             op.hue === 'violet'
-              ? `rgba(135, 107, 255, ${(oAlpha * 0.6).toFixed(3)})`
-              : `rgba(0, 217, 255, ${(oAlpha * 0.65).toFixed(3)})`
-          );
-          og.addColorStop(1, 'rgba(0, 217, 255, 0)');
-          ctx.fillStyle = og;
+              ? `rgba(135, 107, 255, ${(oAlpha * 0.24).toFixed(3)})`
+              : `rgba(0, 217, 255, ${(oAlpha * 0.26).toFixed(3)})`;
           ctx.beginPath();
-          safeArc(ctx, osx, osy, op.size * 3.5);
+          safeArc(ctx, osx, osy, op.size * 2.7);
           ctx.fill();
         }
         ctx.fillStyle =
@@ -636,17 +621,12 @@ export function createPredictionConeRenderer(): StitchRenderer {
         const ax = ap.x * width;
         const ay = ap.y * height;
         if (ap.bright) {
-          const ag = ctx.createRadialGradient(ax, ay, 0, ax, ay, ap.r * 4.2);
-          ag.addColorStop(
-            0,
+          ctx.fillStyle =
             ap.hue === 'violet'
-              ? `rgba(135, 107, 255, ${(0.45 * tw).toFixed(3)})`
-              : `rgba(0, 217, 255, ${(0.48 * tw).toFixed(3)})`
-          );
-          ag.addColorStop(1, 'rgba(0, 217, 255, 0)');
-          ctx.fillStyle = ag;
+              ? `rgba(135, 107, 255, ${(0.22 * tw).toFixed(3)})`
+              : `rgba(0, 217, 255, ${(0.24 * tw).toFixed(3)})`;
           ctx.beginPath();
-          safeArc(ctx, ax, ay, ap.r * 4.2);
+          safeArc(ctx, ax, ay, ap.r * 3.1);
           ctx.fill();
         }
         ctx.fillStyle =
@@ -772,12 +752,9 @@ export function createPredictionConeRenderer(): StitchRenderer {
           ctx.stroke();
         }
         if (pt.glow) {
-          const pg = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, pt.size * 3.6);
-          pg.addColorStop(0, `rgba(${col}, ${(pt.alpha * 0.72).toFixed(3)})`);
-          pg.addColorStop(1, `rgba(${col}, 0)`);
-          ctx.fillStyle = pg;
+          ctx.fillStyle = `rgba(${col}, ${(pt.alpha * 0.26).toFixed(3)})`;
           ctx.beginPath();
-          safeArc(ctx, pt.x, pt.y, pt.size * 3.6);
+          safeArc(ctx, pt.x, pt.y, pt.size * 2.8);
           ctx.fill();
         }
         ctx.fillStyle = `rgba(${col}, ${pt.alpha.toFixed(3)})`;

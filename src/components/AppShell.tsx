@@ -268,7 +268,7 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
 
       {/* Desktop Sidebar */}
       <aside
-        className={`relative z-20 shrink-0 min-h-screen bg-midnight-bg/95 backdrop-blur-md border-r border-outline hidden lg:flex flex-col transition-all duration-200 ${
+        className={`relative z-20 shrink-0 min-h-screen bg-midnight-bg/95 backdrop-blur-xs border-r border-outline hidden lg:flex flex-col transition-all duration-200 ${
           sidebarCollapsed ? 'w-[72px]' : 'w-60'
         }`}
       >
@@ -292,7 +292,7 @@ export function AppShell({ breadcrumb, children, footer, ambientVariant = 'ambie
       {/* Main Content Shell */}
       <div className="relative z-10 flex-1 min-w-0 flex flex-col">
         {/* Top Bar */}
-        <header className="h-14 sticky top-0 z-30 bg-midnight-bg/90 backdrop-blur-md border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
+        <header className="h-14 sticky top-0 z-30 bg-midnight-bg/92 backdrop-blur-xs border-b border-outline px-4 lg:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
